@@ -1,58 +1,88 @@
 # CLAUDE.md
 
-Brief for AI-assisted work on this repository. `README.md` explains the tool and its data; this file explains how to change it safely.
+A single-file MTB weight-vs-price scatterplot for Post Millennium Renaissance. `index.html` holds the markup, CSS, JavaScript and data. GitHub Pages serves it from `main`, and `pmr-website/mtb-weight-price/index.html` iframes it.
 
-## What this is
+## Rules
 
-Weight vs. Price: a scatterplot of mountain bikes (list price against claimed weight) with a fit line per category, published by GitHub Pages and embedded on postmillenniumrenaissance.com. All code and data are in `index.html`. There is no build step, package manager or test suite. To run it, open the file in a browser.
+- One file. No build step, `package.json`, libraries or CDN links. It must run when opened from disk; network requests are optional and fail quietly.
+- Never invent or estimate bike data. Add or change a record only from a source you read, name the source, and say what you couldn't confirm.
+- `main` is production: pushing or merging there publishes. Don't do either unless asked.
+- Explain changes for a non-programmer and name the tradeoff. Edits are often made in GitHub's web editor, so when handing over code give the whole file, not a fragment.
+- Ask before restructuring.
+- Don't delete a comment you don't understand. Several record traps.
+- Follow the PMR build standard (skill `pmr-build-standard`, if available). Known gaps are listed in `REVIEW.md` §6; don't fix them as a side effect of another task.
 
-## How to work here
+## Before starting
 
-- Changes are applied through GitHub's web editor. Deliver complete files, not patches or "add this to your CSS".
-- Explain each change and its tradeoff in plain English.
-- Ask before restructuring anything that touches most of the file.
-- Keep it one file: no frameworks, no new runtime dependencies. The existing exceptions are the exchange-rate fetch (Frankfurter) and the background texture loaded from the main site.
-- Mobile first: check every change at 390 px wide as well as on desktop.
-- Never invent a price or a weight. If a figure cannot be sourced, leave the bike out or label it unverified.
+Read `REVIEW.md`: it lists open bugs and doubtful records as of 2026-12-22. Delete entries as you fix them. Check open pull requests and unmerged branches for work already done.
 
-## Map of `index.html`
+## Map of index.html
 
-Search for these terms. Line numbers drift.
+Search for these labels. Line numbers drift.
 
-| Search for | Holds |
+| Label | Holds |
 |---|---|
-| the comment at the very top | how to add bikes, materials and themes |
-| `[data-theme=` in `<style>` | four color themes: fortwilliam, valdisole, rampage, leogang (their buttons use `data-theme-btn`) |
-| `CONFIG` banner | exchange-rate settings and fallback rate |
-| `MATERIALS`, `DATA_AS_OF`, `const DATA` | all bike data |
-| `COMPARE_ID`, `COMPARE_LEDE`, `COMPARE_NOTES` | the "All six" tab and its wording |
-| `SIGNIFICANCE TEST` banner | `linReg`, the p-value functions, `SIG_ALPHA`, the headline helpers (`HEADLINE_SPEND`, `weightPerSpend`) and the leave-one-out check (`verdictFlips`) |
-| `DESKTOP_W`, `sizeChart` | chart size; the phone layout below 600 px |
-| `RENDER`, `COMPARISON VIEW RENDER` banners | the two chart views |
-| `ADJUSTMENT TABLE`, `UI WIRING` banners | table, toggles, URL state, exports |
-| `POINT HOVER` banner | tooltips and highlighting |
+| `THEMES (4)` | CSS theme tokens |
+| `   CONFIG` | exchange-rate fetch and fallback |
+| `   MATERIALS` | frame materials and `DATA_AS_OF` |
+| `   DATA —` | the `DATA` object |
+| `   COMPARISON VIEW ("All six")` | tab id, line colors, explanatory text |
+| `SESSION-ONLY BIKE STATE` | visitor edits |
+| `   DATA VALIDATION` | load-time sanity checks |
+| `SIGNIFICANCE TEST` | p-value math, `linReg`, the headline helpers and `verdictFlips` |
+| `DESKTOP_W` | chart size and the phone layout (`sizeChart`) |
+| `COMPARISON VIEW RENDER` | All-six chart, table and sentences |
+| `ADJUSTMENT TABLE` | bike table and sorting |
+| `UI WIRING` | tabs, toggles, shimmer, add-bike form |
+| `POINT HOVER` | tooltips |
+| `SHAREABLE VIEW` | URL hash and saved settings |
+| `EXPORTS:` | PNG, SVG, CSV, copy link |
 
-## Data rules
+## Adding things
 
-- Each bike has `name`, `year`, `price` (USD), `lbs` and `mat` (`carbon` or `alloy`, meaning the main frame).
-- When any row changes, update `DATA_AS_OF` and the counts and dates in the README.
-- Prices are launch MSRP. Weights are manufacturer claims or single magazine tests.
-- Same-frame pairs (carbon and alloy, or two build levels) answer the price-of-weight question better than more flagship builds.
+- **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Then update the counts in `README.md` and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
+- **Category:** a `DATA` key; a `CATEGORY_COLORS` entry; a `--cat-*` color in both the Fort William and Val di Sole CSS blocks; reword the sentences that say "six".
+- **Theme:** a CSS block with the full token set (see the header comment) and a button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
+- **Frame material:** a `MATERIALS` key. `renderMatStats()` handles exactly two.
+- **Sortable column or shimmer group:** `SORT_COLUMNS` or `SHIMMER_GROUPS`.
 
-## Before calling a change done
+## Invariants and traps
 
-After the December 2026 fixes, checks 2, 3, 4, 6 and 7 pass, and the theme buttons in check 5 are fixed. Still to confirm in a real browser: the 390 px layout and the contrast of the other controls in each theme. A failure is a bug to fix, not behavior to preserve.
+- `DATA` is never mutated. Visitor state lives in `bikeSession` (a WeakMap) and `userBikes`.
+- `"All six"` is `COMPARE_ID`, deliberately not a `DATA` key.
+- After touching `logGamma`, `betaContinuedFraction` or `incompleteBeta`, run the check. A wrong p-value looks plausible on screen.
+- Visitor text goes through `textContent`, never `innerHTML`. `fitStats` uses `innerHTML`, so escape any literal `<` there.
+- The default theme's CSS block comes first and owns `:root`, because `:root` and `[data-theme]` have equal specificity.
+- Theme buttons use `data-theme-btn`, not `data-theme`. An unscoped `[data-theme="…"]` selector would otherwise restyle each button in its own theme's colors.
+- The headline is what a round sum buys (`HEADLINE_SPEND`, `weightPerSpend`), not 1 ÷ slope as a cost per pound, which overstates the price of a pound when R² is low. Don't headline a figure where the slope isn't significant.
+- `verdictFlips()` re-runs each fit without each bike in turn; the page says when one bike decides a verdict. Keep that sentence when editing the headline code.
+- Below 600 px of container width, `sizeChart()` draws the chart at its real width and taller, and leaves bike names to the tap tooltip. Exports force the desktop size through `exportingChart`.
+- An exported SVG has no stylesheet. Give chart elements their colors as attributes, not CSS classes.
+- The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked. Links that leave the tool need `target="_top"`, or they open inside the frame.
+- `DEFAULT_URL_STATE.cat` must equal the initial `state.category`.
+- Renaming the storage keys `pmr_wvp_prefs` or `pmr_fx_chf` drops visitors' saved settings.
+- `SHIMMER_DURATION_MS` must not be shorter than the 1.6 s CSS animation.
 
-1. No console errors, no data-validation warnings, no sideways scrolling at 390 px, chart text still readable there.
-2. If the statistics changed: t = 2.228 with 10 degrees of freedom gives p = 0.0500; t = 2.086 with 20 gives 0.0500; t = 3.169 with 10 gives 0.0100.
-3. Do not headline a dollars-per-pound figure where the slope is not significant. 1 / (slope of weight on price) overstates the price of a pound when R² is low; "what $1,000 buys" stays meaningful.
-4. After adding or removing bikes, drop each bike in turn and see whether any category's significance verdict flips. If one does, say so.
-5. In all four themes every control is readable, including the theme buttons themselves.
-6. Inside a cross-origin iframe: links that leave the tool use `target="_top"`, and nothing depends on clipboard, download or storage permission.
-7. `localStorage` holds preferences only; the tool must work with it empty or blocked.
+## Checks
 
-## Deployment
+After any data or statistics change, run this from the repo root:
 
-- Live at https://postmillennium-mtb.github.io/mtb-weight-price/.
-- The page at postmillenniumrenaissance.com/mtb-weight-price/ embeds that URL. The wrapper, with the SEO and social tags, lives in the site's own repository.
-- The URL hash keys (`cat`, `unit`, `cur`, `mat`, `fit`, `theme`) are used by shared links. Do not rename them.
+```bash
+node - <<'EOF'
+const src = require('fs').readFileSync('index.html', 'utf8');
+const DATA = eval('(' + src.split('const DATA = ')[1].split('\n};')[0] + '\n})');
+eval(src.slice(src.indexOf('/** Natural log of the gamma function'), src.indexOf('/* ---------- significance thresholds')));
+console.log('p-check:', [[2.228,10],[2.086,20],[3.169,10],[0,10]].map(([t,df]) => tTestPValue(t,df).toFixed(4)).join(' '));
+const fit = a => linReg(a.map(b => ({ x: b.price / 1000, y: b.lbs })));
+for (const [cat, a] of Object.entries(DATA)) {
+  const r = fit(a), count = m => a.filter(b => b.mat === m).length;
+  const flips = a.filter((_, i) => (fit(a.filter((_, j) => j !== i)).p < 0.05) !== (r.p < 0.05)).map(b => b.name);
+  console.log(`${cat}: n=${a.length} (${count('carbon')}C/${count('alloy')}Al) lb saved per $1k=${(-r.slope).toFixed(2)} p=${r.p.toFixed(3)}` +
+    (flips.length ? ` | verdict flips without: ${flips.join('; ')}` : ''));
+}
+EOF
+```
+
+The first line must read `p-check: 0.0500 0.0500 0.0100 1.0000`. Tell the user about any category whose verdict flips without one bike.
+
+For visual changes, also open the page and check: no console errors, a 390 px-wide window, all four themes, the All-six tab, and Save PNG.
