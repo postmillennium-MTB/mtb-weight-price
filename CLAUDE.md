@@ -56,6 +56,7 @@ Search for these labels. Line numbers drift.
 - Theme buttons use `data-theme-btn`, not `data-theme`: a `[data-theme="…"]` selector would paint each button in its own theme.
 - Lead with what $1,000 buys, not a cost per pound. 1 / (slope of weight on price) inflates the price of a pound when R² is low.
 - A change to chart layout has two sizes to check: phone (`compactChart`) and desktop. Exports always use desktop.
+- Exports must disclose visitor edits. A new way for visitors to change the data needs counting in `viewerEditsNote()`.
 - An exported SVG has no stylesheet. Give chart elements their colors as attributes, not CSS classes.
 - The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked. Links that leave the tool need `target="_top"`, or they open inside the frame.
 - `DEFAULT_URL_STATE.cat` must equal the initial `state.category`.

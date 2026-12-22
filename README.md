@@ -14,7 +14,7 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 - Hover or tap a dot on a category tab for details, including how far it sits from the fit line.
 - On phones (under 600 px wide) the chart is redrawn taller at its real size. Bike names are left off the dots; tap one. Exported images keep the desktop layout.
 - A sortable bike table: hide bikes, nudge weight (0.1 lb steps) or price ($50 steps), or add your own.
-- Save the chart as PNG or SVG with a credit line and data date. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
+- Save the chart as PNG or SVG with a credit line and data date. If the viewer has added, adjusted or hidden bikes, the image says so under its title. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
 
 ## Reading the numbers
 

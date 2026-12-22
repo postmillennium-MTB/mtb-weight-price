@@ -12,7 +12,6 @@ The code is well built and the statistics functions are correct. The risk is in 
 |---|---|---|---|---|
 | 1 | XC verdict depends on one bike | The tool now says so, but the headline claim still doesn't hold | Small (find bikes) | 1.1 |
 | 2 | Most records unverified, several doubtful | Possible wrong facts under the PMR name | Medium | 2 |
-| 3 | Exported images don't disclose visitor edits | An image with the PMR credit can show a cherry-picked result | Small | 3.2 |
 
 ## 1. Statistics and conclusions
 
@@ -92,18 +91,7 @@ These come from search summaries or sources that disagree.
 
 "Copy link" points at github.io, so people who follow it skip the site and get no preview card. Build it from `https://www.postmillenniumrenaissance.com/mtb-weight-price/`; the wrapper already forwards the `#` part.
 
-### 3.2 Exported images don't disclose visitor edits
-
-A saved PNG or SVG keeps the PMR credit line and data date whatever the visitor changed.
-
-- Hide the Chisel and XC goes from significant to not. The image draws the new line with no sign a bike is missing.
-- One made-up $1,500, 22 lb bike flattens the Trail line to about a fifth of its slope. Only its red ink marks it.
-- Nudged bikes get an asterisk that the image doesn't explain.
-- An All-six export with the Alloy filter on never says "alloy". Category exports do name the filter.
-
-Fix: add "Includes visitor edits" to the image credit line, and name the filter on All six. The CSV already flags edits.
-
-### 3.3 Article embeds and previews
+### 3.2 Article embeds and previews
 
 - With the table closed the page is about 1,270 px tall on desktop and 1,440 px on a phone; All six is far taller. A compact `#embed=1` view (chart and controls) would avoid nested scrolling in Pinkbike articles.
 - The tool has no meta description, social preview tags or favicon. The wrapper covers the PMR page, not direct github.io links.
@@ -113,7 +101,6 @@ Fix: add "Includes visitor edits" to the image credit line, and name the filter 
 
 | Bug | Detail | Fix |
 |---|---|---|
-| Clipped labels | In the default XC view three labels run off the right edge and two pairs overlap; one runs off in Enduro | Keep the fallback label position inside the chart |
 | "red dashed line" | The line is blue in Rampage, orange in Val di Sole | Say "dashed line" |
 | Gridline labels | Some narrow ranges step by 0.25 but print one decimal (32.8, 33.0, 33.3) | Print two decimals for those steps |
 | CHF +/− | At the fallback rate, +₣50 then −₣50 leaves +₣1 and marks the bike adjusted | Step in whole CHF |
@@ -135,7 +122,7 @@ Fix: add "Includes visitor edits" to the image credit line, and name the filter 
 |---|---|---|
 | Data separation | Partial | No `END OF DATA` marker; exchange-rate code sits above the data; comparison sentences live inside render functions |
 | Repetition | Mostly clean | "Six" is typed into several sentences, so a seventh category would read wrong although the math adjusts |
-| Hard-coded values | Partial | Label offsets, axis padding and the 0.56 character-width factor are inline |
+| Hard-coded values | Partial | Label offsets and axis padding are inline |
 | Comments | Strong | The best part of the file. One is stale: `renderMatStats` says a third material is silently ignored, but the code shows a message. No file map; the header sits above `<!DOCTYPE>`, pushing the charset tag past byte 1,024 |
 | Naming | Clean | |
 | Extensibility | Good | A third frame material disables the carbon/alloy line, as the code documents |

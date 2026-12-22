@@ -1457,6 +1457,12 @@ function sizeChart() {
 }
 const M = { top: 24, right: 30, bottom: 52, left: 66 };
 
+/* Bike-name labels (desktop layout) */
+const LABEL_FS = 11;                                  // px
+const LABEL_CHAR_W = 0.56;                            // width per character as a share of LABEL_FS; fallback only
+const LABEL_FAR_OFFSETS = [20, 32, 44, 56, 68, 80];   // px above/below a dot to try when nearby spots are taken
+const LABEL_ON_LABEL_COST = 4;                        // covering another name is this much worse than covering a dot
+
 function cssVar(name) {
   return getComputedStyle(document.body).getPropertyValue(name).trim();
 }
@@ -1707,46 +1713,57 @@ function renderInner() {
     renderTable();
     return;
   }
-  const FS = 11;                       // label font size
+  const FS = LABEL_FS;
   const placed = [];                   // placed label boxes
   const pointBoxes = pts.map(p => ({ x: X(p.x) - 8, y: Y(p.y) - 8, w: 16, h: 16 }));
-  const overlaps = (a, b) => !(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y);
+  // Shared area of two boxes; 0 when they don't touch.
+  const overlapArea = (a, b) =>
+    Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+    Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 
-  // label shorter names first? place denser info: sort by y so stacking reads naturally
+  // candidate anchor offsets from the dot: [dx, dy, anchor], nearest first
+  const cands = [
+    [10, 4, "start"], [-10, 4, "end"],
+    [10, -8, "start"], [-10, -8, "end"],
+    [10, 16, "start"], [-10, 16, "end"],
+    [0, -12, "middle"], [0, 20, "middle"]
+  ];
+  for (const d of LABEL_FAR_OFFSETS) {   // further out, joined back to the dot by a leader line
+    cands.push([10, -d, "start"], [-10, -d, "end"], [10, d + 8, "start"], [-10, d + 8, "end"]);
+  }
+
+  // sort by y so stacking reads naturally
   const order = pts.slice().sort((a, b) => Y(a.y) - Y(b.y));
 
   for (const p of order) {
     const text = p.name + " ('" + String(p.year).slice(-2) + ")" + ((p.adj || p.priceAdj) ? " *" : "");
-    const wpx = text.length * FS * 0.56;
-    const hpx = FS + 3;
     const px = X(p.x), py = Y(p.y);
+    // The label goes into the chart before it is positioned so its real width can
+    // be measured: a guess from the character count let long names run off the edge.
+    const lbl = svgEl("text", {
+      "font-size": FS, fill: p.user ? userC : inkC, "font-weight": p.user ? 700 : 500, class: "pt-lbl"
+    });
+    lbl.textContent = text;
+    svg.appendChild(lbl);
+    const wpx = lbl.getComputedTextLength() || text.length * FS * LABEL_CHAR_W;   // estimate only if the chart is hidden
+    const hpx = FS + 3;
 
-    // candidate anchor offsets: [dx, dy, anchor]
-    const cands = [
-      [10, 4, "start"], [-10, 4, "end"],
-      [10, -8, "start"], [-10, -8, "end"],
-      [10, 16, "start"], [-10, 16, "end"],
-      [0, -12, "middle"], [0, 20, "middle"],
-      [10, -20, "start"], [-10, -20, "end"],
-      [10, 28, "start"], [-10, 28, "end"],
-      [14, -32, "start"], [-14, -32, "end"],
-      [14, 40, "start"], [-14, 40, "end"],
-      [18, -44, "start"], [-18, -44, "end"],
-      [18, 52, "start"], [-18, 52, "end"]
-    ];
-
-    let box = null, chosen = null;
+    // Take the first free spot inside the chart. If none is free, take the
+    // inside spot that covers the least of the other names and dots.
+    let box = null, chosen = null, least = Infinity;
     for (const [dx, dy, anchor] of cands) {
       const bx = anchor === "start" ? px + dx : anchor === "end" ? px + dx - wpx : px - wpx / 2;
       const by = py + dy - FS;
       const b = { x: bx, y: by, w: wpx, h: hpx };
       if (b.x < 2 || b.x + b.w > W - 2 || b.y < 2 || b.y + b.h > H - M.bottom + 14) continue;
-      let hit = placed.some(q => overlaps(b, q)) || pointBoxes.some(q => overlaps(b, q));
-      if (!hit) { box = b; chosen = { dx, dy, anchor }; break; }
+      const cost = placed.reduce((sum, q) => sum + overlapArea(b, q) * LABEL_ON_LABEL_COST, 0) +
+                   pointBoxes.reduce((sum, q) => sum + overlapArea(b, q), 0);
+      if (cost < least) { least = cost; box = b; chosen = { dx, dy, anchor }; }
+      if (cost === 0) break;
     }
-    if (!box) { // last resort: far right stack
+    if (!box) {   // a name too wide for every spot: pin it inside the edges
       chosen = { dx: 10, dy: 4, anchor: "start" };
-      box = { x: px + 10, y: py + 4 - FS, w: wpx, h: hpx };
+      box = { x: Math.max(2, Math.min(px + 10, W - 2 - wpx)), y: py + 4 - FS, w: wpx, h: hpx };
     }
     placed.push(box);
 
@@ -1755,19 +1772,14 @@ function renderInner() {
     if (far) {
       const lx = chosen.anchor === "start" ? box.x - 2 : chosen.anchor === "end" ? box.x + box.w + 2 : px;
       const ldr = svgEl("line", { x1: px, y1: py, x2: lx, y2: box.y + hpx / 2, stroke: mutedC, "stroke-width": 0.8, opacity: .6, class: "pt-ldr" });
-      svg.appendChild(ldr);
+      svg.insertBefore(ldr, lbl);
       ptEls[p._i].leader = ldr;
     }
-    const lbl = svgEl("text", {
-      x: chosen.anchor === "start" ? box.x : chosen.anchor === "end" ? box.x + box.w : box.x + box.w / 2,
-      y: box.y + FS - 1,
-      "text-anchor": chosen.anchor, "font-size": FS,
-      fill: p.user ? userC : inkC, "font-weight": p.user ? 700 : 500, class: "pt-lbl"
-    });
-    lbl.textContent = text;
+    lbl.setAttribute("x", chosen.anchor === "start" ? box.x : chosen.anchor === "end" ? box.x + box.w : box.x + box.w / 2);
+    lbl.setAttribute("y", box.y + FS - 1);
+    lbl.setAttribute("text-anchor", chosen.anchor);
     bindPointEvents(lbl, p._i);
     ptEls[p._i].label = lbl;
-    svg.appendChild(lbl);
   }
 
   renderTable();
@@ -2904,6 +2916,8 @@ window.addEventListener("hashchange", () => {
 ===================================================== */
 const EXPORT_PAD_TOP = 48;      // px (SVG units) of title band above the chart
 const EXPORT_PAD_BOTTOM = 30;   // px of credit band below the chart
+const EXPORT_NOTE_H = 18;       // extra px of title band when the viewer has edited the data
+const EXPORT_NOTE_MAX_CHARS = 120;   // longer than this and hidden bikes are counted, not named
 const EXPORT_PNG_SCALE = 2;     // PNG pixels per SVG unit: 2 = crisp on retina and in Pinkbike posts
 const EXPORT_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
 
@@ -2930,6 +2944,34 @@ function exportFilenameBase() {
   return bits.join("-");
 }
 
+/**
+ * One line saying how the chart on screen differs from the published data
+ * (bikes added, nudged or unchecked this session), or "" if it doesn't.
+ * Exports carry it so an edited chart can't pass as the dataset.
+ */
+function viewerEditsNote() {
+  const cats = state.category === COMPARE_ID ? Object.keys(DATA) : [state.category];
+  let added = 0, adjusted = 0;
+  const hidden = [];
+  for (const cat of cats) {
+    for (const b of allBikesIn(cat).filter(matchesMat)) {
+      const s = getBikeSession(b), mine = isUserBike(cat, b);
+      if (s.off) { if (!mine) hidden.push(b.name); }
+      else if (mine) added++;
+      else if (Math.abs(s.adj) > 0.005 || s.priceAdj) adjusted++;
+    }
+  }
+  const line = names => {
+    const parts = [];
+    if (added) parts.push(added + (added === 1 ? " bike added" : " bikes added"));
+    if (adjusted) parts.push(adjusted + " adjusted");
+    if (hidden.length) parts.push(hidden.length + " hidden" + (names ? " (" + hidden.join(", ") + ")" : ""));
+    return parts.length ? "\u26A0 Edited by viewer, not the published data: " + parts.join(" \u00B7 ") : "";
+  };
+  const named = line(true);
+  return named.length <= EXPORT_NOTE_MAX_CHARS ? named : line(false);
+}
+
 /** Build a standalone SVG of the current chart with title + credit. Returns {xml, w, h}. */
 function buildExportSvg() {
   // Always export the full desktop layout, even from a phone: redraw at desktop
@@ -2939,9 +2981,11 @@ function buildExportSvg() {
   try { renderInner(); clone = svg.cloneNode(true); EW = W; EH = H; }
   finally { exportingChart = false; renderInner(); }
   const panelC = cssVar("--panel"), inkC = cssVar("--ink"), mutedC = cssVar("--muted");
-  const totalH = EH + EXPORT_PAD_TOP + EXPORT_PAD_BOTTOM;
+  const editsNote = viewerEditsNote();
+  const padTop = EXPORT_PAD_TOP + (editsNote ? EXPORT_NOTE_H : 0);
+  const totalH = EH + padTop + EXPORT_PAD_BOTTOM;
   clone.setAttribute("xmlns", SVG_NS);
-  clone.setAttribute("viewBox", "0 " + (-EXPORT_PAD_TOP) + " " + EW + " " + totalH);
+  clone.setAttribute("viewBox", "0 " + (-padTop) + " " + EW + " " + totalH);
   clone.setAttribute("width", EW * EXPORT_PNG_SCALE);
   clone.setAttribute("height", totalH * EXPORT_PNG_SCALE);
   clone.setAttribute("font-family", EXPORT_FONT);
@@ -2955,15 +2999,16 @@ function buildExportSvg() {
     if (text != null) n.textContent = text;
     return n;
   };
-  const title = state.category === COMPARE_ID
-    ? "Weight vs. Price — all six categories"
-    : "Weight vs. Price — " + state.category +
-      (state.material !== "all" ? " (" + MATERIALS[state.material].label + " frames)" : "");
+  const title = "Weight vs. Price — " +
+    (state.category === COMPARE_ID ? "all six categories" : state.category) +
+    (state.material !== "all" ? " (" + MATERIALS[state.material].label + " frames)" : "");
   const credit = "Post Millennium Renaissance · postmillenniumrenaissance.com · US MSRP, claimed weights · data as of " + DATA_AS_OF;
 
   const first = clone.firstChild;
-  clone.insertBefore(mk("rect", { x: 0, y: -EXPORT_PAD_TOP, width: EW, height: totalH, fill: panelC }), first);
-  clone.insertBefore(mk("text", { x: M.left, y: -18, "font-size": 20, "font-weight": 800, fill: inkC }, title), first);
+  clone.insertBefore(mk("rect", { x: 0, y: -padTop, width: EW, height: totalH, fill: panelC }), first);
+  clone.insertBefore(mk("text", { x: M.left, y: -18 - (padTop - EXPORT_PAD_TOP), "font-size": 20, "font-weight": 800, fill: inkC }, title), first);
+  // Under the title, not in the credit line, so cropping the bottom doesn't remove it.
+  if (editsNote) clone.insertBefore(mk("text", { x: M.left, y: -16, "font-size": 12.5, "font-weight": 700, fill: inkC }, editsNote), first);
   clone.appendChild(mk("text", { x: M.left, y: EH + 20, "font-size": 11.5, fill: mutedC }, credit));
   return { xml: new XMLSerializer().serializeToString(clone), w: EW * EXPORT_PNG_SCALE, h: totalH * EXPORT_PNG_SCALE };
 }
