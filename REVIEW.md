@@ -146,3 +146,33 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 ## 9. Not checked
 
 The other 78 or so records; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+
+## 10. Engagement, ease of use and video (added 2026-12-22)
+
+Checked in headless Chromium at 390, 760, 1280 and 1920 px. No console errors.
+
+### New problems
+
+| Problem | Evidence | Fix |
+|---|---|---|
+| A bike the visitor adds joins the fit line | Trail plus $3,000 / 40 lb: headline goes from 0.58 to 0.78 lb per $1,000, and the tooltip says 5.2 lb heavier than typical (6.4 against the published line) | Fit on published bikes only; draw the visitor's bike against that line |
+| Enter does not submit the add-bike form | Pressed in the weight field, nothing added | Make it a `<form>` |
+| Adding a bike gives little visible result | The form sits below a 609 px chart that is mostly scrolled away | Scroll to the chart and highlight the new dot |
+| The answer is off screen on a laptop | At 1280 x 720 the price axis and readout are below the fold | Put a plain-language answer above the chart |
+| Chart starts low on phones | 414 px down an 844 px screen | Move units, currency and theme into a settings menu |
+| Poor for screen recording | At 1920 px the tool is 1000 px wide with 11 px bike names; a random button flashes every 7 s | A video mode (below) |
+| PNG is not video-shaped | 1920 x 1356 | Add 16:9 and 9:16 exports |
+| Stale header copy | Title says "what a pound costs" but the readout is what $1,000 buys; subtitle says to toggle on a fit line that is already on | Reword |
+| Large what-ifs are tedious | $50 per click: Chisel from $3,400 to $6,000 is 52 clicks | Typed values or draggable dots |
+| Val di Sole line colors are close | Enduro and DH differ by Delta E 13.3 (floor 15); end labels mitigate | Re-pick those hues |
+
+### Ideas, in suggested order
+
+1. **Video mode** (`#video=1`): 16:9 stage, large type, one big number and verdict, no controls, shimmer or texture.
+2. **Step reveal** with space bar or clicker: question, dots, line, number, verdict.
+3. **"Where is my bike?"** card, shareable by link.
+4. **"Break the verdict"** button: remove the deciding bike and animate the line. XC without the Chisel goes from 0.59 to 0.22 lb per $1,000 (p 0.0002 to 0.079).
+5. **Guess first:** the viewer guesses the figure before the line appears.
+6. **Relatable units:** Trail's 0.58 lb is about 9 oz, under half a full large water bottle.
+7. **Search box** to highlight a bike or brand.
+8. **Lightest-for-the-money ranking.** Wait for section 2: it names brands on unverified data.
