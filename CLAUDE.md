@@ -22,11 +22,12 @@ Search for these terms. Line numbers drift.
 | Search for | Holds |
 |---|---|
 | the comment at the very top | how to add bikes, materials and themes |
-| `[data-theme=` in `<style>` | four color themes: fortwilliam, valdisole, rampage, leogang |
+| `[data-theme=` in `<style>` | four color themes: fortwilliam, valdisole, rampage, leogang (their buttons use `data-theme-btn`) |
 | `CONFIG` banner | exchange-rate settings and fallback rate |
 | `MATERIALS`, `DATA_AS_OF`, `const DATA` | all bike data |
 | `COMPARE_ID`, `COMPARE_LEDE`, `COMPARE_NOTES` | the "All six" tab and its wording |
-| `SIGNIFICANCE TEST` banner | `linReg`, the p-value functions, `SIG_ALPHA` |
+| `SIGNIFICANCE TEST` banner | `linReg`, the p-value functions, `SIG_ALPHA`, the headline helpers (`HEADLINE_SPEND`, `weightPerSpend`) and the leave-one-out check (`verdictFlips`) |
+| `DESKTOP_W`, `sizeChart` | chart size; the phone layout below 600 px |
 | `RENDER`, `COMPARISON VIEW RENDER` banners | the two chart views |
 | `ADJUSTMENT TABLE`, `UI WIRING` banners | table, toggles, URL state, exports |
 | `POINT HOVER` banner | tooltips and highlighting |
@@ -40,7 +41,7 @@ Search for these terms. Line numbers drift.
 
 ## Before calling a change done
 
-Not all of these pass yet (December 2026). A failure is a bug to fix, not behavior to preserve.
+After the December 2026 fixes, checks 2, 3, 4, 6 and 7 pass, and the theme buttons in check 5 are fixed. Still to confirm in a real browser: the 390 px layout and the contrast of the other controls in each theme. A failure is a bug to fix, not behavior to preserve.
 
 1. No console errors, no data-validation warnings, no sideways scrolling at 390 px, chart text still readable there.
 2. If the statistics changed: t = 2.228 with 10 degrees of freedom gives p = 0.0500; t = 2.086 with 20 gives 0.0500; t = 3.169 with 10 gives 0.0100.

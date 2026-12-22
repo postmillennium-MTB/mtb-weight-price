@@ -22,7 +22,8 @@
   "for (const cat of Object.keys(DATA))" loop in this file still means
   "the six real categories" and nothing had to be audited when it was added.
 
-  TO ADD OR EDIT A THEME: each [data-theme] block in the <style> must define
+  TO ADD OR EDIT A THEME: add its button to #themeToggle as data-theme-btn="name"
+  (not data-theme, which would restyle the button itself). Each [data-theme] block in the <style> must define
   the full token set. Beyond the colors, four of them are easy to miss:
     --on-accent    text color that sits ON an --accent fill. It is NOT always
                    --panel: Fort William's neon pink needs dark text, because
@@ -373,6 +374,7 @@
     font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   .fit-stats b { color: var(--fit); }
+  .fit-stats .fragile { display: inline-block; margin-top: 4px; color: var(--ink); }
 
   /* ---- "All six" comparison view (the 7th tab) ---- */
   .cmp-panel { margin-top: 14px; background: var(--panel); border: 1px solid var(--grid); border-radius: var(--radius-panel); padding: 14px; }
@@ -515,7 +517,7 @@
 <div class="wrap">
   <header>
     <h1>Weight vs. Price <span>// what a pound costs</span></h1>
-    <a class="home-link" href="https://www.postmillenniumrenaissance.com/">&larr; Post Millennium Renaissance</a>
+    <a class="home-link" href="https://www.postmillenniumrenaissance.com/" target="_top">&larr; Post Millennium Renaissance</a>
   </header>
   <p class="subtitle">Flagship-tier mountain bikes plotted by MSRP and claimed weight, with model year. Toggle the fit line to see the going rate for a lighter bike — no free lunches, only tradeoffs.</p>
 
@@ -529,7 +531,7 @@
     </div>
     <div class="toggle-group" id="currToggle" role="group" aria-label="Currency">
       <button data-curr="USD" class="active" aria-pressed="true">USD $</button>
-      <button data-curr="CHF" aria-pressed="false">CHF ₣</button>
+      <button data-curr="CHF" aria-pressed="false">CHF</button>
     </div>
     <div class="toggle-group" id="matToggle" role="group" aria-label="Frame material filter">
       <button data-mat="all" class="active" aria-pressed="true">Both</button>
@@ -538,10 +540,10 @@
     </div>
     <button class="fit-btn on" id="fitBtn" aria-pressed="true">Fit line: ON</button>
     <div class="toggle-group theme-toggle" id="themeToggle" role="group" aria-label="Color scheme">
-      <button data-theme="fortwilliam" class="active" aria-pressed="true">Fort William</button>
-      <button data-theme="valdisole" aria-pressed="false">Val di Sole</button>
-      <button data-theme="rampage" aria-pressed="false">Rampage</button>
-      <button data-theme="leogang" aria-pressed="false">Leogang</button>
+      <button data-theme-btn="fortwilliam" class="active" aria-pressed="true">Fort William</button>
+      <button data-theme-btn="valdisole" aria-pressed="false">Val di Sole</button>
+      <button data-theme-btn="rampage" aria-pressed="false">Rampage</button>
+      <button data-theme-btn="leogang" aria-pressed="false">Leogang</button>
     </div>
   </div>
 
@@ -635,7 +637,7 @@
 
   <footer>
     Prices are approximate US MSRP at launch; weights are manufacturer-claimed or magazine-verified for the listed build (typically size M/L, tubeless, no pedals). Treat individual points as ±0.5 lb / ±a few hundred dollars — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
-    <br>A <a href="https://www.postmillenniumrenaissance.com/">Post Millennium Renaissance</a> tool.
+    <br>A <a href="https://www.postmillenniumrenaissance.com/" target="_top">Post Millennium Renaissance</a> tool.
   </footer>
 </div>
 
@@ -671,7 +673,7 @@ function showFatalError() {
 ===================================================== */
 // Fallback rate, used if the FX fetch fails or before it returns.
 // Also the value shown on very first paint.
-let CHF_PER_USD = 0.80;
+let CHF_PER_USD = 0.866;   // fallback only, used if the live fetch fails: the published rate on 21 Dec 2026
 let fxDate = null;          // date string of the rate currently in use
 let fxSource = "fallback";  // "live" | "cached" | "fallback"
 
@@ -770,10 +772,10 @@ const MATERIALS = {
   // titanium: { label: "Titanium" },  // ← this line is most of the work to add one
 };
 
-// When the DATA below was last researched (README: "July 2026"). Shown under
+// When the DATA below was last researched (README: "How the data was built"). Shown under
 // the chart, in the footer and on exported images. UPDATE THIS whenever the
 // data is refreshed - it is the visitor's only cue for how stale a price is.
-const DATA_AS_OF = "July 2026";
+const DATA_AS_OF = "July 2026 (DH additions November 2026)";
 
 /* =====================================================
    DATA — price in USD, weight in lbs (base units)
@@ -982,7 +984,7 @@ const COMPARE_NOTES = [
   { q: "The other controls still feed this chart",
     a: "Unit, currency, the material filter and the per-bike checkboxes all apply here. R² and the " +
        "p-values do not change when you switch lbs↔kg or USD↔CHF — rescaling an axis can't create " +
-       "or destroy a relationship — but the cost-per-unit figures do." }
+       "or destroy a relationship — but the “$1,000 buys” figures do (CHF 1,000 when prices show in francs)." }
 ];
 
 /* =====================================================
@@ -1144,12 +1146,12 @@ let state = {
 ===================================================== */
 const toDisplayWeight = lbs => state.unit === "kg" ? lbs / LBS_PER_KG : lbs;
 const toDisplayPrice  = usd => state.currency === "CHF" ? usd * CHF_PER_USD : usd;
-const currSymbol = () => state.currency === "CHF" ? "\u20A3" : "$";
+const currSymbol = () => state.currency === "CHF" ? "CHF\u00a0" : "$";   // Swiss francs are written CHF (\u20A3 is the old French franc)
 const unitLabel  = () => state.unit;
 // "lbs" reads wrong in "per lbs" / "shedding 1 lbs". unitLabel() stays the
 // plural form used on axis titles and totals; this is the singular for prose.
 const unitSingular = () => state.unit === "kg" ? "kg" : "lb";
-const fmtMoney = v => currSymbol() + Math.round(v).toLocaleString("en-US");
+const fmtMoney = v => (v < 0 ? "\u2212" : "") + currSymbol() + Math.round(Math.abs(v)).toLocaleString("en-US");   // -$50, never $-50
 const fmtW = v => v.toFixed(1);
 
 /**
@@ -1365,11 +1367,75 @@ const fmtP = p => !isFinite(p) ? "—" : p < 0.001 ? "<0.001" : p.toFixed(3);
 const fmtPStatement = p => !isFinite(p) ? "p unavailable"
   : p < 0.001 ? "p < 0.001" : "p = " + p.toFixed(3);
 
+/* ---------- the headline number ----------
+   The fit regresses weight on price, so its slope is directly "weight per unit
+   of money". This tool quotes it as what a fixed sum buys ("each $1,000 buys
+   about 0.6 lb"). It used to quote 1/slope as "cost to shed 1 lb", but that
+   figure equals the reverse regression's coefficient divided by R², so the
+   weaker the fit, the dearer a pound looked (Enduro read $4,751/lb). */
+const HEADLINE_SPEND = 1000;     // the round sum the headline is quoted per, in the display currency
+const WEAK_FIT_R2 = 0.3;         // below this R² the single-category headline adds "weak fit - read with caution"
+/** Weight saved per HEADLINE_SPEND of extra money, in display units. Positive when pricier bikes are lighter. */
+const weightPerSpend = reg => -reg.slope * HEADLINE_SPEND;
+const fmtWeightAmount = v => v.toFixed(2) + " " + unitLabel();
+
+/**
+ * Leave-one-out check: which single bikes, if dropped, flip this category's
+ * significance verdict? With 13-20 bikes per category one unusual bike can do
+ * it, and a visitor should know when a verdict rests on one data point.
+ * @param {{x:number,y:number,name:string}[]} pts
+ * @returns {{name:string, reg:object}[]}
+ */
+function verdictFlips(pts) {
+  const base = linReg(pts);
+  if (!base || pts.length < 4) return [];
+  const baseSig = isSignificant(base), out = [];
+  pts.forEach((p, i) => {
+    const r = linReg(pts.filter((_, j) => j !== i));
+    if (r && isSignificant(r) !== baseSig) out.push({ name: p.name, reg: r });
+  });
+  return out;
+}
+/** One plain sentence about verdictFlips(), or "" when no single bike flips the verdict. */
+function fragilitySentence(pts) {
+  const flips = verdictFlips(pts);
+  if (!flips.length) return "";
+  const names = flips.map(f => f.name);
+  const list = names.length === 1 ? names[0]
+    : names.slice(0, -1).join(", ") + (names.length > 2 ? "," : "") + " or " + names[names.length - 1];
+  if (isSignificant(linReg(pts))) {
+    return names.length === 1
+      ? "This verdict rests on one bike: without the " + list + ", the slope would not be significant (" + fmtPStatement(flips[0].reg.p) + ")."
+      : "This verdict is fragile: dropping any one of the " + list + " would make the slope not significant.";
+  }
+  return names.length === 1
+    ? "This verdict is fragile: dropping the " + list + " alone would make the slope significant (" + fmtPStatement(flips[0].reg.p) + ")."
+    : "This verdict is fragile: dropping any one of the " + list + " would make the slope significant.";
+}
+
 /* =====================================================
    RENDER
 ===================================================== */
 const svg = document.getElementById("chart");
-const W = 960, H = 600;
+/* Chart size. On a desktop the chart is drawn at 960 x 600 and scaled to fit.
+   Scaled down to a phone, that made 11 px bike names render about 4 px tall,
+   so below PHONE_CHART_MAX the chart is drawn at its real on-screen width
+   instead (text then renders at its true size), taller, with bike names left
+   to the tap tooltip. Exports always use the desktop size. */
+const DESKTOP_W = 960, DESKTOP_H = 600;
+const PHONE_CHART_MAX = 600;      // px of container width below which the phone layout is used
+const PHONE_CHART_MIN_W = 300;    // px: never draw narrower than this
+const PHONE_CHART_ASPECT = 1.15;  // height / width in the phone layout; taller spreads the dots out
+let W = DESKTOP_W, H = DESKTOP_H;
+let compactChart = false;         // true while the phone layout is in use
+let exportingChart = false;       // set by buildExportSvg() to force the desktop size
+function sizeChart() {
+  const cw = svg.getBoundingClientRect().width;
+  compactChart = !exportingChart && cw > 0 && cw < PHONE_CHART_MAX;
+  W = compactChart ? Math.max(PHONE_CHART_MIN_W, Math.round(cw)) : DESKTOP_W;
+  H = compactChart ? Math.round(W * PHONE_CHART_ASPECT) : DESKTOP_H;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+}
 const M = { top: 24, right: 30, bottom: 52, left: 66 };
 
 function cssVar(name) {
@@ -1432,7 +1498,7 @@ function displayXY(b) {
 function drawAxesAndGrid(m, X, Y, xMin, xMax, yMin, yMax) {
   const gridC = cssVar("--grid"), mutedC = cssVar("--muted"), inkC = cssVar("--ink");
 
-  for (const t of niceTicks(xMin, xMax, 7)) {
+  for (const t of niceTicks(xMin, xMax, compactChart ? 4 : 7)) {   // fewer price ticks on a phone so "$10,000" labels don't collide
     svg.appendChild(svgEl("line", { x1: X(t), x2: X(t), y1: m.top, y2: H - m.bottom, stroke: gridC, "stroke-width": 1 }));
     const lbl = svgEl("text", { x: X(t), y: H - m.bottom + 20, "text-anchor": "middle", "font-size": 12, fill: mutedC });
     lbl.textContent = fmtMoney(t);
@@ -1472,6 +1538,7 @@ function render() {
 
 /** The actual draw logic. Call render(), not this, from event handlers. */
 function renderInner() {
+  sizeChart();
   // The 7th tab is a different chart entirely, with its own panels below it.
   setViewMode(state.category === COMPARE_ID);
   if (state.category === COMPARE_ID) { renderCompare(); return; }
@@ -1547,16 +1614,23 @@ function renderInner() {
         : " &nbsp;|&nbsp; <b>not statistically significant</b> (" + pText +
           ") \u2014 with " + reg.n + " bikes this dataset can't tell the slope from flat";
 
-      // slope -> cost of shedding one unit of weight
-      if (reg.slope < 0) {
-        const perUnit = 1 / Math.abs(reg.slope); // currency per weight unit
-        stats.innerHTML = "Fit: shedding 1 " + unitSingular() + " costs roughly <b>" +
-          fmtMoney(perUnit) + "</b> in this category &nbsp;|&nbsp; " + r2Html(reg.r2) +
-          (reg.r2 < 0.3 ? " (weak fit \u2014 read with caution)" : "") + sigNote;
+      // slope -> what a round sum buys. Where the slope can't be told from flat,
+      // say that first and give the number only as the line's arithmetic.
+      const weak = reg.r2 < WEAK_FIT_R2 ? " (weak fit \u2014 read with caution)" : "";
+      if (reg.slope < 0 && isSignificant(reg)) {
+        stats.innerHTML = "Fit: each extra <b>" + fmtMoney(HEADLINE_SPEND) + "</b> buys about <b>" +
+          fmtWeightAmount(weightPerSpend(reg)) + "</b> less weight in this category &nbsp;|&nbsp; " +
+          r2Html(reg.r2) + weak + sigNote;
+      } else if (reg.slope < 0) {
+        stats.innerHTML = "Fit: <b>price tells you little about weight here.</b> The line works out to " +
+          fmtWeightAmount(weightPerSpend(reg)) + " per " + fmtMoney(HEADLINE_SPEND) +
+          ", but that slope can't be told from flat &nbsp;|&nbsp; " + r2Html(reg.r2) + weak + sigNote;
       } else {
         stats.innerHTML = "Fit slope is flat or positive here \u2014 price isn't buying weight savings in this dataset. " +
           r2Html(reg.r2) + sigNote;
       }
+      const fragile = fragilitySentence(pts);
+      if (fragile) stats.innerHTML += "<br><span class=\"fragile\">\u26A0 " + fragile.replace(/</g, "&lt;") + "</span>";
     } else {
       stats.textContent = "Need at least 3 bikes for a fit line.";
     }
@@ -1604,6 +1678,14 @@ function renderInner() {
   pointEls = ptEls;
 
   /* ---- label placement with collision avoidance ---- */
+  // Phone layout: no room for 15-20 names, so names come from the tap tooltip instead.
+  if (compactChart) {
+    const hint = svgEl("text", { x: M.left + 4, y: M.top + 12, "font-size": 12, fill: mutedC });
+    hint.textContent = "Tap a dot for the bike's name";
+    svg.appendChild(hint);
+    renderTable();
+    return;
+  }
   const FS = 11;                       // label font size
   const placed = [];                   // placed label boxes
   const pointBoxes = pts.map(p => ({ x: X(p.x) - 8, y: Y(p.y) - 8, w: 16, h: 16 }));
@@ -1716,21 +1798,20 @@ const CMP_DOT_OPACITY = .28;    // low enough that ~100 dots never compete with 
 function buildCategoryFit(cat) {
   const pts = allBikesIn(cat)
     .filter(b => !getBikeSession(b).off && matchesMat(b))
-    .map(b => displayXY(b));
+    .map(b => ({ ...displayXY(b), name: b.name }));
   return { cat, pts, reg: linReg(pts), color: cssVar(CATEGORY_COLORS[cat]) };
 }
 
 /**
- * The short third line of a gutter label. The cost-per-unit number is only
- * quoted where the test says the slope is worth quoting - printing "$4,751
- * per lb" under a line the same label just called "not significant" would
- * undo the label.
+ * The short third line of a gutter label. The per-$1,000 number is only
+ * quoted where the test says the slope is worth quoting - printing a figure
+ * under a line the same label just called "not significant" would undo the label.
  */
 function slopeHeadline(reg) {
   if (!reg) return "too few bikes";
   if (!isSignificant(reg)) return "no reliable slope";
   if (reg.slope >= 0) return "costlier = heavier";
-  return "≈" + fmtMoney(1 / Math.abs(reg.slope)) + " per " + unitSingular();
+  return "≈" + fmtWeightAmount(weightPerSpend(reg)) + " per " + fmtMoney(HEADLINE_SPEND);
 }
 
 /**
@@ -1744,21 +1825,22 @@ function plainReading(f) {
     return "Only " + n + " bike" + (n === 1 ? "" : "s") + " showing here, and a line needs at least three. " +
            "Clear the material filter, or re-check some bikes on this category's own tab.";
   }
+  const fragile = fragilitySentence(f.pts);
   if (!isSignificant(reg)) {
     return "Price and weight move together no more than chance would produce with " + n +
            " bikes (" + fmtPStatement(reg.p) + "). Inside this category, spending more is not " +
-           "reliably buying a lighter bike.";
+           "reliably buying a lighter bike." + (fragile ? " " + fragile : "");
   }
   if (reg.slope >= 0) {
     return "The slope runs the other way: the pricier bikes here are the heavier ones. Money in this " +
            "category buys motor, battery and spec — not lightness.";
   }
   const pct = Math.round(reg.r2 * 100);
-  return "Spending more does reliably buy a lighter bike here — roughly " +
-         fmtMoney(1 / Math.abs(reg.slope)) + " per " + unitSingular() + " shed" +
+  return "Spending more does reliably buy a lighter bike here — each extra " + fmtMoney(HEADLINE_SPEND) +
+         " buys about " + fmtWeightAmount(weightPerSpend(reg)) +
          (clearsAdjusted(reg) ? ", and it survives correcting for six tests at once" : "") +
          ". Weight alone accounts for " + pct + "% of the price spread in this category; the other " +
-         (100 - pct) + "% is everything else on the bike.";
+         (100 - pct) + "% is everything else on the bike." + (fragile ? " " + fragile : "");
 }
 
 /**
@@ -1827,9 +1909,11 @@ function renderCompare() {
 
   const mutedC = cssVar("--muted"), inkC = cssVar("--ink");
 
-  const caption = svgEl("text", { x: m.left, y: 18, "font-size": 11.5, fill: mutedC });
-  caption.textContent = COMPARE_CHART_CAPTION;
-  svg.appendChild(caption);
+  if (!compactChart) {   // on a phone the lede above the chart already says this, and the line won't fit
+    const caption = svgEl("text", { x: m.left, y: 18, "font-size": 11.5, fill: mutedC });
+    caption.textContent = COMPARE_CHART_CAPTION;
+    svg.appendChild(caption);
+  }
 
   // Faint dots first, so the lines draw on top of the cloud they were fitted to.
   for (const f of fits) {
@@ -1952,14 +2036,14 @@ function renderCompareSummary(fits) {
   const caption = document.createElement("caption");
   caption.className = "sr-only";
   caption.textContent = "Least-squares fit of price against weight for each bike category, with the " +
-                        "number of bikes, cost per unit of weight shed, R squared, p-value, whether " +
+                        "number of bikes, weight saved per " + fmtMoney(HEADLINE_SPEND) + " spent, R squared, p-value, whether " +
                         "the slope is statistically significant, and a plain-English reading.";
   table.appendChild(caption);
 
   const headings = [
     ["Category", ""],
     ["Bikes", "num"],
-    ["Cost per " + unitSingular() + " shed", "num"],
+    [fmtMoney(HEADLINE_SPEND) + " buys", "num"],
     ["R²", "num"],
     ["p-value", "num"],
     ["Slope verdict", ""],
@@ -2013,16 +2097,15 @@ function renderCompareSummary(fits) {
       cell("—", "num");
       cell("—", "num");
     } else {
-      // A cost-per-unit figure from a slope the test can't tell from flat is
-      // arithmetic, not a finding — a near-flat slope produces numbers in the
-      // hundreds of thousands. Parentheses mark it as reference only rather
-      // than hiding it, and the footnote says what they mean.
+      // A figure from a slope the test can't tell from flat is arithmetic,
+      // not a finding. Parentheses mark it as reference only rather than
+      // hiding it, and the footnote says what they mean.
       if (reg.slope >= 0) {
         cell("n/a", "num", "The slope points upward in this category — the more expensive bikes are the " +
-                           "heavier ones, so there is no cost-per-unit-shed to quote.");
+                           "heavier ones, so money isn't buying lightness here.");
       } else {
-        const cost = fmtMoney(1 / Math.abs(reg.slope));
-        cell(isSignificant(reg) ? cost : "(" + cost + ")", "num",
+        const buys = fmtWeightAmount(weightPerSpend(reg));
+        cell(isSignificant(reg) ? buys : "(" + buys + ")", "num",
              isSignificant(reg) ? "" : "In parentheses: this slope isn't distinguishable from flat, so " +
                                        "the figure is arithmetic rather than a finding.");
       }
@@ -2059,10 +2142,10 @@ function renderCompareSummary(fits) {
     "Significant = p below " + SIG_ALPHA + " on the slope. " +
     (anyAdjusted ? "† " : "A † would mark a category that ") +
     "also clears p below " + SIG_ALPHA_ADJUSTED.toFixed(4) + ", the stricter bar for testing " +
-    SIG_TESTS + " categories at once. A cost per " + unitSingular() +
-    " in parentheses comes from a slope the test could not tell from flat — it is there for " +
-    "reference, not for use; \u201Cn/a\u201D means the slope points upward, so there is no cost per " +
-    unitSingular() + " shed to quote.";
+    SIG_TESTS + " categories at once. \u201C" + fmtMoney(HEADLINE_SPEND) + " buys\u201D is the weight the fit line " +
+    "drops for each extra " + fmtMoney(HEADLINE_SPEND) + " of price. A figure in parentheses comes from a slope the " +
+    "test could not tell from flat — it is there for reference, not for use; \u201Cn/a\u201D means the slope " +
+    "points upward, so the pricier bikes are the heavier ones.";
 }
 
 /** Fill the comparison view's lede and "how to read this" list from COMPARE_NOTES. */
@@ -2227,7 +2310,7 @@ function renderTable() {
     tdPD.className = "num delta";
     if (sess.priceAdj) {
       const pDisp = toDisplayPrice(sess.priceAdj);
-      tdPD.textContent = (pDisp > 0 ? "+" : "") + currSymbol() + Math.round(pDisp).toLocaleString("en-US");
+      tdPD.textContent = (pDisp > 0 ? "+" : "") + fmtMoney(pDisp);
     } else {
       tdPD.textContent = "\u2014";
     }
@@ -2445,7 +2528,10 @@ matToggleEl.querySelectorAll("button").forEach(b => {
 const themeToggleEl = document.getElementById("themeToggle");
 themeToggleEl.querySelectorAll("button").forEach(b => {
   b.onclick = () => {
-    document.documentElement.setAttribute("data-theme", b.dataset.theme);
+    // The buttons use data-theme-btn, not data-theme: a [data-theme] selector in
+    // <style> would otherwise restyle each button in its own theme's colors and
+    // fade three of the four names to about 2:1 contrast.
+    document.documentElement.setAttribute("data-theme", b.dataset.themeBtn);
     setToggleActive(themeToggleEl, b);
     savePrefs();
     setTimeout(render, 50); // re-read CSS vars after theme swap
@@ -2684,7 +2770,7 @@ const TOOL_MSG_MS = 2500;   // how long "Link copied" etc. stays on screen
 
 const currentTheme = () => document.documentElement.getAttribute("data-theme");
 // The themes ARE the buttons in #themeToggle - one registry, no second list to keep in sync.
-const validThemes = () => Array.from(themeToggleEl.querySelectorAll("button")).map(b => b.dataset.theme);
+const validThemes = () => Array.from(themeToggleEl.querySelectorAll("button")).map(b => b.dataset.themeBtn);
 
 /** Keep only values that are legal right now; anything else is silently ignored. */
 function sanitizeUrlState(raw) {
@@ -2753,7 +2839,7 @@ function syncControlsToState() {
   setToggleActive(unitToggleEl, unitToggleEl.querySelector('[data-unit="' + state.unit + '"]'));
   setToggleActive(currToggleEl, currToggleEl.querySelector('[data-curr="' + state.currency + '"]'));
   setToggleActive(matToggleEl, matToggleEl.querySelector('[data-mat="' + state.material + '"]'));
-  setToggleActive(themeToggleEl, themeToggleEl.querySelector('[data-theme="' + currentTheme() + '"]'));
+  setToggleActive(themeToggleEl, themeToggleEl.querySelector('[data-theme-btn="' + currentTheme() + '"]'));
   fitBtn.classList.toggle("on", state.fit);
   fitBtn.setAttribute("aria-pressed", String(state.fit));
   fitBtn.textContent = "Fit line: " + (state.fit ? "ON" : "OFF");
@@ -2764,6 +2850,19 @@ function syncControlsToState() {
 }
 
 // Someone edits the hash by hand or follows an in-page link: re-apply it.
+/* Redraw when the chart's width changes enough to matter: moving into or out of
+   the phone layout, or a phone turning sideways. Desktop-width resizes need no redraw. */
+let lastChartW = 0, resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const cw = Math.round(svg.getBoundingClientRect().width);
+    if (cw === lastChartW) return;
+    lastChartW = cw;
+    if (compactChart || cw < PHONE_CHART_MAX) render();
+  }, 150);
+});
+
 window.addEventListener("hashchange", () => {
   applyUrlState(Object.assign({}, DEFAULT_URL_STATE, sanitizeUrlState(parseHash())));
   syncControlsToState();
@@ -2807,12 +2906,17 @@ function exportFilenameBase() {
 
 /** Build a standalone SVG of the current chart with title + credit. Returns {xml, w, h}. */
 function buildExportSvg() {
-  const clone = svg.cloneNode(true);
+  // Always export the full desktop layout, even from a phone: redraw at desktop
+  // size, copy it, then redraw at the screen's size again.
+  exportingChart = true;
+  let clone, EW, EH;
+  try { renderInner(); clone = svg.cloneNode(true); EW = W; EH = H; }
+  finally { exportingChart = false; renderInner(); }
   const panelC = cssVar("--panel"), inkC = cssVar("--ink"), mutedC = cssVar("--muted");
-  const totalH = H + EXPORT_PAD_TOP + EXPORT_PAD_BOTTOM;
+  const totalH = EH + EXPORT_PAD_TOP + EXPORT_PAD_BOTTOM;
   clone.setAttribute("xmlns", SVG_NS);
-  clone.setAttribute("viewBox", "0 " + (-EXPORT_PAD_TOP) + " " + W + " " + totalH);
-  clone.setAttribute("width", W * EXPORT_PNG_SCALE);
+  clone.setAttribute("viewBox", "0 " + (-EXPORT_PAD_TOP) + " " + EW + " " + totalH);
+  clone.setAttribute("width", EW * EXPORT_PNG_SCALE);
   clone.setAttribute("height", totalH * EXPORT_PNG_SCALE);
   clone.setAttribute("font-family", EXPORT_FONT);
   clone.removeAttribute("class");
@@ -2832,10 +2936,10 @@ function buildExportSvg() {
   const credit = "Post Millennium Renaissance · postmillenniumrenaissance.com · US MSRP, claimed weights · data as of " + DATA_AS_OF;
 
   const first = clone.firstChild;
-  clone.insertBefore(mk("rect", { x: 0, y: -EXPORT_PAD_TOP, width: W, height: totalH, fill: panelC }), first);
+  clone.insertBefore(mk("rect", { x: 0, y: -EXPORT_PAD_TOP, width: EW, height: totalH, fill: panelC }), first);
   clone.insertBefore(mk("text", { x: M.left, y: -18, "font-size": 20, "font-weight": 800, fill: inkC }, title), first);
-  clone.appendChild(mk("text", { x: M.left, y: H + 20, "font-size": 11.5, fill: mutedC }, credit));
-  return { xml: new XMLSerializer().serializeToString(clone), w: W * EXPORT_PNG_SCALE, h: totalH * EXPORT_PNG_SCALE };
+  clone.appendChild(mk("text", { x: M.left, y: EH + 20, "font-size": 11.5, fill: mutedC }, credit));
+  return { xml: new XMLSerializer().serializeToString(clone), w: EW * EXPORT_PNG_SCALE, h: totalH * EXPORT_PNG_SCALE };
 }
 
 function saveSvg() {
@@ -2896,11 +3000,44 @@ function saveCsv() {
 function copyLink() {
   const url = location.href.split("#")[0] + "#" + new URLSearchParams(fullUrlParams()).toString();
   const done = () => toolMessage("Link copied");
+  // 1. The old copy command works inside a cross-origin frame (the site's wrapper
+  //    page) without any clipboard permission, as long as it runs on the click itself.
+  if (copyViaSelection(url)) { done(); return; }
+  // 2. The modern clipboard API, where the page is allowed to use it.
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(done, () => window.prompt("Copy this link:", url));
+    navigator.clipboard.writeText(url).then(done, () => showCopyField(url));
   } else {
-    window.prompt("Copy this link:", url);   // clipboard API blocked (some embeds): let the visitor copy by hand
+    showCopyField(url);
   }
+}
+/** Copy text through a temporary hidden text box. Returns true if the browser says it worked. */
+function copyViaSelection(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+/** Last resort: show the link in a selected box under the chart buttons, for copying by hand. */
+function showCopyField(url) {
+  let field = document.getElementById("copyLinkField");
+  if (!field) {
+    field = document.createElement("input");
+    field.id = "copyLinkField";
+    field.type = "text";
+    field.readOnly = true;
+    field.setAttribute("aria-label", "Link to this view");
+    field.style.width = "100%"; field.style.marginTop = "6px";
+    document.getElementById("chartTools").appendChild(field);
+  }
+  field.value = url;
+  field.focus(); field.select();
+  toolMessage("Copy the link from the box below");
 }
 
 document.getElementById("savePngBtn").onclick = savePng;
