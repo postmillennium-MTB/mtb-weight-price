@@ -1,0 +1,84 @@
+# CLAUDE.md
+
+A single-file MTB weight-vs-price scatterplot for Post Millennium Renaissance. `index.html` holds the markup, CSS, JavaScript and data. GitHub Pages serves it from `main`, and `pmr-website/mtb-weight-price/index.html` iframes it.
+
+## Rules
+
+- One file. No build step, `package.json`, libraries or CDN links. It must run when opened from disk; network requests are optional and fail quietly.
+- Never invent or estimate bike data. Add or change a record only from a source you read, name the source, and say what you couldn't confirm.
+- `main` is production: pushing or merging there publishes. Don't do either unless asked.
+- Explain changes for a non-programmer and name the tradeoff. Edits are often made in GitHub's web editor, so when handing over code give the whole file, not a fragment.
+- Ask before restructuring.
+- Don't delete a comment you don't understand. Several record traps.
+- Follow the PMR build standard (skill `pmr-build-standard`, if available). Known gaps are listed in `REVIEW.md` §6; don't fix them as a side effect of another task.
+
+## Before starting
+
+Read `REVIEW.md`: it lists open bugs and wrong records as of 2026-12-22. Delete entries as you fix them. Check open pull requests and unmerged branches for work already done.
+
+## Map of index.html
+
+Search for these labels. Line numbers drift.
+
+| Label | Holds |
+|---|---|
+| `THEMES (4)` | CSS theme tokens |
+| `   CONFIG` | exchange-rate fetch and fallback |
+| `   MATERIALS` | frame materials and `DATA_AS_OF` |
+| `   DATA —` | the `DATA` object |
+| `   COMPARISON VIEW ("All six")` | tab id, line colors, explanatory text |
+| `SESSION-ONLY BIKE STATE` | visitor edits |
+| `   DATA VALIDATION` | load-time sanity checks |
+| `SIGNIFICANCE TEST` | p-value math and `linReg` |
+| `COMPARISON VIEW RENDER` | All-six chart, table and sentences |
+| `ADJUSTMENT TABLE` | bike table and sorting |
+| `UI WIRING` | tabs, toggles, shimmer, add-bike form |
+| `POINT HOVER` | tooltips |
+| `SHAREABLE VIEW` | URL hash and saved settings |
+| `EXPORTS:` | PNG, SVG, CSV, copy link |
+
+## Adding things
+
+- **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Then update the counts in `README.md` and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
+- **Category:** a `DATA` key; a `CATEGORY_COLORS` entry; a `--cat-*` color in both the Fort William and Val di Sole CSS blocks; reword the sentences that say "six".
+- **Theme:** a CSS block with the full token set (see the header comment) and a button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
+- **Frame material:** a `MATERIALS` key. `renderMatStats()` handles exactly two.
+- **Sortable column or shimmer group:** `SORT_COLUMNS` or `SHIMMER_GROUPS`.
+
+## Invariants and traps
+
+- `DATA` is never mutated. Visitor state lives in `bikeSession` (a WeakMap) and `userBikes`.
+- `"All six"` is `COMPARE_ID`, deliberately not a `DATA` key.
+- After touching `logGamma`, `betaContinuedFraction` or `incompleteBeta`, run the check. A wrong p-value looks plausible on screen.
+- Visitor text goes through `textContent`, never `innerHTML`. `fitStats` uses `innerHTML`, so escape any literal `<` there.
+- The default theme's CSS block comes first and owns `:root`, because `:root` and `[data-theme]` have equal specificity.
+- Theme buttons carry `data-theme` too, so unscoped `[data-theme="…"]` selectors restyle them (open bug).
+- An exported SVG has no stylesheet. Give chart elements their colors as attributes, not CSS classes.
+- The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked.
+- `DEFAULT_URL_STATE.cat` must equal the initial `state.category`.
+- Renaming the storage keys `pmr_wvp_prefs` or `pmr_fx_chf` drops visitors' saved settings.
+- `SHIMMER_DURATION_MS` must not be shorter than the 1.6 s CSS animation.
+
+## Checks
+
+After any data or statistics change, run this from the repo root:
+
+```bash
+node - <<'EOF'
+const src = require('fs').readFileSync('index.html', 'utf8');
+const DATA = eval('(' + src.split('const DATA = ')[1].split('\n};')[0] + '\n})');
+eval(src.slice(src.indexOf('/** Natural log of the gamma function'), src.indexOf('/* ---------- significance thresholds')));
+console.log('p-check:', [[2.228,10],[2.086,20],[3.169,10],[0,10]].map(([t,df]) => tTestPValue(t,df).toFixed(4)).join(' '));
+const fit = a => linReg(a.map(b => ({ x: b.price / 1000, y: b.lbs })));
+for (const [cat, a] of Object.entries(DATA)) {
+  const r = fit(a), count = m => a.filter(b => b.mat === m).length;
+  const flips = a.filter((_, i) => (fit(a.filter((_, j) => j !== i)).p < 0.05) !== (r.p < 0.05)).map(b => b.name);
+  console.log(`${cat}: n=${a.length} (${count('carbon')}C/${count('alloy')}Al) lb saved per $1k=${(-r.slope).toFixed(2)} p=${r.p.toFixed(3)}` +
+    (flips.length ? ` | verdict flips without: ${flips.join('; ')}` : ''));
+}
+EOF
+```
+
+The first line must read `p-check: 0.0500 0.0500 0.0100 1.0000`. Tell the user about any category whose verdict flips without one bike.
+
+For visual changes, also open the page and check: no console errors, a 390 px-wide window, all four themes, the All-six tab, and Save PNG.
