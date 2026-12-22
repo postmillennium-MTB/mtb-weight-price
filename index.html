@@ -60,7 +60,7 @@
     --bg: #eceef0;        /* rain-washed grey */
     --panel: #ffffff;
     --ink: #1d2530;
-    --muted: #5c6a7a;
+    --muted: #546171;
     --grid: #d6dbe1;
     --accent: #ff2d95;    /* neon pink — race tape */
     /* Dark, not white. A pink light enough to read as neon can't carry white
@@ -148,7 +148,7 @@
     --bg: #f5e9d9;        /* desert sandstone */
     --panel: #fdf6ec;
     --ink: #4a2c1a;
-    --muted: #8a6a50;
+    --muted: #6e523c;
     --grid: #e2cfb6;
     --accent: #b5542c;    /* red rock */
     --accent-soft: #f0dcc8;
@@ -158,7 +158,7 @@
     --chip: #ecd9c2;
     --shimmer: rgba(181, 84, 44, .22);
     --on-accent: #fdf6ec;
-    --accent-ink: #b5542c;   /* already 4.58:1 as text on --panel */
+    --accent-ink: #a34a24;   /* the red rock, deepened to stay above 4.5:1 on --bg too */
     --radius-btn: 9px;
     --radius-panel: 14px;
     --tab-shadow: 0 1px 3px rgba(0,0,0,.20);
@@ -179,7 +179,7 @@
     /* Both of these clear AA against the mint --bg as well as --panel; the
        page background is where .subtitle and the footer sit, so a value that
        only passes on --panel isn't enough. */
-    --muted: #516f66;
+    --muted: #48655c;
     --grid: #cfe3d8;
     /* Deepened from #0e8f7e, which sat at 4.00:1 against white and missed AA
        for text this size. This clears it at 5.04:1. */
@@ -408,6 +408,16 @@
   }
   .sig-yes { color: var(--ink); border-color: var(--ink); background: var(--chip); }
   .sig-no  { color: var(--muted); border-color: var(--grid); background: transparent; }
+  @media (max-width: 599px) {   /* one card per category, so the verdict isn't off-screen */
+    table.cmp, table.cmp tbody, table.cmp td { display: block; min-width: 0; }
+    table.cmp thead { display: none; }
+    table.cmp tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+    table.cmp tr:last-child { border-bottom: none; }
+    table.cmp td { padding: 0; border-bottom: none; }
+    table.cmp td.num { text-align: left; white-space: normal; }
+    table.cmp td.num::before { content: attr(data-label) ": "; color: var(--muted); }
+    table.cmp td.cmp-cat-cell, table.cmp td.cmp-read { grid-column: 1 / -1; }
+  }
   .cmp-footnote { font-size: .72rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
   .cmp-notes-h { font-size: .82rem; margin: 16px 0 8px; border-top: 1px solid var(--grid); padding-top: 13px; }
   dl.cmp-notes { display: grid; gap: 10px; }
@@ -517,6 +527,7 @@
 <div class="wrap">
   <header>
     <h1>Weight vs. Price <span>// what a pound costs</span></h1>
+    <!-- target="_top": inside the PMR page's iframe, a plain link would open the whole site in the frame. -->
     <a class="home-link" href="https://www.postmillenniumrenaissance.com/" target="_top">&larr; Post Millennium Renaissance</a>
   </header>
   <p class="subtitle">Flagship-tier mountain bikes plotted by MSRP and claimed weight, with model year. Toggle the fit line to see the going rate for a lighter bike — no free lunches, only tradeoffs.</p>
@@ -824,7 +835,8 @@ const DATA = {
   ],
   "Enduro": [
     { name: "Santa Cruz Megatower X0 AXS RSV", year: 2024, price: 11299, lbs: 34.4, mat: "carbon" },
-    { name: "Trek Slash 9.9 XX AXS T-Type",    year: 2024, price: 11000, lbs: 35.6, mat: "carbon" },
+    // Price corrected 2026-12-22: US$11,499.99 at launch (bikeradar.com/news/2024-trek-slash, Sept 2023).
+    { name: "Trek Slash 9.9 XX AXS T-Type",    year: 2024, price: 11499, lbs: 35.6, mat: "carbon" },
     { name: "Specialized S-Works Enduro",      year: 2023, price: 12000, lbs: 34.0, mat: "carbon" },
     { name: "Yeti SB160 T4",                   year: 2024, price: 11300, lbs: 33.9, mat: "carbon" },
     { name: "Orbea Rallon M-LTD",              year: 2023, price: 10000, lbs: 32.6, mat: "carbon" },
@@ -846,14 +858,17 @@ const DATA = {
   ],
   "DH": [
     { name: "Santa Cruz V10 DH X01",             year: 2023, price: 10300, lbs: 37.5, mat: "carbon" },
-    { name: "Trek Session 9 X01",                year: 2023, price: 8000,  lbs: 37.8, mat: "carbon" },
+    // Frame corrected 2026-12-22: "Alpha Platinum Aluminum" in Trek's spec (trekbikes.com, Session 9 X01).
+    { name: "Trek Session 9 X01",                year: 2023, price: 8000,  lbs: 37.8, mat: "alloy"  },
     { name: "Specialized Demo Race",             year: 2023, price: 7500,  lbs: 38.3, mat: "alloy"  },
     { name: "Commencal Supreme DH V5 Signature", year: 2024, price: 7900,  lbs: 39.0, mat: "alloy"  },
     { name: "Canyon Sender CFR",                 year: 2024, price: 7000,  lbs: 36.8, mat: "carbon" },
     { name: "YT Tues Core 4",                    year: 2024, price: 6500,  lbs: 38.1, mat: "carbon" },
     { name: "Giant Glory Advanced",              year: 2024, price: 7200,  lbs: 37.9, mat: "carbon" },
     { name: "Pivot Phoenix 29 Team",             year: 2023, price: 11000, lbs: 36.9, mat: "carbon" },
-    { name: "Intense M1 Pro",                    year: 2024, price: 8000,  lbs: 38.5, mat: "carbon" },
+    // Frame corrected 2026-12-22: 6061 aluminium (mbr.co.uk on the 2024 M1 frame; Vital MTB lists
+    // this build as "M1 Alloy Pro").
+    { name: "Intense M1 Pro",                    year: 2024, price: 8000,  lbs: 38.5, mat: "alloy"  },
     { name: "Norco Aurum HSP C1",                year: 2023, price: 9000,  lbs: 38.8, mat: "carbon" },
     { name: "GT Fury Team",                      year: 2022, price: 6800,  lbs: 38.6, mat: "carbon" },
     { name: "Scott Gambler 900 Tuned",           year: 2022, price: 7700,  lbs: 36.5, mat: "carbon" },
@@ -883,10 +898,13 @@ const DATA = {
     { name: "YT Decoy Core 5",                       year: 2024, price: 8500,  lbs: 50.7, mat: "carbon" },
     { name: "Mondraker Crafty Carbon RR",            year: 2024, price: 10500, lbs: 51.0, mat: "carbon" },
     { name: "Devinci E-Troy GX AXS",                 year: 2025, price: 8499,  lbs: 51.5, mat: "alloy"  },
-    { name: "Norco Sight VLT CX C2",                 year: 2025, price: 8299,  lbs: 49.0, mat: "alloy"  },
+    // Frame and price corrected 2026-12-22: full carbon, US$7,999 (bikeradar.com/news/norco-sight-vlt-cx).
+    { name: "Norco Sight VLT CX C2",                 year: 2025, price: 7999,  lbs: 49.0, mat: "carbon" },
     { name: "Ibis Oso GX AXS",                       year: 2025, price: 5999,  lbs: 52.0, mat: "carbon" },
     { name: "Nukeproof Megawatt Elite",              year: 2024, price: 7500,  lbs: 53.5, mat: "alloy"  },
-    { name: "Whyte E-180 RSX",                       year: 2024, price: 9500,  lbs: 51.0, mat: "alloy"  },
+    // Weight corrected 2026-12-22: 26.1 kg in size M (whytebikes.com/products/e-180-rsx).
+    // Price not confirmed: Whyte lists £5,499 and no US price.
+    { name: "Whyte E-180 RSX",                       year: 2024, price: 9500,  lbs: 57.5, mat: "alloy"  },
     { name: "Propain Ekano AL Trail",                year: 2026, price: 5799,  lbs: 48.7, mat: "alloy"  }
   ],
   "Lite eMTB": [
@@ -1162,10 +1180,10 @@ const fmtW = v => v.toFixed(1);
 function r2Html(r2) {
   return 'R\u00B2 = <b>' + r2.toFixed(2) + '</b>' +
     '<span class="r2-term" tabindex="0">&#9432;' +
-      '<span class="r2-pop">R\u00B2 measures how much of the price variation is explained ' +
-      'by weight alone. 1.00 would mean weight predicts price perfectly; 0.00 means it ' +
-      'tells you nothing. Anything under ~0.30 means other factors \u2014 spec level, brand, ' +
-      'suspension \u2014 are driving price far more than weight is.</span>' +
+      '<span class="r2-pop">R\u00B2 measures how much of the difference in weight between these bikes lines up ' +
+      'with their price. 1.00 would mean price predicts weight perfectly; 0.00 means it ' +
+      'tells you nothing. Under ~0.30, other things \u2014 spec level, brand, ' +
+      'suspension \u2014 matter far more than price does.</span>' +
     '</span>';
 }
 
@@ -1426,6 +1444,7 @@ const DESKTOP_W = 960, DESKTOP_H = 600;
 const PHONE_CHART_MAX = 600;      // px of container width below which the phone layout is used
 const PHONE_CHART_MIN_W = 300;    // px: never draw narrower than this
 const PHONE_CHART_ASPECT = 1.15;  // height / width in the phone layout; taller spreads the dots out
+const PHONE_PX_PER_TICK = 55;     // minimum room per price label in the phone layout
 let W = DESKTOP_W, H = DESKTOP_H;
 let compactChart = false;         // true while the phone layout is in use
 let exportingChart = false;       // set by buildExportSvg() to force the desktop size
@@ -1498,7 +1517,9 @@ function displayXY(b) {
 function drawAxesAndGrid(m, X, Y, xMin, xMax, yMin, yMax) {
   const gridC = cssVar("--grid"), mutedC = cssVar("--muted"), inkC = cssVar("--ink");
 
-  for (const t of niceTicks(xMin, xMax, compactChart ? 4 : 7)) {   // fewer price ticks on a phone so "$10,000" labels don't collide
+  // Fewer price ticks on a phone, scaled to the plot's width, so "$10,000" labels don't collide.
+  const xTickCount = compactChart ? Math.max(2, Math.min(4, Math.floor((W - m.left - m.right) / PHONE_PX_PER_TICK))) : 7;
+  for (const t of niceTicks(xMin, xMax, xTickCount)) {
     svg.appendChild(svgEl("line", { x1: X(t), x2: X(t), y1: m.top, y2: H - m.bottom, stroke: gridC, "stroke-width": 1 }));
     const lbl = svgEl("text", { x: X(t), y: H - m.bottom + 20, "text-anchor": "middle", "font-size": 12, fill: mutedC });
     lbl.textContent = fmtMoney(t);
@@ -1775,7 +1796,10 @@ function renderInner() {
 // a gutter outside the plot area, and that gutter has to fit the longest
 // verdict string, "✗ not significant", at CMP_VERDICT_FS.
 const M_CMP = { top: 34, right: 170, bottom: 52, left: 66 };
+// On a phone the gutter holds two short lines; the cost figure is in the table below.
+const M_CMP_PHONE = { top: 16, right: 96, bottom: 52, left: 60 };
 const CMP_LABEL_BLOCK_H = 46;   // px of vertical space one 3-line gutter label needs
+const CMP_LABEL_BLOCK_H_PHONE = 32;   // two lines
 // Text baselines of those three lines, measured from the top of the block.
 // They must stay inside CMP_LABEL_BLOCK_H or adjacent labels start to touch.
 const CMP_BASELINES = { name: 12, verdict: 27, headline: 41 };
@@ -1867,7 +1891,8 @@ function fillNotePlaceholders(text, fits) {
 function renderCompare() {
   svg.innerHTML = "";
   resetPointHighlight();
-  const m = M_CMP;
+  const m = compactChart ? M_CMP_PHONE : M_CMP;
+  const blockH = compactChart ? CMP_LABEL_BLOCK_H_PHONE : CMP_LABEL_BLOCK_H;
   const stats = document.getElementById("fitStats");
   document.getElementById("matStats").textContent = "";
 
@@ -1958,8 +1983,8 @@ function renderCompare() {
   const plotTop = m.top + 4, plotBottom = H - m.bottom;
   let cursor = plotTop;
   for (const L of labels) {
-    L.y = Math.max(L.endY - CMP_LABEL_BLOCK_H / 2, cursor);
-    cursor = L.y + CMP_LABEL_BLOCK_H;
+    L.y = Math.max(L.endY - blockH / 2, cursor);
+    cursor = L.y + blockH;
   }
   const overflow = cursor - plotBottom;
   if (overflow > 0) for (const L of labels) L.y = Math.max(plotTop, L.y - overflow);
@@ -1989,12 +2014,12 @@ function renderCompare() {
     const verdict = svgEl("text", { x: gutterX, y: L.y + CMP_BASELINES.verdict, "font-size": CMP_VERDICT_FS, fill: sig ? inkC : mutedC });
     verdict.textContent = !L.f.reg ? "— no fit"
       : sig ? "✓ significant" + (clearsAdjusted(L.f.reg) ? " †" : "")
-            : "✗ not significant";
+            : compactChart ? "✗ not signif." : "✗ not significant";
     svg.appendChild(verdict);
 
     const headline = svgEl("text", { x: gutterX, y: L.y + CMP_BASELINES.headline, "font-size": CMP_HEADLINE_FS, fill: mutedC });
     headline.textContent = slopeHeadline(L.f.reg);
-    svg.appendChild(headline);
+    if (!compactChart) svg.appendChild(headline);
   }
 
   // Headline readout under the chart.
@@ -2083,6 +2108,7 @@ function renderCompareSummary(fits) {
 
     const cell = (text, cls, title) => {
       const td = document.createElement("td");
+      td.dataset.label = headings[tr.children.length][0];   // shown beside numbers in the phone layout
       td.textContent = text;
       if (cls) td.className = cls;
       if (title) td.title = title;
