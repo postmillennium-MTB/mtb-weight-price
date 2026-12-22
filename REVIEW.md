@@ -1,6 +1,6 @@
 # Review: Weight vs. Price MTB Scatterplot
 
-Reviewed 2026-12-22 at commit `627507b`, then the live file. Later that day five records and the home link were fixed on this branch; the fixes go live when it is merged into `main`. Figures below use the corrected data. Delete items here as they are fixed.
+Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and the home link were fixed the same day. Figures below use the corrected data. Delete items here as they are fixed.
 
 ## Bottom line
 
@@ -174,8 +174,8 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 8. Repository housekeeping
 
-- PR #1 and `claude/pmr-homepage-link-targets-2a8s33` hold the home-link fix that is now on this branch. Close PR #1 once this branch is merged.
-- `claude/sweet-euler-92pb0k` holds a second `CLAUDE.md`, from a parallel review the same day. Merge one, not both.
+- PR #1 and `claude/pmr-homepage-link-targets-2a8s33` hold an older copy of the home-link fix, now applied. Close PR #1.
+- PR #6 (`claude/sweet-euler-92pb0k`), from a parallel review the same day, fixes several items above and adds its own `CLAUDE.md`. It changes no bike data. It needs reconciling before it can merge: `CLAUDE.md`, `README.md` and one home-link comment conflict.
 - `claude/practical-shannon-cwpnro` adds a PolyForm Noncommercial license that never reached `main`, so the repo has none. Merge it or delete it; merging now means resolving one README conflict.
 
 ## 9. Not checked
