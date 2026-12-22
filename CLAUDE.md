@@ -14,7 +14,7 @@ A single-file MTB weight-vs-price scatterplot for Post Millennium Renaissance. `
 
 ## Before starting
 
-Read `REVIEW.md`: it lists open bugs and wrong records as of 2026-12-22. Delete entries as you fix them. Check open pull requests and unmerged branches for work already done.
+Read `REVIEW.md`: it lists open bugs and doubtful records as of 2026-12-22. Delete entries as you fix them. Check open pull requests and unmerged branches for work already done.
 
 ## Map of index.html
 
@@ -54,7 +54,7 @@ Search for these labels. Line numbers drift.
 - The default theme's CSS block comes first and owns `:root`, because `:root` and `[data-theme]` have equal specificity.
 - Theme buttons carry `data-theme` too, so unscoped `[data-theme="…"]` selectors restyle them (open bug).
 - An exported SVG has no stylesheet. Give chart elements their colors as attributes, not CSS classes.
-- The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked.
+- The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked. Links that leave the tool need `target="_top"`, or they open inside the frame.
 - `DEFAULT_URL_STATE.cat` must equal the initial `state.category`.
 - Renaming the storage keys `pmr_wvp_prefs` or `pmr_fx_chf` drops visitors' saved settings.
 - `SHIMMER_DURATION_MS` must not be shorter than the 1.6 s CSS animation.

@@ -1,22 +1,21 @@
 # Review: Weight vs. Price MTB Scatterplot
 
-Reviewed 2026-12-22 at commit `627507b`, which is byte-identical to the live GitHub Pages file. This review changes no code or data. Delete items here as they are fixed.
+Reviewed 2026-12-22 at commit `627507b`, then the live file. Later that day five records and the home link were fixed on this branch; the fixes go live when it is merged into `main`. Figures below use the corrected data. Delete items here as they are fixed.
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in what the page tells readers: some records are wrong, the XC headline depends on one bike, "$ per lb" rests on a choice the page never states, and on a phone the chart can't be read. Fix the first three before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in what the page tells readers: the XC headline depends on one bike, "$ per lb" rests on a choice the page never states, most records are unchecked, and on a phone the chart can't be read. Fix the first three before citing the tool in an article.
 
 ## Fix first
 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
-| 1 | Wrong bike records | Wrong facts under the PMR name | Small | 2 |
-| 2 | XC verdict depends on one bike | The headline claim doesn't hold | Small | 1.1 |
-| 3 | "$ per lb" is an inverted slope | 1.3× to 9× the other obvious estimate | Medium | 1.2 |
+| 1 | XC verdict depends on one bike | The headline claim doesn't hold | Small | 1.1 |
+| 2 | "$ per lb" is an inverted slope | 1.3× to 9× the other obvious estimate | Medium | 1.2 |
+| 3 | Most records unverified, several doubtful | Possible wrong facts under the PMR name | Medium | 2 |
 | 4 | Unreadable on phones | Point labels render at 3.8 px | Large | 3.1 |
-| 5 | Home link opens the site inside itself | Broken navigation; fix written, never merged | Two attributes | 3.2 |
-| 6 | Exported images don't disclose visitor edits | An image with the PMR credit can show a cherry-picked result | Small | 3.4 |
-| 7 | Theme buttons nearly invisible | 1.7:1 contrast | A few lines | 4 |
+| 5 | Exported images don't disclose visitor edits | An image with the PMR credit can show a cherry-picked result | Small | 3.3 |
+| 6 | Theme buttons nearly invisible | 1.7:1 contrast | A few lines | 4 |
 
 ## 1. Statistics and conclusions
 
@@ -29,15 +28,15 @@ What's right:
 
 The page says XC has a reliable slope that "survives correcting for six tests at once". Remove the Specialized Chisel FS Comp (the only alloy XC bike, $3,400, 28.4 lb) and p goes from 0.0002 to 0.079, and the figure from $1,690 to $4,472 per lb. Its Cook's distance is 5.5 against a usual flag of 4/n = 0.27. The record itself matches search results. The problem is that the other 14 bikes sit between $6,500 and $12,500, so one cheap bike sets the line.
 
-Enduro has the mirror problem: p = 0.080, and removing any one of the Trek Slash, Propain Tyee 6.1 AL Enduro or Nukeproof Mega makes it "significant".
+Enduro has the mirror problem: p = 0.091, and removing any one of the Trek Slash, Propain Tyee 6.1 AL Enduro or Nukeproof Mega makes it "significant".
 
 | Category | Page says | Carbon bikes only | Verdict survives dropping any one bike | Read |
 |---|---|---|---|---|
 | XC | significant † | p = 0.079 | no | not established |
 | Trail | significant † | p = 0.011 (loses †) | yes | holds, weaker than shown |
-| Enduro | not significant | p = 0.137 | no | borderline |
-| DH | not significant | p = 0.354 | yes | no pattern |
-| Full Power | not significant | p = 0.400 | yes | no pattern |
+| Enduro | not significant | p = 0.170 | no | borderline |
+| DH | not significant | p = 0.401 | yes | no pattern |
+| Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
 
 Fix: add several $3,000–$7,000 bikes to XC, and have the tool say "depends on one bike" when that is true.
@@ -50,9 +49,9 @@ The tool regresses weight on price, then reports 1/slope. Regressing price on we
 |---|---|---|---|
 | XC | $1,690 | $1,111 | 0.59 (0.34 to 0.85) |
 | Trail | $1,719 | $1,254 | 0.58 (0.40 to 0.76) |
-| Enduro | ($4,751) | $761 | 0.21 (−0.03 to 0.45) |
+| Enduro | ($4,952) | $747 | 0.20 (−0.04 to 0.44) |
 | DH | ($3,822) | $422 | 0.26 (−0.12 to 0.64) |
-| Full Power | n/a | n/a (upward) | −0.10 (−0.42 to 0.22) |
+| Full Power | n/a | n/a (upward) | −0.07 (−0.50 to 0.36) |
 | Lite eMTB | $860 | $675 | 1.16 (0.76 to 1.57) |
 
 Neither direction is wrong. They answer different questions, and the page doesn't say which one it answers. The inversion is also why a flat line prints as about $300,000 per lb (Trail, alloy filter). The R² tooltip adds to the muddle: it says "price variation is explained by weight", the reverse of the fit (R² itself is the same either way).
@@ -61,7 +60,7 @@ Recommendation: report the last column. "Each extra $1,000 buys about 0.6 lb les
 
 ### 1.3 The two views disagree
 
-Enduro's own tab prints "shedding 1 lb costs roughly $4,751" in bold and then "not statistically significant". All six puts the same number in parentheses and says "no reliable slope". The code comment says the two views can't tell different stories.
+Enduro's own tab prints "shedding 1 lb costs roughly $4,952" in bold and then "not statistically significant". All six puts the same number in parentheses and says "no reliable slope". The code comment says the two views can't tell different stories.
 
 ### 1.4 The carbon-vs-alloy line compares price tiers
 
@@ -74,17 +73,7 @@ Enduro's own tab prints "shedding 1 lb costs roughly $4,751" in bold and then "n
 
 ## 2. Data accuracy
 
-No record carries a source or confidence tier, which the PMR build standard requires. I checked about 25 of the 104, picked for their influence on the results or because something looked off. That is not a random sample, so don't read an error rate into it.
-
-### Wrong against the linked source
-
-| Bike | Tool says | Source says |
-|---|---|---|
-| Trek Session 9 X01 (DH) | carbon | aluminum ([Trek](https://trekbikes.com/ca/en_CA/bikes/mountain-bikes/downhill-mountain-bikes/session/session-9-x01/p/37057)) |
-| Intense M1 Pro (DH) | carbon | aluminium ([MBR](https://www.mbr.co.uk/news/i-definitely-dont-need-the-new-3199-intense-m1-downhill-frame-but-that-doesnt-stop-me-really-really-wanting-one-437602)) |
-| Norco Sight VLT CX C2 (Full Power) | alloy, $8,299 | full carbon, $7,999 ([BikeRadar](https://www.bikeradar.com/news/norco-sight-vlt-cx)) |
-| Whyte E-180 RSX (Full Power) | 51.0 lb | 26.1 kg = 57.5 lb, size M ([Whyte](https://whytebikes.com/products/e-180-rsx)) |
-| Trek Slash 9.9 XX AXS T-Type (Enduro) | $11,000 | $11,499.99 at launch ([BikeRadar](https://www.bikeradar.com/news/2024-trek-slash/)) |
+Records have no source field or confidence tier, which the PMR build standard requires. I checked about 25 of the 104, picked for their influence on the results or because something looked off. That is not a random sample, so don't read an error rate into it. Five errors were corrected on 2026-12-22 (Trek Session 9 X01, Intense M1 Pro, Norco Sight VLT CX C2, Whyte E-180 RSX and Trek Slash); each has a source comment beside it in `index.html`.
 
 ### Probably wrong: verify before editing
 
@@ -105,14 +94,10 @@ These come from search summaries or sources that disagree.
 - Matched in search results: Specialized Chisel (price, weight); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical and Marin Alpine Trail.
 - Unresolved: Devinci Troy weight; Canyon Lux; Propain Tyee AL; Scott Lumen; Transition Relay; frame material of Nukeproof Megawatt and Dissent and YT Decoy.
 
-### What the five confirmed corrections change
-
-No verdict changes. What readers see does: Full Power's "carbon … sheds 0.0 lbs" becomes 1.9 lbs, and DH goes from 14 carbon / 5 alloy to 12 / 7.
-
 ### Related
 
-- The footer says points are good to "±0.5 lb / ±a few hundred dollars". The Whyte error is 6.5 lb. Soften that until records are sourced.
-- The data stamp says July 2026, but three DH bikes were added in November.
+- The footer says points are good to "±0.5 lb / ±a few hundred dollars". The Whyte record was 6.5 lb off. Soften that until records are sourced.
+- The data stamp says July 2026, though three DH bikes were added in November and five records corrected in December. Move it after a full recheck.
 - 89 of 104 records are 2022–2024 models. A refresh is due.
 
 ## 3. Phone, embed and sharing
@@ -121,15 +106,11 @@ No verdict changes. What readers see does: Full Power's "carbon … sheds 0.0 lb
 
 At 390 px wide, the 960-unit chart scales to 0.35: point labels are 3.8 px and axis numbers 4.2 px. On All six, only category, count and cost fit; the verdict is off-screen and rows stretch tall. The page has no width-based layout rules, though the build standard asks for mobile-first. Fix: a taller phone chart without fixed labels (tap to name a bike), larger ticks, and the summary table stacked as cards.
 
-### 3.2 Home link nests the site
-
-On the live wrapper, "← Post Millennium Renaissance" loads the homepage inside the frame. The fix (`target="_top"` on two links) already exists in [PR #1](https://github.com/postmillennium-MTB/mtb-weight-price/pull/1), open since October. It no longer merges cleanly (a footer conflict), so re-apply it. A July branch, `claude/pmr-homepage-link-targets-2a8s33`, holds the same change.
-
-### 3.3 Copy link doesn't copy on the PMR page
+### 3.2 Copy link doesn't copy on the PMR page
 
 The wrapper's iframe has no clipboard permission, so Chromium shows a prompt box. Adding `allow="clipboard-write"` to the iframe in `pmr-website/mtb-weight-price/index.html` fixes it (tested locally). Separately, the link points at github.io, so people who follow it skip the site and get no preview card. Build it from `https://www.postmillenniumrenaissance.com/mtb-weight-price/`; the wrapper already forwards the `#` part.
 
-### 3.4 Exported images don't disclose visitor edits
+### 3.3 Exported images don't disclose visitor edits
 
 A saved PNG or SVG keeps the PMR credit line and data date whatever the visitor changed.
 
@@ -140,7 +121,7 @@ A saved PNG or SVG keeps the PMR credit line and data date whatever the visitor 
 
 Fix: add "Includes visitor edits" to the image credit line, and name the filter on All six. The CSV already flags edits.
 
-### 3.5 Article embeds and previews
+### 3.4 Article embeds and previews
 
 - With the table closed the page is about 1,270 px tall on desktop and 1,440 px on a phone; All six is far taller. A compact `#embed=1` view (chart and controls) would avoid nested scrolling in Pinkbike articles.
 - The tool has no meta description, social preview tags or favicon. The wrapper covers the PMR page, not direct github.io links.
@@ -193,7 +174,8 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 8. Repository housekeeping
 
-- PR #1: re-apply the change and close it (3.2).
+- PR #1 and `claude/pmr-homepage-link-targets-2a8s33` hold the home-link fix that is now on this branch. Close PR #1 once this branch is merged.
+- `claude/sweet-euler-92pb0k` holds a second `CLAUDE.md`, from a parallel review the same day. Merge one, not both.
 - `claude/practical-shannon-cwpnro` adds a PolyForm Noncommercial license that never reached `main`, so the repo has none. Merge it or delete it; merging now means resolving one README conflict.
 
 ## 9. Not checked

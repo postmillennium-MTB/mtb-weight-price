@@ -515,7 +515,8 @@
 <div class="wrap">
   <header>
     <h1>Weight vs. Price <span>// what a pound costs</span></h1>
-    <a class="home-link" href="https://www.postmillenniumrenaissance.com/">&larr; Post Millennium Renaissance</a>
+    <!-- target="_top": inside the PMR page's iframe, a plain link would open the whole site in the frame. -->
+    <a class="home-link" href="https://www.postmillenniumrenaissance.com/" target="_top">&larr; Post Millennium Renaissance</a>
   </header>
   <p class="subtitle">Flagship-tier mountain bikes plotted by MSRP and claimed weight, with model year. Toggle the fit line to see the going rate for a lighter bike — no free lunches, only tradeoffs.</p>
 
@@ -635,7 +636,7 @@
 
   <footer>
     Prices are approximate US MSRP at launch; weights are manufacturer-claimed or magazine-verified for the listed build (typically size M/L, tubeless, no pedals). Treat individual points as ±0.5 lb / ±a few hundred dollars — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
-    <br>A <a href="https://www.postmillenniumrenaissance.com/">Post Millennium Renaissance</a> tool.
+    <br>A <a href="https://www.postmillenniumrenaissance.com/" target="_top">Post Millennium Renaissance</a> tool.
   </footer>
 </div>
 
@@ -822,7 +823,8 @@ const DATA = {
   ],
   "Enduro": [
     { name: "Santa Cruz Megatower X0 AXS RSV", year: 2024, price: 11299, lbs: 34.4, mat: "carbon" },
-    { name: "Trek Slash 9.9 XX AXS T-Type",    year: 2024, price: 11000, lbs: 35.6, mat: "carbon" },
+    // Price corrected 2026-12-22: US$11,499.99 at launch (bikeradar.com/news/2024-trek-slash, Sept 2023).
+    { name: "Trek Slash 9.9 XX AXS T-Type",    year: 2024, price: 11499, lbs: 35.6, mat: "carbon" },
     { name: "Specialized S-Works Enduro",      year: 2023, price: 12000, lbs: 34.0, mat: "carbon" },
     { name: "Yeti SB160 T4",                   year: 2024, price: 11300, lbs: 33.9, mat: "carbon" },
     { name: "Orbea Rallon M-LTD",              year: 2023, price: 10000, lbs: 32.6, mat: "carbon" },
@@ -844,14 +846,17 @@ const DATA = {
   ],
   "DH": [
     { name: "Santa Cruz V10 DH X01",             year: 2023, price: 10300, lbs: 37.5, mat: "carbon" },
-    { name: "Trek Session 9 X01",                year: 2023, price: 8000,  lbs: 37.8, mat: "carbon" },
+    // Frame corrected 2026-12-22: "Alpha Platinum Aluminum" in Trek's spec (trekbikes.com, Session 9 X01).
+    { name: "Trek Session 9 X01",                year: 2023, price: 8000,  lbs: 37.8, mat: "alloy"  },
     { name: "Specialized Demo Race",             year: 2023, price: 7500,  lbs: 38.3, mat: "alloy"  },
     { name: "Commencal Supreme DH V5 Signature", year: 2024, price: 7900,  lbs: 39.0, mat: "alloy"  },
     { name: "Canyon Sender CFR",                 year: 2024, price: 7000,  lbs: 36.8, mat: "carbon" },
     { name: "YT Tues Core 4",                    year: 2024, price: 6500,  lbs: 38.1, mat: "carbon" },
     { name: "Giant Glory Advanced",              year: 2024, price: 7200,  lbs: 37.9, mat: "carbon" },
     { name: "Pivot Phoenix 29 Team",             year: 2023, price: 11000, lbs: 36.9, mat: "carbon" },
-    { name: "Intense M1 Pro",                    year: 2024, price: 8000,  lbs: 38.5, mat: "carbon" },
+    // Frame corrected 2026-12-22: 6061 aluminium (mbr.co.uk on the 2024 M1 frame; Vital MTB lists
+    // this build as "M1 Alloy Pro").
+    { name: "Intense M1 Pro",                    year: 2024, price: 8000,  lbs: 38.5, mat: "alloy"  },
     { name: "Norco Aurum HSP C1",                year: 2023, price: 9000,  lbs: 38.8, mat: "carbon" },
     { name: "GT Fury Team",                      year: 2022, price: 6800,  lbs: 38.6, mat: "carbon" },
     { name: "Scott Gambler 900 Tuned",           year: 2022, price: 7700,  lbs: 36.5, mat: "carbon" },
@@ -881,10 +886,13 @@ const DATA = {
     { name: "YT Decoy Core 5",                       year: 2024, price: 8500,  lbs: 50.7, mat: "carbon" },
     { name: "Mondraker Crafty Carbon RR",            year: 2024, price: 10500, lbs: 51.0, mat: "carbon" },
     { name: "Devinci E-Troy GX AXS",                 year: 2025, price: 8499,  lbs: 51.5, mat: "alloy"  },
-    { name: "Norco Sight VLT CX C2",                 year: 2025, price: 8299,  lbs: 49.0, mat: "alloy"  },
+    // Frame and price corrected 2026-12-22: full carbon, US$7,999 (bikeradar.com/news/norco-sight-vlt-cx).
+    { name: "Norco Sight VLT CX C2",                 year: 2025, price: 7999,  lbs: 49.0, mat: "carbon" },
     { name: "Ibis Oso GX AXS",                       year: 2025, price: 5999,  lbs: 52.0, mat: "carbon" },
     { name: "Nukeproof Megawatt Elite",              year: 2024, price: 7500,  lbs: 53.5, mat: "alloy"  },
-    { name: "Whyte E-180 RSX",                       year: 2024, price: 9500,  lbs: 51.0, mat: "alloy"  },
+    // Weight corrected 2026-12-22: 26.1 kg in size M (whytebikes.com/products/e-180-rsx).
+    // Price not confirmed: Whyte lists £5,499 and no US price.
+    { name: "Whyte E-180 RSX",                       year: 2024, price: 9500,  lbs: 57.5, mat: "alloy"  },
     { name: "Propain Ekano AL Trail",                year: 2026, price: 5799,  lbs: 48.7, mat: "alloy"  }
   ],
   "Lite eMTB": [

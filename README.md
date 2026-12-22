@@ -5,7 +5,7 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
 
-> **Check before citing.** The bike data has no per-record sources, and a spot check on 2026-12-22 found wrong records. The XC result also depends on a single bike. Details are in [REVIEW.md](REVIEW.md).
+> **Check before citing.** Most records have no source. A spot check on 2026-12-22 led to five corrections and left other figures in doubt. The XC result also depends on a single bike. Details are in [REVIEW.md](REVIEW.md).
 
 ## What it does
 
@@ -36,21 +36,21 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 
 ## Data
 
-Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital MTB and magazine reviews (MBR, BikeRadar and others), then assembled by hand. Three DH bikes were added in November 2026. There is no live feed.
+Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital MTB and magazine reviews (MBR, BikeRadar and others), then assembled by hand. Three DH bikes were added in November 2026, and five records were corrected in December 2026. There is no live feed.
 
 - **Price:** launch or list price in US dollars, mostly for the top build of each model. Not street price. Whether a figure is launch or current list isn't recorded.
 - **Weight:** manufacturer-claimed or magazine-tested, usually a middle size without pedals.
 - **Year:** approximate. Brands don't use model years consistently.
 - **Frame material:** main frame only. Some "carbon" bikes have alloy rear triangles.
-- **Confidence:** not recorded. Treat every record as unverified.
+- **Confidence:** not recorded. Corrected records carry a source comment; treat the rest as unverified.
 
 | Category | Bikes | Carbon | Alloy |
 |---|---|---|---|
 | XC | 15 | 14 | 1 |
 | Trail | 19 | 14 | 5 |
 | Enduro | 20 | 16 | 4 |
-| DH | 19 | 14 | 5 |
-| Full Power | 18 | 12 | 6 |
+| DH | 19 | 12 | 7 |
+| Full Power | 18 | 13 | 5 |
 | Lite eMTB | 13 | 11 | 2 |
 
 The carbon-vs-alloy readout needs at least two of each, so it shows everywhere except XC. It compares averages across different models and price levels. It is not a like-for-like frame swap.
