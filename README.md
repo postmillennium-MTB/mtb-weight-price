@@ -12,21 +12,25 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 - Six category tabs (XC, Trail, Enduro, DH, Full Power eMTB, Lite eMTB), plus **All six**, which draws every fit line on one chart and says whether each slope is significant. Opens on Trail.
 - Units (lbs/kg), currency (USD/CHF), frame material (both/carbon/alloy), fit line on/off, four color schemes.
 - Hover or tap a dot on a category tab for details, including how far it sits from the fit line.
+- On phones (under 600 px wide) the chart is redrawn taller at its real size. Bike names are left off the dots; tap one. Exported images keep the desktop layout.
 - A sortable bike table: hide bikes, nudge weight (0.1 lb steps) or price ($50 steps), or add your own.
-- Save the chart as PNG or SVG with a credit line and data date. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
+- Save the chart as PNG or SVG with a credit line and data date. If the viewer has added, adjusted or hidden bikes, the image says so under its title. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
 
 ## Reading the numbers
 
 | Readout | What it is |
 |---|---|
 | Fit line | Least-squares regression of **weight on price** (price is the x-axis) |
-| Cost per lb shed | 1 ÷ slope. Regressing price on weight instead gives a smaller figure (this one × R²) |
+| $1,000 buys | The weight the fit line drops for each extra $1,000 of list price (the slope itself) |
 | R² | Share of the variation the line explains |
 | p-value | Two-tailed Student-t test of slope = 0, with n − 2 degrees of freedom |
 | Significant | p < 0.05 |
 | † | Also p < 0.0083 (0.05 ÷ 6, the Bonferroni correction for six tests) |
 | Figure in parentheses (All six) | Slope not significant: arithmetic, not a finding |
 | n/a | Slope points upward |
+| Verdict is fragile | Leaving out one particular bike would change the significant / not significant verdict |
+
+The tool used to headline a cost per pound (1 ÷ slope). That equals the price-on-weight figure divided by R², so the weaker the fit, the dearer a pound looked: Enduro read over $4,700 per lb against about $750 from regressing price on weight.
 
 - "Not significant" means this sample can't tell, not that there is no relationship. With 13–20 bikes per category the test has little power.
 - These are observational, cross-brand bikes. A significant slope shows that price and weight move together, not that spending more causes lightness.
@@ -55,7 +59,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 
 The carbon-vs-alloy readout needs at least two of each, so it shows everywhere except XC. It compares averages across different models and price levels. It is not a like-for-like frame swap.
 
-CHF is a conversion of US prices, not Swiss retail. The rate is the ECB reference rate from Frankfurter, cached for 5 days. If the fetch fails, the tool uses an older cached rate, then a built-in 0.80. The footer says which is in use.
+CHF is a conversion of US prices, not Swiss retail. The rate is the ECB reference rate from Frankfurter, cached for 5 days. If the fetch fails, the tool uses an older cached rate, then a built-in 0.866 (the published rate on 21 December 2026). The footer says which is in use.
 
 ## Editing the data
 
@@ -88,7 +92,7 @@ Only non-default values appear in the address bar; "Copy link" writes all of the
 
 Theme, unit and currency are saved in the visitor's browser. Added bikes, adjustments and checkboxes are not saved and don't travel with a link.
 
-Inside an iframe, downloads fail if the host's sandbox lacks `allow-downloads`, and copying a link needs `allow="clipboard-write"` (without it a prompt box appears).
+Inside an iframe, downloads fail if the host's sandbox lacks `allow-downloads`. "Copy link" works in the site's frame without extra permission; if the browser refuses, the link appears in a box to copy by hand.
 
 ## Hosting
 

@@ -1,21 +1,17 @@
 # Review: Weight vs. Price MTB Scatterplot
 
-Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and the home link were fixed the same day. Figures below use the corrected data. Delete items here as they are fixed.
+Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and the home link were fixed the same day. Figures below use the corrected data. Delete items here as they are fixed. Items fixed by PR #6 (headline figure, phone layout, theme buttons and others) have been removed.
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in what the page tells readers: the XC headline depends on one bike, "$ per lb" rests on a choice the page never states, most records are unchecked, and on a phone the chart can't be read. Fix the first three before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in the data: the XC headline depends on one bike and most records are unchecked. Deal with both before citing the tool in an article.
 
 ## Fix first
 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
-| 1 | XC verdict depends on one bike | The headline claim doesn't hold | Small | 1.1 |
-| 2 | "$ per lb" is an inverted slope | 1.3× to 9× the other obvious estimate | Medium | 1.2 |
-| 3 | Most records unverified, several doubtful | Possible wrong facts under the PMR name | Medium | 2 |
-| 4 | Unreadable on phones | Point labels render at 3.8 px | Large | 3.1 |
-| 5 | Exported images don't disclose visitor edits | An image with the PMR credit can show a cherry-picked result | Small | 3.3 |
-| 6 | Theme buttons nearly invisible | 1.7:1 contrast | A few lines | 4 |
+| 1 | XC verdict depends on one bike | The tool now says so, but the headline claim still doesn't hold | Small (find bikes) | 1.1 |
+| 2 | Most records unverified, several doubtful | Possible wrong facts under the PMR name | Medium | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -39,28 +35,17 @@ Enduro has the mirror problem: p = 0.091, and removing any one of the Trek Slash
 | Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
 
-Fix: add several $3,000–$7,000 bikes to XC, and have the tool say "depends on one bike" when that is true.
+The tool now warns when one bike decides a verdict. Still to do: add several $3,000–$7,000 bikes to XC.
 
-### 1.2 "$ per lb" is the inverse of the slope
+### 1.2 The uncertainty isn't shown
 
-The tool regresses weight on price, then reports 1/slope. Regressing price on weight (the usual hedonic setup) gives that number × R².
+The tool reports what $1,000 buys, without a range around it. 95% intervals, in lb per extra $1,000:
 
-| Category | Shown | Price on weight | lb saved per extra $1,000 (95% interval) |
-|---|---|---|---|
-| XC | $1,690 | $1,111 | 0.59 (0.34 to 0.85) |
-| Trail | $1,719 | $1,254 | 0.58 (0.40 to 0.76) |
-| Enduro | ($4,952) | $747 | 0.20 (−0.04 to 0.44) |
-| DH | ($3,822) | $422 | 0.26 (−0.12 to 0.64) |
-| Full Power | n/a | n/a (upward) | −0.07 (−0.50 to 0.36) |
-| Lite eMTB | $860 | $675 | 1.16 (0.76 to 1.57) |
+| XC | Trail | Enduro | DH | Full Power | Lite eMTB |
+|---|---|---|---|---|---|
+| 0.34 to 0.85 | 0.40 to 0.76 | −0.04 to 0.44 | −0.12 to 0.64 | −0.50 to 0.36 | 0.76 to 1.57 |
 
-Neither direction is wrong. They answer different questions, and the page doesn't say which one it answers. The inversion is also why a flat line prints as about $300,000 per lb (Trail, alloy filter). The R² tooltip adds to the muddle: it says "price variation is explained by weight", the reverse of the fit (R² itself is the same either way).
-
-Recommendation: report the last column. "Each extra $1,000 buys about 0.6 lb less weight (0.4 to 0.8)." That is the line as drawn. It never blows up, an interval crossing zero *is* the "not significant" verdict, and the parentheses, † and n/a can all go. It also matches the homepage card, "How much weight does a $1 save?"
-
-### 1.3 The two views disagree
-
-Enduro's own tab prints "shedding 1 lb costs roughly $4,952" in bold and then "not statistically significant". All six puts the same number in parentheses and says "no reliable slope". The code comment says the two views can't tell different stories.
+An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
 ### 1.4 The carbon-vs-alloy line compares price tiers
 
@@ -97,31 +82,16 @@ These come from search summaries or sources that disagree.
 ### Related
 
 - The footer says points are good to "±0.5 lb / ±a few hundred dollars". The Whyte record was 6.5 lb off. Soften that until records are sourced.
-- The data stamp says July 2026, though three DH bikes were added in November and five records corrected in December. Move it after a full recheck.
+- The data stamp mentions the November DH additions but not the five December corrections. Move it after a full recheck.
 - 89 of 104 records are 2022–2024 models. A refresh is due.
 
-## 3. Phone, embed and sharing
+## 3. Embed and sharing
 
-### 3.1 Unreadable on phones
+### 3.1 Shared links skip the site
 
-At 390 px wide, the 960-unit chart scales to 0.35: point labels are 3.8 px and axis numbers 4.2 px. On All six, only category, count and cost fit; the verdict is off-screen and rows stretch tall. The page has no width-based layout rules, though the build standard asks for mobile-first. Fix: a taller phone chart without fixed labels (tap to name a bike), larger ticks, and the summary table stacked as cards.
+"Copy link" points at github.io, so people who follow it skip the site and get no preview card. Build it from `https://www.postmillenniumrenaissance.com/mtb-weight-price/`; the wrapper already forwards the `#` part.
 
-### 3.2 Copy link doesn't copy on the PMR page
-
-The wrapper's iframe has no clipboard permission, so Chromium shows a prompt box. Adding `allow="clipboard-write"` to the iframe in `pmr-website/mtb-weight-price/index.html` fixes it (tested locally). Separately, the link points at github.io, so people who follow it skip the site and get no preview card. Build it from `https://www.postmillenniumrenaissance.com/mtb-weight-price/`; the wrapper already forwards the `#` part.
-
-### 3.3 Exported images don't disclose visitor edits
-
-A saved PNG or SVG keeps the PMR credit line and data date whatever the visitor changed.
-
-- Hide the Chisel and XC goes from $1,690 per lb (significant) to $4,472 (not). The image draws the new line with no sign a bike is missing.
-- One made-up $1,500, 22 lb bike moves Trail from $1,719 to $8,440 per lb. Only its red ink marks it.
-- Nudged bikes get an asterisk that the image doesn't explain.
-- An All-six export with the Alloy filter on never says "alloy". Category exports do name the filter.
-
-Fix: add "Includes visitor edits" to the image credit line, and name the filter on All six. The CSV already flags edits.
-
-### 3.4 Article embeds and previews
+### 3.2 Article embeds and previews
 
 - With the table closed the page is about 1,270 px tall on desktop and 1,440 px on a phone; All six is far taller. A compact `#embed=1` view (chart and controls) would avoid nested scrolling in Pinkbike articles.
 - The tool has no meta description, social preview tags or favicon. The wrapper covers the PMR page, not direct github.io links.
@@ -131,9 +101,6 @@ Fix: add "Includes visitor edits" to the image credit line, and name the filter 
 
 | Bug | Detail | Fix |
 |---|---|---|
-| Theme buttons unreadable | Buttons carry `data-theme`, so each takes its own theme's colors. "Val di Sole" is 1.9:1 on the default theme and 1.7:1 on Rampage. | Prefix the theme CSS selectors with `html` (tested) |
-| Clipped labels | In the default XC view three labels run off the right edge and two pairs overlap; one runs off in Enduro | Keep the fallback label position inside the chart |
-| Wrong currency symbol | ₣ is the French franc | Write "CHF" |
 | "red dashed line" | The line is blue in Rampage, orange in Val di Sole | Say "dashed line" |
 | Gridline labels | Some narrow ranges step by 0.25 but print one decimal (32.8, 33.0, 33.3) | Print two decimals for those steps |
 | CHF +/− | At the fallback rate, +₣50 then −₣50 leaves +₣1 and marks the bike adjusted | Step in whole CHF |
@@ -148,7 +115,6 @@ Fix: add "Includes visitor edits" to the image credit line, and name the filter 
 - Pressing +, − or a checkbox by keyboard drops focus back to the top of the page.
 - Tabs ignore arrow keys; "Show table" lacks `aria-expanded`.
 - Touch targets are 22–33 px (apart from the tabs) against a 40 px standard.
-- Rampage's grey and accent text fall to 4.1:1 on the page background (4.5 needed).
 
 ## 6. Build-standard audit
 
@@ -156,12 +122,12 @@ Fix: add "Includes visitor edits" to the image credit line, and name the filter 
 |---|---|---|
 | Data separation | Partial | No `END OF DATA` marker; exchange-rate code sits above the data; comparison sentences live inside render functions |
 | Repetition | Mostly clean | "Six" is typed into several sentences, so a seventh category would read wrong although the math adjusts |
-| Hard-coded values | Partial | Label offsets, axis padding, the 0.56 character-width factor and the 0.3 weak-fit cutoff are inline |
+| Hard-coded values | Partial | Label offsets and axis padding are inline |
 | Comments | Strong | The best part of the file. One is stale: `renderMatStats` says a third material is silently ignored, but the code shows a message. No file map; the header sits above `<!DOCTYPE>`, pushing the charset tag past byte 1,024 |
 | Naming | Clean | |
 | Extensibility | Good | A third frame material disables the carbon/alloy line, as the code documents |
 
-Non-negotiables: one file and no libraries, yes; two network requests (exchange rate and a 166 KB background texture); mobile-first, no; iframe-ready, partly.
+Non-negotiables: one file and no libraries, yes; two network requests (exchange rate and a 166 KB background texture); mobile-first, a phone layout but desktop styles are still the base; iframe-ready, mostly.
 
 ## 7. Ideas for readers who aren't statisticians
 
@@ -175,7 +141,6 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 ## 8. Repository housekeeping
 
 - PR #1 and `claude/pmr-homepage-link-targets-2a8s33` hold an older copy of the home-link fix, now applied. Close PR #1.
-- PR #6 (`claude/sweet-euler-92pb0k`), from a parallel review the same day, fixes several items above and adds its own `CLAUDE.md`. It changes no bike data. It needs reconciling before it can merge: `CLAUDE.md`, `README.md` and one home-link comment conflict.
 - `claude/practical-shannon-cwpnro` adds a PolyForm Noncommercial license that never reached `main`, so the repo has none. Merge it or delete it; merging now means resolving one README conflict.
 
 ## 9. Not checked

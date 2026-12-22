@@ -29,7 +29,8 @@ Search for these labels. Line numbers drift.
 | `   COMPARISON VIEW ("All six")` | tab id, line colors, explanatory text |
 | `SESSION-ONLY BIKE STATE` | visitor edits |
 | `   DATA VALIDATION` | load-time sanity checks |
-| `SIGNIFICANCE TEST` | p-value math and `linReg` |
+| `SIGNIFICANCE TEST` | p-value math, `linReg`, headline helpers (`weightPerSpend`), leave-one-out check (`verdictFlips`) |
+| `DESKTOP_W`, `sizeChart` | chart size; the phone layout below 600 px |
 | `COMPARISON VIEW RENDER` | All-six chart, table and sentences |
 | `ADJUSTMENT TABLE` | bike table and sorting |
 | `UI WIRING` | tabs, toggles, shimmer, add-bike form |
@@ -41,7 +42,7 @@ Search for these labels. Line numbers drift.
 
 - **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Then update the counts in `README.md` and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
 - **Category:** a `DATA` key; a `CATEGORY_COLORS` entry; a `--cat-*` color in both the Fort William and Val di Sole CSS blocks; reword the sentences that say "six".
-- **Theme:** a CSS block with the full token set (see the header comment) and a button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
+- **Theme:** a CSS block with the full token set (see the header comment) and a `data-theme-btn` button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
 - **Frame material:** a `MATERIALS` key. `renderMatStats()` handles exactly two.
 - **Sortable column or shimmer group:** `SORT_COLUMNS` or `SHIMMER_GROUPS`.
 
@@ -52,7 +53,10 @@ Search for these labels. Line numbers drift.
 - After touching `logGamma`, `betaContinuedFraction` or `incompleteBeta`, run the check. A wrong p-value looks plausible on screen.
 - Visitor text goes through `textContent`, never `innerHTML`. `fitStats` uses `innerHTML`, so escape any literal `<` there.
 - The default theme's CSS block comes first and owns `:root`, because `:root` and `[data-theme]` have equal specificity.
-- Theme buttons carry `data-theme` too, so unscoped `[data-theme="…"]` selectors restyle them (open bug).
+- Theme buttons use `data-theme-btn`, not `data-theme`: a `[data-theme="…"]` selector would paint each button in its own theme.
+- Lead with what $1,000 buys, not a cost per pound. 1 / (slope of weight on price) inflates the price of a pound when R² is low.
+- A change to chart layout has two sizes to check: phone (`compactChart`) and desktop. Exports always use desktop.
+- Exports must disclose visitor edits. A new way for visitors to change the data needs counting in `viewerEditsNote()`.
 - An exported SVG has no stylesheet. Give chart elements their colors as attributes, not CSS classes.
 - The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked. Links that leave the tool need `target="_top"`, or they open inside the frame.
 - `DEFAULT_URL_STATE.cat` must equal the initial `state.category`.
