@@ -11,7 +11,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC verdict depends on one bike | The tool now says so, but the headline claim still doesn't hold | Small (find bikes) | 1.1 |
-| 2 | Scott Gambler record looks wrong; most others unchecked | The Gambler decides the DH verdict | Owner's call, then medium | 2 |
+| 2 | Most records unchecked | The DH verdict rests on an unconfirmed Gambler price | Owner's call, then medium | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -31,7 +31,7 @@ Enduro has the mirror problem: p = 0.066, and removing any one of the Trek Slash
 | XC | significant † | p = 0.079 | no | not established |
 | Trail | significant † | p = 0.003 | yes | holds |
 | Enduro | not significant | p = 0.170 | no | borderline |
-| DH | not significant (p = 0.076) | p = 0.401 | no (Norco Aurum) | borderline, see 2 |
+| DH | significant (p = 0.035) | p = 0.235 | no (four bikes) | fragile, see 2 |
 | Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
 
@@ -43,7 +43,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.85 | 0.42 to 0.86 | −0.02 to 0.44 | −0.03 to 0.63 | −0.50 to 0.36 | 0.75 to 1.44 |
+| 0.34 to 0.85 | 0.42 to 0.86 | −0.02 to 0.44 | 0.04 to 0.86 | −0.50 to 0.36 | 0.75 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -63,16 +63,11 @@ Records have no source field or confidence tier, which the PMR build standard re
 Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VLT CX C2, Whyte E-180 RSX, Trek Slash.
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
-
-### Waiting on the owner
-
-| Bike | Tool says | Found | Effect |
-|---|---|---|---|
-| Scott Gambler 900 Tuned (2022) | $7,700, 36.5 lb | 33.5 lb (15.2 kg) and €9,599 ([EurekaBike](https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022)). US$9,599.99 appeared in search results for a retailer page that has since gone | With $9,599 and 33.5 lb, DH turns significant (p = 0.035) but rests on four single bikes. Removing the record: p = 0.069 |
+Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decides the DH verdict.
 
 ### Still unconfirmed
 
-- Price: Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
+- Price: Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
 - Weight: Devinci Chainsaw DH (39.5 lb; devinci.com gives 38.47 lb for the later GX 7s Air); Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight).
 - Whole record or frame material: Canyon Lux, Propain Tyee AL, Nukeproof Megawatt and Dissent.
 - Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
