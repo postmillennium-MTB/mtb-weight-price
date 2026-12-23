@@ -126,26 +126,7 @@ The other four categories have not had a pass.
 
 ### Enduro pass, 2026-12-23
 
-Source: a Gemini research report, treated as leads; same rules as DH. Sites that refuse the reader (Pinkbike, BikeRumor, Santa Cruz, Specialized, Trek and others) were not used.
-
-- **Removed:** "Propain Tyee 6.1 AL Enduro". Its $3,999 and 34.2 lb are the starting price and a custom build's weight from a review of the carbon Tyee 6.1 CF.
-- **Corrected (9):** Trek Slash XX (weight), Norco Sight C1, Commencal Meta SX (price), Nukeproof Mega 297 Pro, YT Capra (price), Scott Ransom, Rocky Mountain Altitude, Giant Reign Pro 0 (price only, $8,800 to $12,500), Canyon Strive (weight only).
-- **Added (12):** seven from Loam Wolf's 2022 shootout, Trek Slash X0, two Transitions, Devinci Spartan, Santa Cruz Nomad.
-- **Second pass, the nine first left unsourced:**
-  - Same bike, now sourced: Santa Cruz Megatower ($11,299 / 34.4 to $9,749 / 34.9; shop page states no year), Yeti SB160 XX T-Type ($11,300 / 33.9 to $10,500 / 33.6), Orbea Rallon M-LTD (2023 / $10,000 / 32.6 to 2022 / $10,999 / 31.3).
-  - Replaced by a documented build of the same model: Specialized S-Works Enduro (2023 to 2020), Ibis HD6 (XX AXS to XT with carbon wheels), Pivot Firebird (Team XTR to Pro XT/XTR Air), Devinci Spartan HP (2023 to 2022 GX), Propain Tyee 6 (carbon "CF Ultimate", not found, to the alloy Shred2).
-  - Sunn Radical Finest: weight confirmed (16.6 kg); no US price exists on any page read.
-- **Not added:** Loam Wolf's 2026 group test fitted its own tires, so its weights are not as sold. The Pivot Firebird Pro XO review bike had a wheel upgrade that may not be in the quoted price. Stumpjumper EVO, Offering, Spectral and Troy are filed as Trail here.
-- **Years inferred:** Transition states none; the Nomad's is the review date.
-
-| Test | Bikes | lb per $1,000 | p |
-|---|---|---|---|
-| All records | 31 | 0.40 | 0.002 |
-| Only price and weight both linked | 28 | 0.46 | 0.001 |
-| 2023 and newer only | 21 | 0.41 | 0.001 |
-| Without the 2022 shootout bikes | 23 | 0.44 | <0.001 |
-| Frame material held fixed | 31 | 0.26 | 0.095 |
-| Carbon only | 23 | 0.25 | 0.125 |
+What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md). Still open: the trend does not hold among carbon bikes alone (23 bikes, p = 0.13) or with frame material held fixed (p = 0.095), and the Canyon Strive price, Sunn Radical Finest price and Giant Reign Pro 0 weight are unconfirmed.
 
 ### Still unconfirmed
 
