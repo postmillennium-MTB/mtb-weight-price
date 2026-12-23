@@ -143,7 +143,16 @@ Priorities are in [REVIEW.md](REVIEW.md). Longer-term ideas:
 | `README.md` | This file |
 | `REVIEW.md` | Dated review: open bugs, data errors, suggestions |
 | `CLAUDE.md` | Instructions for Claude sessions working on this repo |
+| `LICENSE` | PolyForm Noncommercial 1.0.0, with the copyright notice |
 
 ## Working with Claude on this file
 
 Ask in plain words, for example "Add these five XC bikes and verify each against a source" or "Fix items 1 and 2 from the review". `CLAUDE.md` carries the rules: one file, no invented data, and a check to run after data changes.
+
+## License
+
+Copyright (c) 2026 Post Millennium Renaissance (https://www.postmillenniumrenaissance.com).
+
+Released under the [PolyForm Noncommercial License 1.0.0](LICENSE). In short: free to use, copy, modify and share for any noncommercial purpose, including personal use, research, education, and use by charities, environmental-protection organizations and government institutions. Commercial use needs a separate license; ask through postmillenniumrenaissance.com. Copies must keep the `Required Notice:` line in `LICENSE`. The license text controls over this summary.
+
+Facts, figures and quotations taken from third-party studies and sources remain the property of their authors. This license covers only this project's own code, selection and arrangement of material, and original text. Third-party components keep their own licenses.
