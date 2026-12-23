@@ -916,29 +916,54 @@ const DATA = {
     { name: "Marin Rift Zone 2",                   year: 2024, price: 2400,  lbs: 33.8, mat: "alloy"  }
   ],
   "Enduro": [
-    { name: "Santa Cruz Megatower X0 AXS RSV", year: 2024, price: 11299, lbs: 34.4, mat: "carbon" },
-    // Price corrected 2026-12-22: US$11,499.99 at launch (bikeradar.com/news/2024-trek-slash, Sept 2023).
-    { name: "Trek Slash 9.9 XX AXS T-Type",    year: 2024, price: 11499, lbs: 35.6, mat: "carbon" },
-    { name: "Specialized S-Works Enduro",      year: 2023, price: 12000, lbs: 34.0, mat: "carbon" },
-    { name: "Yeti SB160 T4",                   year: 2024, price: 11300, lbs: 33.9, mat: "carbon" },
-    { name: "Orbea Rallon M-LTD",              year: 2023, price: 10000, lbs: 32.6, mat: "carbon" },
-    { name: "Canyon Strive CFR LTD",           year: 2023, price: 8000,  lbs: 33.5, mat: "carbon" },
-    { name: "Ibis HD6 XX AXS",                 year: 2024, price: 11000, lbs: 33.8, mat: "carbon" },
-    { name: "Pivot Firebird Team XTR",         year: 2024, price: 11100, lbs: 33.6, mat: "carbon" },
-    { name: "Rocky Mountain Altitude C90",     year: 2024, price: 11000, lbs: 34.6, mat: "carbon" },
-    { name: "Giant Reign Advanced Pro 0",      year: 2023, price: 8800,  lbs: 34.8, mat: "carbon" },
-    { name: "Norco Sight C1",                  year: 2024, price: 9000,  lbs: 35.3, mat: "carbon" },
-    { name: "Propain Tyee 6 CF Ultimate",      year: 2024, price: 7500,  lbs: 33.9, mat: "carbon" },
-    { name: "YT Capra Core 5",                 year: 2024, price: 6800,  lbs: 34.6, mat: "carbon" },
-    { name: "Commencal Meta SX V5 Signature",  year: 2024, price: 6900,  lbs: 36.4, mat: "alloy"  },
-    { name: "Scott Ransom 900 RC",             year: 2024, price: 10000, lbs: 33.3, mat: "carbon" },
-    { name: "Devinci Spartan HP GX AXS",       year: 2023, price: 7299,  lbs: 35.5, mat: "carbon" },
-    { name: "Propain Tyee 6.1 AL Enduro",      year: 2026, price: 3999,  lbs: 34.2, mat: "alloy"  },
-    { name: "Sunn Radical Finest",             year: 2025, price: 6800,  lbs: 36.6, mat: "carbon" },
-    { name: "Nukeproof Mega 297 Alloy Pro",    year: 2024, price: 4299,  lbs: 34.1, mat: "alloy"  },
+    { name: "Santa Cruz Megatower X0 AXS RSV",   year: 2024, price: 11299, lbs: 34.4, mat: "carbon" },
+    // Price corrected 2026-12-22 (launch US$11,499.99). Weight corrected 2026-12-23: two shop listings give
+    // 15.50 kg (34.2 lb) claimed, size M. Trek's own page refused the reader; 35.6 was supported by neither.
+    { name: "Trek Slash 9.9 XX AXS T-Type",      year: 2024, price: 11499, lbs: 34.2, mat: "carbon", priceSrc: "https://www.bikeradar.com/news/2024-trek-slash", lbsSrc: "https://www.teamcycles.com/bikes/mountain-bikes/trek-slash-99-xx-axs-t-type-gen-6-full-suspension-mountain-bike-in-daintree__31905" },
+    { name: "Specialized S-Works Enduro",        year: 2023, price: 12000, lbs: 34.0, mat: "carbon" },
+    { name: "Yeti SB160 T4",                     year: 2024, price: 11300, lbs: 33.9, mat: "carbon" },
+    { name: "Orbea Rallon M-LTD",                year: 2023, price: 10000, lbs: 32.6, mat: "carbon" },
+    // Weight corrected 2026-12-23: was 33.5 lb; weighed at 16.1 kg, size M. US price not confirmed.
+    { name: "Canyon Strive CFR LTD",             year: 2023, price: 8000,  lbs: 35.5, mat: "carbon", lbsSrc: "https://enduro-mtb.com/en/best-enduro-bike-canyon-strive-cfr-ltd/" },
+    { name: "Ibis HD6 XX AXS",                   year: 2024, price: 11000, lbs: 33.8, mat: "carbon" },
+    { name: "Pivot Firebird Team XTR",           year: 2024, price: 11100, lbs: 33.6, mat: "carbon" },
+    // Corrected 2026-12-23: was $11,000 and 34.6 lb. Weight is an Australian shop's spec for the same XTR build.
+    { name: "Rocky Mountain Altitude C90 Rally", year: 2024, price: 9999,  lbs: 33.9, mat: "carbon", priceSrc: "https://freehub.com/features/2024-rocky-mountain-altitude", lbsSrc: "https://www.jonnysprockets.au/products/2024-rocky-mountain-altitude-c90-29-green" },
+    // Price corrected 2026-12-23: was $8,800; Giant's US spec sheet says $12,500. Weight not confirmed.
+    { name: "Giant Reign Advanced Pro 0",        year: 2023, price: 12500, lbs: 34.8, mat: "carbon", priceSrc: "https://static.giant-bicycles.com/pdf/giant-reign-advanced-pro-0-en-us-3096.pdf" },
+    // Corrected 2026-12-23: was $9,000 and 35.3 lb. Weight is weighed, size 4.
+    { name: "Norco Sight C1",                    year: 2024, price: 7499,  lbs: 36.0, mat: "carbon", priceSrc: "https://theloamwolf.com/reviews/bikes/review-2024-norco-sight-c1/", lbsSrc: "https://theloamwolf.com/reviews/bikes/review-2024-norco-sight-c1/" },
+    { name: "Propain Tyee 6 CF Ultimate",        year: 2024, price: 7500,  lbs: 33.9, mat: "carbon" },
+    { name: "YT Capra Core 5",                   year: 2024, price: 6499,  lbs: 34.6, mat: "carbon", priceSrc: "https://www.bikeperfect.com/news/yt-industries-latest-capra-core-5-is-equipped-with-a-great-value-high-end-spec-for-fast-enduro-riding", lbsSrc: "https://www.bikeperfect.com/news/yt-industries-latest-capra-core-5-is-equipped-with-a-great-value-high-end-spec-for-fast-enduro-riding" },
+    // Price corrected 2026-12-23: $6,900 was the T-Type build. Weight is weighed, size L. The review names no
+    // model year.
+    { name: "Commencal Meta SX V5 Signature",    year: 2024, price: 6200,  lbs: 36.4, mat: "alloy" , priceSrc: "https://theloamwolf.com/reviews/bikes/review-commencal-meta-sx-v5-signature/", lbsSrc: "https://theloamwolf.com/reviews/bikes/review-commencal-meta-sx-v5-signature/" },
+    { name: "Scott Ransom 900 RC",               year: 2024, price: 9999,  lbs: 33.5, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/scott-ransom-900-rc-first-ride-review", lbsSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/scott-ransom-900-rc-first-ride-review" },
+    { name: "Devinci Spartan HP GX AXS",         year: 2023, price: 7299,  lbs: 35.5, mat: "carbon" },
+    // Removed 2026-12-23: "Propain Tyee 6.1 AL Enduro" ($3,999, 34.2 lb) was a review of the CARBON Tyee
+    // (freehub.com/reviews/propain-tyee-61-cf): its custom build's weight and the range's starting price.
+    { name: "Sunn Radical Finest",               year: 2025, price: 6800,  lbs: 36.6, mat: "carbon" },
+    // Corrected 2026-12-23: was 2024, $4,299, 34.1 lb, none of it supported. 16.01 kg weighed, no pedals.
+    { name: "Nukeproof Mega 297 Pro",            year: 2023, price: 4499,  lbs: 35.3, mat: "alloy" , priceSrc: "https://theloamwolf.com/news/nukeproofs-2023-full-suspension-lineup/", lbsSrc: "https://www.bike-magazin.de/en/enduro-bikes/enduro-test-2023-nukeproof-mega-297-pro/" },
     // Price corrected 2026-12-23: $5,399 was the XR AXS. XR list price US$4,699-4,700 (alldaybike.com
     // shows 4,700 before discount; marinbikes.com listing seen in search results shows 4,699).
-    { name: "Marin Alpine Trail XR",           year: 2025, price: 4699,  lbs: 38.1, mat: "alloy", priceSrc: "https://alldaybike.com/2025-marin-alpine-trail-xr-mountain-bike", lbsSrc: "https://flowmountainbike.com/?p=207605" }
+    { name: "Marin Alpine Trail XR",             year: 2025, price: 4699,  lbs: 38.1, mat: "alloy", priceSrc: "https://alldaybike.com/2025-marin-alpine-trail-xr-mountain-bike", lbsSrc: "https://flowmountainbike.com/?p=207605" },
+    // Added 2026-12-23. The six below dated 2022 are Loam Wolf's 2022 enduro shootout: price as tested,
+    // weighed. Fezzari, Canfield and the Orbea are test builds; the Orbea's trim is not named.
+    { name: "Canyon Torque 29 CF7",              year: 2022, price: 4399,  lbs: 34.3, mat: "carbon", priceSrc: "https://theloamwolf.com/2022/11/04/2022-enduro-shootout-canyon-torque-29/", lbsSrc: "https://theloamwolf.com/2022/11/04/2022-enduro-shootout-canyon-torque-29/" },
+    { name: "Cannondale Jekyll 1",               year: 2022, price: 6150,  lbs: 35.6, mat: "carbon", priceSrc: "https://theloamwolf.com/2022/11/03/2022-enduro-shootout-cannondale-jekyll/", lbsSrc: "https://theloamwolf.com/2022/11/03/2022-enduro-shootout-cannondale-jekyll/" },
+    { name: "Canfield Lithium",                  year: 2022, price: 6099,  lbs: 33.7, mat: "alloy" , priceSrc: "https://theloamwolf.com/2022/11/02/2022-enduro-shootout-canfield-lithium-review/", lbsSrc: "https://theloamwolf.com/2022/11/02/2022-enduro-shootout-canfield-lithium-review/" },
+    { name: "Fezzari La Sal Peak",               year: 2022, price: 8084,  lbs: 33.4, mat: "carbon", priceSrc: "https://theloamwolf.com/2022/11/07/2022-enduro-shootout-fezzari-la-sal-peak/", lbsSrc: "https://theloamwolf.com/2022/11/07/2022-enduro-shootout-fezzari-la-sal-peak/" },
+    { name: "Fuji Auric LT 1.5",                 year: 2022, price: 3499,  lbs: 37.6, mat: "alloy" , priceSrc: "https://theloamwolf.com/2022/11/08/2022-enduro-shootout-fuji-auric-lt/", lbsSrc: "https://theloamwolf.com/2022/11/08/2022-enduro-shootout-fuji-auric-lt/" },
+    { name: "Norco Range C1",                    year: 2022, price: 9699,  lbs: 37.8, mat: "carbon", priceSrc: "https://theloamwolf.com/2022/11/09/2022-enduro-shootout-norco-range/", lbsSrc: "https://theloamwolf.com/2022/11/09/2022-enduro-shootout-norco-range/" },
+    { name: "Orbea Rallon (test build)",         year: 2022, price: 7999,  lbs: 32.5, mat: "carbon", priceSrc: "https://theloamwolf.com/2022/11/10/2022-enduro-shootout-orbea-rallon/", lbsSrc: "https://theloamwolf.com/2022/11/10/2022-enduro-shootout-orbea-rallon/" },
+    { name: "Trek Slash 9.9 X0 AXS T-Type",      year: 2024, price: 9399,  lbs: 34.6, mat: "carbon", priceSrc: "https://www.bikeradar.com/news/2024-trek-slash", lbsSrc: "https://enduro-mtb.com/en/trek-slash-9-9-2024-xo-axs-review/" },
+    // Transition states no model year. List prices; the Spire was marked down when read.
+    { name: "Transition Spire Carbon Eagle 90",  year: 2026, price: 7699,  lbs: 34.9, mat: "carbon", priceSrc: "https://www.transitionbikes.com/Bikes/Spire", lbsSrc: "https://www.transitionbikes.com/Bikes/Spire" },
+    { name: "Transition Patrol Alloy Eagle 90",  year: 2026, price: 5299,  lbs: 36.6, mat: "alloy" , priceSrc: "https://www.transitionbikes.com/Bikes/Patrol", lbsSrc: "https://www.transitionbikes.com/Bikes/Patrol" },
+    { name: "Devinci Spartan GX AXS",            year: 2026, price: 5999,  lbs: 38.1, mat: "alloy" , priceSrc: "https://www.devinci.com/en/bikes/mountain/spartan-gx-axs-12s-deep-olive/", lbsSrc: "https://freehub.com/reviews/devinci-spartan" },
+    // Year is the review's date (April 2026).
+    { name: "Santa Cruz Nomad GX AXS",           year: 2026, price: 7300,  lbs: 34.8, mat: "carbon", priceSrc: "https://freehub.com/reviews/santa-cruz-nomad", lbsSrc: "https://freehub.com/reviews/santa-cruz-nomad" }
   ],
   "DH": [
     { name: "Santa Cruz V10 DH X01",             year: 2023, price: 10300, lbs: 37.5, mat: "carbon" },

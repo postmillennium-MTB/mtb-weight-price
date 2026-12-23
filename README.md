@@ -1,6 +1,6 @@
 # Weight vs. Price — MTB Scatterplot
 
-A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 109 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
+A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 120 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
 
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
@@ -70,7 +70,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 |---|---|---|---|
 | XC | 17 | 16 | 1 |
 | Trail | 19 | 14 | 5 |
-| Enduro | 20 | 16 | 4 |
+| Enduro | 31 | 24 | 7 |
 | DH | 23 | 13 | 10 |
 | Full Power | 18 | 13 | 5 |
 | Lite eMTB | 12 | 10 | 2 |
@@ -89,7 +89,7 @@ Open as of 2026-12-23. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **XC leans on the cheap end.** Without the three cheapest bikes the figure drops from 0.56 to 0.33 lb (p = 0.027).
 - **XC has pairs from one model family,** which are not independent. With one build per family the trend holds: 0.40 to 0.61 lb (12 bikes). DH has three builds of one bike (Pivot Phoenix), one of which (29 Team) may not exist.
 - **DH says "significant" but is weak.** With frame material held fixed it is not (p = 0.13). It also fails on two disputed figures (YT Tues weight, Scott Gambler price) and on the 8 fully sourced bikes alone (p = 0.17).
-- **Enduro is borderline** (p = 0.066). Dropping any one of three bikes turns it "significant".
+- **Enduro says "significant", but don't rely on it.** Without the 9 bikes that have no source it is not (22 bikes, p = 0.056). With frame material held fixed it is not either (p = 0.16).
 - **Uncertainty is not shown.** The page gives "$1,000 buys X lb" with no range around X.
 - **Carbon vs. alloy compares price tiers,** not frames. At equal price, Trail alloy bikes are about 1.5 lb heavier than carbon, on too few bikes to establish.
 - **Prices are not comparable across years:** 2022 to 2026, unadjusted for inflation or tariffs.
@@ -100,7 +100,7 @@ Open as of 2026-12-23. Evidence and method are in [REVIEW.md](REVIEW.md).
 |---|---|
 | XC | 0 of 17 (one price still unlinked) |
 | Trail | 17 of 19 |
-| Enduro | 19 of 20 |
+| Enduro | 9 of 31 (two more have one link) |
 | DH | 11 of 23 |
 | Full Power | 17 of 18 |
 | Lite eMTB | 10 of 12 |
@@ -108,11 +108,11 @@ Open as of 2026-12-23. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **Prices not confirmed:** Santa Cruz Blur XX AXS RSV ($11,000), Scott Gambler 900 Tuned ($9,599, set by the owner), Devinci Troy launch price (search results only), Whyte E-180 RSX (no US price found).
 - **Weights not confirmed:** Devinci E-Troy Lite GX, YT Tues Core 4 (maker shows two), Intense M1 Pro (41.2 lb reported, chart has 38.5).
 - **DH records in doubt:** Nukeproof Dissent 297 (marked alloy; the 2023 RS tested by BikeRadar is carbon), Norco Aurum 2023 and Mondraker Summum RR MX 2024 (year or build may be wrong), Pivot Phoenix 29 Team.
-- **Whole record or frame material not confirmed:** Propain Tyee AL, Nukeproof Megawatt and Dissent.
-- **Weights are not on one basis.** Frame size, pedals and inner tubes differ or are not stated. The Trek Session 8 figure is a magazine weigh-in, not a maker's claim.
+- **Whole record or frame material not confirmed:** Nukeproof Megawatt and Dissent.
+- **Weights are not on one basis.** Frame size, pedals and inner tubes differ or are not stated. The Trek Session 8 and many Enduro figures are magazine weigh-ins, not makers' claims.
 - **Weaker XC sources:** the Scalpel 4 weight is from a euro-price table; the Epic World Cup Pro weight is from a database that copied Specialized; Mondraker states no model year, so 2026 is inferred from a file name.
 - **Current XC prices:** the Canyon CF 9 is listed at $5,499 but on sale at $5,099; the CFR X0 AXS says "Coming soon".
-- **Age:** 85 of 109 bikes are 2022 to 2024 models.
+- **Age:** 93 of 120 bikes are 2022 to 2024 models.
 - **Not added for lack of a usable figure:** Norco, Antidote, Hope and Ancillotti (reasons in [REVIEW.md](REVIEW.md)).
 
 ### Layout, video and ease of use
