@@ -37,6 +37,7 @@ Search for these labels. Line numbers drift.
 | `POINT HOVER` | tooltips |
 | `SHAREABLE VIEW` | URL hash and saved settings |
 | `EXPORTS:` | PNG, SVG, CSV, copy link |
+| `VIDEO MODE` | the 16:9 recording stage: its own SVG, steps and keys |
 
 ## Adding things
 
@@ -44,6 +45,7 @@ Search for these labels. Line numbers drift.
 - **Category:** a `DATA` key; a `CATEGORY_COLORS` entry; a `--cat-*` color in both the Fort William and Val di Sole CSS blocks; reword the sentences that say "six".
 - **Theme:** a CSS block with the full token set (see the header comment) and a `data-theme-btn` button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
 - **Frame material:** a `MATERIALS` key. `renderMatStats()` handles exactly two.
+- **Category, also:** a `VIDEO_NAMES` entry.
 - **Sortable column or shimmer group:** `SORT_COLUMNS` or `SHIMMER_GROUPS`.
 
 ## Invariants and traps
@@ -56,7 +58,7 @@ Search for these labels. Line numbers drift.
 - The default theme's CSS block comes first and owns `:root`, because `:root` and `[data-theme]` have equal specificity.
 - Theme buttons use `data-theme-btn`, not `data-theme`: a `[data-theme="…"]` selector would paint each button in its own theme.
 - Lead with what $1,000 buys, not a cost per pound. 1 / (slope of weight on price) inflates the price of a pound when R² is low.
-- A change to chart layout has two sizes to check: phone (`compactChart`) and desktop. Exports always use desktop.
+- A change to chart layout has two sizes to check: phone (`compactChart`) and desktop. Exports always use desktop. Video mode draws its own SVG, so a change to what the chart says may need making there too.
 - Exports must disclose visitor edits. A new way for visitors to change the data needs counting in `viewerEditsNote()`.
 - An exported SVG has no stylesheet. Give chart elements their colors as attributes, not CSS classes.
 - The page runs cross-origin in an iframe. Keep the `try/catch` around `localStorage` and `history`; clipboard and downloads can be blocked. Links that leave the tool need `target="_top"`, or they open inside the frame.
@@ -86,4 +88,4 @@ EOF
 
 The first line must read `p-check: 0.0500 0.0500 0.0100 1.0000`. Tell the user about any category whose verdict flips without one bike.
 
-For visual changes, also open the page and check: no console errors, a 390 px-wide window, all four themes, the All-six tab, and Save PNG.
+For visual changes, also open the page and check: no console errors, a 390 px-wide window, all four themes, the All-six tab, Save PNG, and `#video=1` (step through it, remove a bike, press S).
