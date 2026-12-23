@@ -115,17 +115,10 @@ Open as of 2026-12-23. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **Age:** 85 of 109 bikes are 2022 to 2024 models.
 - **Not added for lack of a usable figure:** Norco, Antidote, Hope and Ancillotti (reasons in [REVIEW.md](REVIEW.md)).
 
-### Wording on the page
-
-- The title says "what a pound costs"; the readout gives what $1,000 buys.
-- The subtitle says "Flagship-tier" bikes, which XC no longer is, and says to switch on a fit line that is already on.
-- The footer says prices are "at launch" and weights are "typically size M/L, tubeless, no pedals". Neither holds for every record.
-- The video and image captions say "US MSRP, claimed weights", which is not confirmed for unlinked records.
-- The data date (July 2026, DH additions November) leaves out the December changes.
-
 ### Layout, video and ease of use
 
 - On a 1280 x 720 laptop the fit-line answer is below the bottom of the screen.
+- Video and image captions do not say that many figures are unverified.
 - On a phone the chart starts about 410 px down an 844 px screen.
 - No vertical (9:16) export for Shorts.
 - Large price what-ifs are slow: $50 per click.

@@ -136,10 +136,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 
 ### Related
 
-- The footer says prices are "at launch" and weights are "typically size M/L, tubeless, no pedals". XC now includes current list prices and mixed weight bases.
-- The subtitle says "Flagship-tier", which XC no longer is.
-- The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
-- The video and image captions say "US MSRP, claimed weights", which is not confirmed for unverified records.
+- Video and image captions don't say that many records are unverified.
 - 85 of 109 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
@@ -201,7 +198,6 @@ Checked in headless Chromium at 390, 760, 1280 and 1920 px. No console errors.
 | No vertical export | Video mode saves 16:9 frames; Shorts need 9:16 | Add a 9:16 layout |
 | The answer is off screen on a laptop | At 1280 x 720 the price axis and readout are below the fold | Put a plain-language answer above the chart |
 | Chart starts low on phones | 414 px down an 844 px screen | Move units, currency and theme into a settings menu |
-| Stale header copy | Title says "what a pound costs" but the readout is what $1,000 buys; subtitle says to toggle on a fit line that is already on | Reword |
 | Large what-ifs are tedious | $50 per click: Chisel from $3,400 to $6,000 is 52 clicks | Typed values or draggable dots |
 | Val di Sole line colors are close | Enduro and DH differ by Delta E 13.3 (floor 15); end labels mitigate | Re-pick those hues |
 
