@@ -39,6 +39,11 @@
   Check any new color as text against BOTH --panel and --bg: the subtitle and
   footer sit on --bg, so passing on --panel alone is not enough.
 
+  VIDEO MODE (search "VIDEO MODE"): a 16:9 stage for screen recording, opened
+  by the button under the chart or by #video=1. It is one SVG drawn at
+  1920 x 1080, separate from the main chart, so the two cannot break each
+  other's layout.
+
   Last structural update: added the "All six" comparison tab - six fit lines
   on shared axes, a Student-t significance test on each regression slope,
   and an annotated summary table with plain-English readings.
@@ -492,6 +497,7 @@
     border: 1px solid var(--grid); background: var(--bg); color: var(--ink);
     font-size: .75rem; font-weight: 700; padding: 5px 10px; border-radius: var(--radius-btn); cursor: pointer;
   }
+  .chart-tools button:disabled { opacity: .45; cursor: not-allowed; }
   .chart-tools button:hover { border-color: var(--accent-ink); color: var(--accent-ink); }
   .data-asof { font-size: .72rem; color: var(--muted); margin-left: auto; }
   .tool-msg { font-size: .72rem; color: var(--accent-ink); font-weight: 700; min-height: 1em; }
@@ -517,6 +523,37 @@
   table.bikes th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
   table.bikes th.sortable:hover, table.bikes th.sortable:focus-visible { color: var(--accent-ink); }
   table.bikes th.sorted { color: var(--ink); }
+
+  /* ---- video mode: a full-window 16:9 stage (search "VIDEO MODE") ---- */
+  body.video { padding: 0; overflow: hidden; }
+  body.video .wrap, body.video .texture { display: none; }
+  .video-root { position: fixed; inset: 0; z-index: 100; background: var(--bg); }
+  .video-root svg { width: 100%; height: 100%; touch-action: manipulation; }
+  .video-root.idle { cursor: none; }
+  .video-tools {
+    position: absolute; top: 8px; right: 8px; display: flex; gap: 6px;
+    opacity: 0; transition: opacity .2s;
+  }
+  .video-tools.near, .video-tools:focus-within { opacity: 1; }
+  .video-tools button, .video-help button {
+    border: 1px solid var(--grid); background: var(--panel); color: var(--ink);
+    font-size: .8rem; font-weight: 700; padding: 8px 14px; border-radius: var(--radius-btn); cursor: pointer;
+  }
+  .video-help {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(440px, 92vw); max-height: 92vh; overflow: auto;
+    background: var(--panel); color: var(--ink); border: 2px solid var(--accent-ink);
+    border-radius: var(--radius-panel); padding: 18px 22px; font-size: .9rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  }
+  .video-help h2 { font-size: 1.05rem; margin-bottom: 10px; }
+  .video-help dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin-bottom: 14px; }
+  .video-help dt { font-weight: 800; }
+  .video-msg {
+    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    background: var(--panel); color: var(--ink); font-weight: 700; font-size: .85rem;
+    padding: 6px 12px; border-radius: 8px;
+  }
 
   footer { margin-top: 14px; font-size: .72rem; color: var(--muted); line-height: 1.5; }
   footer a { color: var(--accent-ink); }
@@ -569,6 +606,7 @@
       <button type="button" id="saveSvgBtn" title="Download the chart as a scalable SVG image">Save SVG</button>
       <button type="button" id="csvBtn" title="Download the data behind this view as a CSV file">Download CSV</button>
       <button type="button" id="copyLinkBtn" title="Copy a link that opens this exact view">Copy link</button>
+      <button type="button" id="videoBtn" title="Full-screen 16:9 view for recording">Video mode</button>
       <span class="tool-msg" id="toolMsg" role="status" aria-live="polite"></span>
       <span class="data-asof" id="dataAsOf"></span>
     </div>
@@ -651,6 +689,34 @@
     Prices are approximate US MSRP at launch; weights are manufacturer-claimed or magazine-verified for the listed build (typically size M/L, tubeless, no pedals). Treat individual points as ±0.5 lb / ±a few hundred dollars — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
     <br>A <a href="https://www.postmillenniumrenaissance.com/" target="_top">Post Millennium Renaissance</a> tool.
   </footer>
+</div>
+
+<!-- VIDEO MODE stage. Outside .wrap, which video mode hides. The help card and
+     buttons are HTML, not part of the SVG, so they are never in a saved frame. -->
+<div class="video-root" id="videoRoot" hidden>
+  <svg id="videoStage" viewBox="0 0 1920 1080" role="img" aria-label="Video mode: price against weight, revealed one step at a time"></svg>
+  <div class="video-tools" id="videoTools">
+    <button type="button" id="videoHelpBtn">Keys</button>
+    <button type="button" id="videoExitBtn">Exit video mode</button>
+  </div>
+  <div class="video-help" id="videoHelp" hidden>
+    <h2>Video mode</h2>
+    <dl>
+      <dt>Space, &rarr;, clicker</dt><dd>Next step: question, dots, line, number, verdict</dd>
+      <dt>&larr;</dt><dd>Back one step</dd>
+      <dt>Click a dot</dt><dd>Name it. Click again to remove it from the line, and again to restore it</dd>
+      <dt>1 &ndash; 6</dt><dd>Switch category</dd>
+      <dt>A</dt><dd>Show everything at once</dd>
+      <dt>R</dt><dd>Reset names and removed bikes</dd>
+      <dt>T</dt><dd>Next color scheme</dd>
+      <dt>F</dt><dd>Full screen</dd>
+      <dt>S</dt><dd>Save this frame as a 1920 &times; 1080 image</dd>
+      <dt>H</dt><dd>Show or hide this card</dd>
+      <dt>Esc</dt><dd>Leave video mode</dd>
+    </dl>
+    <button type="button" id="videoHelpClose">Start (press any key)</button>
+  </div>
+  <div class="video-msg" id="videoMsg" role="status" hidden></div>
 </div>
 
 <script>
@@ -1157,7 +1223,8 @@ let state = {
   unit: "lbs",       // "lbs" | "kg"
   currency: "USD",   // "USD" | "CHF"
   material: "all",   // "all" | a key from MATERIALS (see MATERIALS config above DATA)
-  fit: true
+  fit: true,
+  video: false       // the 16:9 recording view (search "VIDEO MODE")
 };
 
 /* =====================================================
@@ -1559,7 +1626,7 @@ function drawAxesAndGrid(m, X, Y, xMin, xMax, yMin, yMax) {
  */
 function render() {
   try {
-    renderInner();
+    if (!syncVideoMode()) renderInner();
     syncUrl();   // keep the address bar describing what's on screen
   } catch (err) {
     console.error("[mtb-weight-price] render() failed:", err);
@@ -2225,6 +2292,11 @@ function setViewMode(isCompare) {
     ? "The fit lines are what this view shows — the toggle applies to the single-category tabs."
     : "";
 
+  // Video mode tells one category's story at a time.
+  const videoBtnEl = document.getElementById("videoBtn");
+  videoBtnEl.disabled = isCompare;
+  videoBtnEl.title = isCompare ? "Video mode works on the single-category tabs." : "Full-screen 16:9 view for recording";
+
   svg.setAttribute("aria-label", isCompare
     ? "Chart comparing the price-versus-weight fit line of every bike category on shared axes"
     : "Scatterplot of bike weight versus price for the selected category");
@@ -2844,7 +2916,7 @@ document.addEventListener("keydown", e => {
    in the URL - see the footer.
 ===================================================== */
 const PREFS_KEY = "pmr_wvp_prefs";
-const DEFAULT_URL_STATE = { cat: "Trail", unit: "lbs", cur: "USD", mat: "all", fit: "1", theme: "fortwilliam" };
+const DEFAULT_URL_STATE = { cat: "Trail", unit: "lbs", cur: "USD", mat: "all", fit: "1", theme: "fortwilliam", video: "0" };
 const TOOL_MSG_MS = 2500;   // how long "Link copied" etc. stays on screen
 
 const currentTheme = () => document.documentElement.getAttribute("data-theme");
@@ -2860,12 +2932,13 @@ function sanitizeUrlState(raw) {
   if (raw.mat === "all" || (raw.mat && Object.prototype.hasOwnProperty.call(MATERIALS, raw.mat))) out.mat = raw.mat;
   if (raw.fit === "0" || raw.fit === "1") out.fit = raw.fit;
   if (raw.theme && validThemes().includes(raw.theme)) out.theme = raw.theme;
+  if (raw.video === "0" || raw.video === "1") out.video = raw.video;
   return out;
 }
 
 function parseHash() {
   const p = new URLSearchParams(location.hash.replace(/^#/, ""));
-  return { cat: p.get("cat"), unit: p.get("unit"), cur: p.get("cur"), mat: p.get("mat"), fit: p.get("fit"), theme: p.get("theme") };
+  return { cat: p.get("cat"), unit: p.get("unit"), cur: p.get("cur"), mat: p.get("mat"), fit: p.get("fit"), theme: p.get("theme"), video: p.get("video") };
 }
 
 function loadPrefs() {
@@ -2884,7 +2957,7 @@ function savePrefs() {
 function fullUrlParams() {
   return {
     cat: state.category, unit: state.unit, cur: state.currency, mat: state.material,
-    fit: state.fit ? "1" : "0", theme: currentTheme()
+    fit: state.fit ? "1" : "0", theme: currentTheme(), video: state.video ? "1" : "0"
   };
 }
 
@@ -2906,6 +2979,7 @@ function applyUrlState(s) {
   if (s.mat)   state.material = s.mat;
   if (s.fit)   state.fit = s.fit === "1";
   if (s.theme) document.documentElement.setAttribute("data-theme", s.theme);
+  if (s.video) state.video = s.video === "1";
 }
 
 /** Bring every control (tabs, toggles, labels) in line with `state`. Call before render(). */
@@ -3160,6 +3234,393 @@ document.getElementById("csvBtn").onclick = saveCsv;
 document.getElementById("copyLinkBtn").onclick = copyLink;
 document.getElementById("dataAsOf").textContent = "Prices & claimed weights as of " + DATA_AS_OF;
 document.getElementById("asOfNote").textContent = DATA_AS_OF;
+
+/* =====================================================
+   VIDEO MODE - a 16:9 stage for screen recording
+   One SVG, drawn at 1920 x 1080 and scaled to the window, so type keeps the
+   same size relative to the frame on any screen. It is revealed one step at a
+   time (space bar or presentation clicker).
+   It draws from the same state as the main page: added, adjusted and
+   unchecked bikes, the frame-material filter, units, currency and theme.
+   A bike removed here is just "unchecked", and is restored on leaving.
+   Every color is set as an attribute, so a saved frame needs no stylesheet.
+===================================================== */
+// How each category is named in the on-screen question and subtitle.
+const VIDEO_NAMES = {
+  "XC": "XC bike", "Trail": "trail bike", "Enduro": "enduro bike", "DH": "downhill bike",
+  "Full Power": "full-power eMTB", "Lite eMTB": "lite eMTB"
+};
+const VID_W = 1920, VID_H = 1080;
+const VID_PLOT = { x: 56, y: 200, w: 1360, h: 816 };      // the chart card
+const VID_M = { top: 34, right: 44, bottom: 96, left: 136 };   // axis room inside the card
+const VID_SIDE_X = 1448, VID_SIDE_W = 420;                // the answer column
+const VID_DOT_R = 13, VID_HIT_R = 24, VID_LABEL_FS = 30;
+const VID_STEPS = { question: 0, dots: 1, line: 2, number: 3, verdict: 4 };
+const VID_ANIM_MS = 900;          // dots arriving, line drawing or swinging, number counting
+const VID_HOT_CORNER_PX = 240;    // pointer this close to the top-right corner shows the buttons
+const VID_IDLE_MS = 2000;         // then the mouse pointer hides
+
+const videoRoot = document.getElementById("videoRoot");
+const videoStage = document.getElementById("videoStage");
+let videoShown = false;              // is the stage currently up?
+let videoStep = VID_STEPS.question;
+const videoNamed = new Set();        // bike objects the presenter has named
+const videoRemoved = new Set();      // bikes removed here, restored on leaving
+let videoLast = null;                // { line:[x1,y1,x2,y2], num } from the previous frame, for tweening
+let videoFrame = 0, videoMsgTimer = null, videoIdleTimer = null;
+
+/** Bring the stage in line with state.video. Returns true if it drew the frame. */
+function syncVideoMode() {
+  if (state.video && !videoShown) {
+    if (state.category === COMPARE_ID) { state.category = DEFAULT_URL_STATE.cat; syncControlsToState(); }
+    videoShown = true;
+    videoStep = VID_STEPS.question;
+    videoLast = null;
+    document.body.classList.add("video");
+    videoRoot.hidden = false;
+    document.getElementById("videoHelp").hidden = false;
+    if (document.activeElement) document.activeElement.blur();   // or Space would press the button again
+  } else if (!state.video && videoShown) {
+    videoShown = false;
+    cancelAnimationFrame(videoFrame);
+    videoResetMarks();
+    document.body.classList.remove("video");
+    videoRoot.hidden = true;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  if (!videoShown) return false;
+  if (state.category === COMPARE_ID) { state.category = DEFAULT_URL_STATE.cat; syncControlsToState(); }
+  renderVideo();
+  return true;
+}
+
+function videoResetMarks() {
+  for (const b of videoRemoved) getBikeSession(b).off = false;
+  videoRemoved.clear();
+  videoNamed.clear();
+}
+
+/** Add an SVG <text>. Returns the node so it can be measured. */
+function vidText(parent, x, y, size, fill, text, attrs) {
+  const n = svgEl("text", Object.assign({ x, y, "font-size": size, fill }, attrs));
+  n.textContent = text;
+  parent.appendChild(n);
+  return n;
+}
+
+/** Word-wrap into lines no wider than maxW. Returns the y below the last line. */
+function vidParagraph(x, y, size, fill, text, maxW, attrs) {
+  let line = "", node = vidText(videoStage, x, y, size, fill, "", attrs);
+  for (const word of text.split(" ")) {
+    node.textContent = line ? line + " " + word : word;
+    if (line && node.getComputedTextLength() > maxW) {
+      node.textContent = line;
+      y += size * 1.35;
+      line = word;
+      node = vidText(videoStage, x, y, size, fill, word, attrs);
+    } else line = node.textContent;
+  }
+  return y + size * 1.35;
+}
+
+/**
+ * Draw the current frame.
+ * @param {string} [animate] - "dots", "line", "number" (that step is arriving) or
+ *   "swing" (a bike was removed or restored). Omit to draw the final state.
+ */
+function renderVideo(animate) {
+  cancelAnimationFrame(videoFrame);
+  videoStage.textContent = "";
+  const cat = state.category;
+  const bg = cssVar("--bg"), panel = cssVar("--panel"), ink = cssVar("--ink"), muted = cssVar("--muted");
+  const grid = cssVar("--grid"), pointC = cssVar("--point"), userC = cssVar("--point-user"), fitC = cssVar("--fit");
+  videoStage.setAttribute("font-family", EXPORT_FONT);
+  videoStage.appendChild(svgEl("rect", { x: 0, y: 0, width: VID_W, height: VID_H, fill: bg }));
+  videoStage.appendChild(svgEl("rect", { x: VID_PLOT.x, y: VID_PLOT.y, width: VID_PLOT.w, height: VID_PLOT.h, rx: 20, fill: panel }));
+
+  // every bike the filter allows; "on" ones are on the line, the rest are ghosts
+  const all = allBikesIn(cat).filter(matchesMat).map(b => ({
+    bike: b, name: b.name, off: getBikeSession(b).off, user: isUserBike(cat, b), ...displayXY(b)
+  }));
+  const on = all.filter(p => !p.off), off = all.filter(p => p.off);
+  const reg = linReg(on);
+
+  const title = vidText(videoStage, VID_PLOT.x, 108, 64, ink,
+    "Does spending more buy a lighter " + VIDEO_NAMES[cat] + "?", { "font-weight": 800 });
+  const room = VID_W - 2 * VID_PLOT.x, wide = title.getComputedTextLength();
+  if (wide > room) title.setAttribute("font-size", Math.floor(64 * room / wide));
+
+  // subtitle: says plainly when this is not the published set
+  const notes = [on.length + " " + VIDEO_NAMES[cat] + "s" +
+    (state.material !== "all" ? ", " + MATERIALS[state.material].label.toLowerCase() + " frames only" : "")];
+  if (off.length) notes.push("removed: " + (off.length <= 2 ? off.map(p => p.name).join(", ") : off.length + " bikes"));
+  const added = on.filter(p => p.user).length;
+  const adjusted = on.filter(p => { const t = getBikeSession(p.bike); return !p.user && (t.adj || t.priceAdj); }).length;
+  if (added) notes.push(added + " added by the presenter");
+  if (adjusted) notes.push(adjusted + " adjusted");
+  vidText(videoStage, VID_PLOT.x, 160, 30, muted, notes.join("  \u00B7  "));
+  vidText(videoStage, VID_PLOT.x, 1056, 22, muted,
+    "postmillenniumrenaissance.com  \u00B7  US MSRP, claimed weights  \u00B7  data as of " + DATA_AS_OF);
+
+  if (!all.length) {
+    vidText(videoStage, VID_PLOT.x + VID_PLOT.w / 2, VID_PLOT.y + VID_PLOT.h / 2, 34, muted,
+      "No bikes to show with this filter.", { "text-anchor": "middle" });
+    return;
+  }
+
+  // Axes cover removed bikes too, so they do not jump when one is taken out.
+  const xs = all.map(p => p.x), ys = all.map(p => p.y);
+  const xPad = (Math.max(...xs) - Math.min(...xs)) * 0.08 || 1, yPad = (Math.max(...ys) - Math.min(...ys)) * 0.14 || 1;
+  const xMin = Math.min(...xs) - xPad, xMax = Math.max(...xs) + xPad;
+  const yMin = Math.min(...ys) - yPad, yMax = Math.max(...ys) + yPad;
+  const L = VID_PLOT.x + VID_M.left, R = VID_PLOT.x + VID_PLOT.w - VID_M.right;
+  const T = VID_PLOT.y + VID_M.top, B = VID_PLOT.y + VID_PLOT.h - VID_M.bottom;
+  const X = v => L + (v - xMin) / (xMax - xMin) * (R - L);
+  const Y = v => B - (v - yMin) / (yMax - yMin) * (B - T);
+
+  for (const t of niceTicks(xMin, xMax, 6)) {
+    videoStage.appendChild(svgEl("line", { x1: X(t), x2: X(t), y1: T, y2: B, stroke: grid, "stroke-width": 1.5 }));
+    vidText(videoStage, X(t), B + 40, 28, muted, fmtMoney(t), { "text-anchor": "middle" });
+  }
+  const yTicks = niceTicks(yMin, yMax, 6);
+  const yDec = yTicks.some(t => Math.abs(t * 10 - Math.round(t * 10)) > 1e-6) ? 2 : yTicks.some(t => t % 1) ? 1 : 0;
+  for (const t of yTicks) {
+    videoStage.appendChild(svgEl("line", { x1: L, x2: R, y1: Y(t), y2: Y(t), stroke: grid, "stroke-width": 1.5 }));
+    vidText(videoStage, L - 18, Y(t) + 10, 28, muted, t.toFixed(yDec), { "text-anchor": "end" });
+  }
+  vidText(videoStage, (L + R) / 2, B + 80, 30, ink, "Price (" + state.currency + ")", { "text-anchor": "middle", "font-weight": 700 });
+  const yMid = (T + B) / 2, yx = VID_PLOT.x + 38;
+  vidText(videoStage, yx, yMid, 30, ink, "Weight (" + unitLabel() + ")",
+    { "text-anchor": "middle", "font-weight": 700, transform: "rotate(-90 " + yx + " " + yMid + ")" });
+
+  // lines: the published-set "before" line when something is removed, then the live one
+  const lineFor = (r, pts) => {
+    const lo = Math.min(...pts.map(p => p.x)), hi = Math.max(...pts.map(p => p.x));
+    return [X(lo), Y(r.slope * lo + r.intercept), X(hi), Y(r.slope * hi + r.intercept)];
+  };
+  const before = off.length ? linReg(all) : null;
+  let fitNode = null, coords = null;
+  if (videoStep >= VID_STEPS.line) {
+    if (before) {
+      const g = lineFor(before, all);
+      videoStage.appendChild(svgEl("line", { x1: g[0], y1: g[1], x2: g[2], y2: g[3], stroke: muted,
+        "stroke-width": 5, "stroke-dasharray": "3 13", "stroke-linecap": "round", opacity: .8 }));
+    }
+    if (reg) {
+      coords = lineFor(reg, on);
+      fitNode = svgEl("line", { x1: coords[0], y1: coords[1], x2: coords[2], y2: coords[3], stroke: fitC,
+        "stroke-width": 8, "stroke-dasharray": "20 13", "stroke-linecap": "round" });
+      videoStage.appendChild(fitNode);
+    }
+  }
+
+  // dots
+  const dots = [];
+  if (videoStep >= VID_STEPS.dots) {
+    for (const p of all.slice().sort((a, b) => a.x - b.x)) {
+      const named = videoNamed.has(p.bike);
+      const c = svgEl("circle", p.off
+        ? { cx: X(p.x), cy: Y(p.y), r: VID_DOT_R, fill: "none", stroke: ink, "stroke-width": 4, "stroke-dasharray": "6 6" }
+        : { cx: X(p.x), cy: Y(p.y), r: named ? VID_DOT_R + 4 : VID_DOT_R, fill: named ? fitC : p.user ? userC : pointC,
+            stroke: named ? ink : panel, "stroke-width": named ? 4 : 3 });
+      videoStage.appendChild(c);
+      dots.push(c);
+    }
+    // names: the presenter's picks only, nudged down until they stop colliding
+    const taken = [];
+    for (const p of all.filter(p => videoNamed.has(p.bike) || p.off).sort((a, b) => Y(a.y) - Y(b.y))) {
+      const short = p.name + (p.off ? " (removed)" : "");
+      let detail = fmtMoney(p.x) + "  \u00B7  " + fmtW(p.y) + " " + unitLabel();
+      if (reg && videoStep >= VID_STEPS.line && !p.off) {
+        const d = p.y - (reg.slope * p.x + reg.intercept);
+        detail += "  \u00B7  " + Math.abs(d).toFixed(1) + " " + unitLabel() + (d < 0 ? " lighter" : " heavier") + " than typical";
+      }
+      const halo = { stroke: panel, "stroke-width": 8, "paint-order": "stroke" };
+      const a = vidText(videoStage, 0, 0, VID_LABEL_FS, ink, short, Object.assign({ "font-weight": 800 }, halo));
+      const b = vidText(videoStage, 0, 0, VID_LABEL_FS - 6, muted, detail, halo);
+      const w = Math.max(a.getComputedTextLength(), b.getComputedTextLength()), h = VID_LABEL_FS * 2.1;
+      const fits = X(p.x) + 28 + w <= R;
+      const x = fits ? X(p.x) + 28 : Math.max(L + 6, X(p.x) - 28 - w);
+      let y = Math.max(T, Math.min(Y(p.y) - (fits ? 14 : h + 4), B - h));
+      for (let tries = 0; tries < 12; tries++) {
+        const hit = taken.find(o => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y);
+        if (!hit) break;
+        y = hit.y + hit.h + 4;
+      }
+      taken.push({ x, y, w, h });
+      a.setAttribute("x", x); a.setAttribute("y", y + VID_LABEL_FS);
+      b.setAttribute("x", x); b.setAttribute("y", y + VID_LABEL_FS * 2);
+    }
+    // click targets last, so a label never blocks a dot
+    for (const p of all) {
+      const hit = svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: VID_HIT_R, fill: "transparent", cursor: "pointer" });
+      hit.addEventListener("click", e => { e.stopPropagation(); videoCycleBike(p.bike); });
+      videoStage.appendChild(hit);
+    }
+  }
+
+  // the answer column
+  const sig = isSignificant(reg), falls = !!reg && reg.slope < 0;
+  const num = falls ? weightPerSpend(reg) : null;
+  let numNode = null;
+  if (videoStep >= VID_STEPS.number) {
+    vidText(videoStage, VID_SIDE_X, 372, 34, muted, "An extra " + fmtMoney(HEADLINE_SPEND) + " buys");
+    // Orange-for-answer is reserved for a slope the test supports; otherwise the figure is muted.
+    numNode = vidText(videoStage, VID_SIDE_X, 524, falls ? 150 : 82, sig && falls ? fitC : muted,
+      !reg ? "\u2014" : falls ? num.toFixed(2) : "No saving", { "font-weight": 900 });
+    vidText(videoStage, VID_SIDE_X, 584, 36, ink,
+      !reg ? "needs 3 or more bikes" : falls ? unitSingular() + " of weight saved" : "pricier isn't lighter here");
+  }
+  if (videoStep >= VID_STEPS.verdict && reg) {
+    const holds = sig && falls;
+    videoStage.appendChild(svgEl("rect", { x: VID_SIDE_X + 2, y: 632, width: VID_SIDE_W - 4, height: 108, rx: 16,
+      fill: "none", stroke: holds ? ink : muted, "stroke-width": 4, "stroke-dasharray": holds ? "none" : "12 10" }));
+    // symbol and words, never color alone
+    vidText(videoStage, VID_SIDE_X + VID_SIDE_W / 2, 699, 36, ink,
+      holds ? "\u2713 The pattern holds" : sig ? "\u2717 Runs the other way" : "\u2717 Could be chance",
+      { "text-anchor": "middle", "font-weight": 800 });
+    let y = 802;
+    const say = (text, color) => { y = vidParagraph(VID_SIDE_X, y, 28, color || muted, text, VID_SIDE_W) + 8; };
+    if (before) say("Before removing: " + fmtPStatement(before.p) + ". Now: " + fmtPStatement(reg.p) + ". Dotted line: before.");
+    else say(holds
+      ? "Price lines up with " + Math.round(reg.r2 * 100) + "% of the weight difference between these bikes."
+      : "With " + reg.n + " bikes, " + fmtPStatement(reg.p) + ".");
+    // Disclose fragility without naming the bike: the reveal is the presenter's to make.
+    if (!before && verdictFlips(on).length) say("\u26A0 One bike could flip this verdict.", ink);
+  }
+
+  /* ---- the one animation for this step ---- */
+  const from = videoLast;
+  videoLast = { line: coords, num };
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!animate || calm) return;
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / VID_ANIM_MS), e = 1 - Math.pow(1 - t, 3);
+    if (animate === "dots") dots.forEach((c, i) => c.setAttribute("opacity", Math.max(0, Math.min(1, t * (dots.length + 4) - i) / 1)));
+    if (fitNode && animate === "line") {
+      fitNode.setAttribute("x2", coords[0] + (coords[2] - coords[0]) * e);
+      fitNode.setAttribute("y2", coords[1] + (coords[3] - coords[1]) * e);
+    }
+    if (fitNode && animate === "swing" && from && from.line) {
+      ["x1", "y1", "x2", "y2"].forEach((k, i) => fitNode.setAttribute(k, from.line[i] + (coords[i] - from.line[i]) * e));
+    }
+    if (numNode && falls && (animate === "number" || animate === "swing")) {
+      const a = animate === "swing" && from && from.num != null ? from.num : 0;
+      numNode.textContent = (a + (num - a) * e).toFixed(2);
+    }
+    if (t < 1) videoFrame = requestAnimationFrame(step);
+  };
+  step(start);
+}
+
+/** Click on a dot: plain -> named -> removed from the line -> plain. */
+function videoCycleBike(bike) {
+  const sess = getBikeSession(bike);
+  if (sess.off) { sess.off = false; videoRemoved.delete(bike); videoNamed.delete(bike); renderVideo("swing"); }
+  else if (videoNamed.has(bike)) { sess.off = true; videoRemoved.add(bike); videoNamed.delete(bike); renderVideo("swing"); }
+  else { videoNamed.add(bike); renderVideo(); }
+}
+
+function videoGo(step) {
+  const next = Math.max(VID_STEPS.question, Math.min(VID_STEPS.verdict, step));
+  if (next === videoStep) return;
+  const forward = next > videoStep;
+  videoStep = next;
+  renderVideo(!forward ? undefined : next === VID_STEPS.dots ? "dots" : next === VID_STEPS.line ? "line" :
+              next === VID_STEPS.number ? "number" : undefined);
+}
+
+function videoFlash(text) {
+  const el = document.getElementById("videoMsg");
+  el.textContent = text; el.hidden = false;
+  clearTimeout(videoMsgTimer);
+  videoMsgTimer = setTimeout(() => { el.hidden = true; }, TOOL_MSG_MS);
+}
+
+/** Save the current frame as a 1920 x 1080 PNG. */
+function videoSavePng() {
+  try {
+    renderVideo();   // finish any animation first
+    const clone = videoStage.cloneNode(true);
+    clone.setAttribute("xmlns", SVG_NS);
+    clone.setAttribute("width", VID_W); clone.setAttribute("height", VID_H);
+    clone.querySelectorAll('circle[fill="transparent"]').forEach(n => n.remove());
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = VID_W; canvas.height = VID_H;
+      canvas.getContext("2d").drawImage(img, 0, 0, VID_W, VID_H);
+      canvas.toBlob(blob => {
+        if (!blob) { videoFlash("Couldn't save the image"); return; }
+        downloadBlob(blob, "pmr-weight-vs-price-" + slug(state.category) + "-16x9.png");
+        videoFlash("Frame saved");
+      }, "image/png");
+    };
+    img.onerror = () => videoFlash("Couldn't save the image");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+  } catch (e) { console.error(e); videoFlash("Couldn't save the image"); }
+}
+
+function videoFullscreen() {
+  // Embeds often forbid full screen; say so rather than doing nothing.
+  const fail = () => videoFlash("Full screen isn't allowed here. Open the tool in its own tab.");
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(fail);
+  else fail();
+}
+
+function videoNextTheme() {
+  const names = validThemes();
+  document.documentElement.setAttribute("data-theme", names[(names.indexOf(currentTheme()) + 1) % names.length]);
+  setToggleActive(themeToggleEl, themeToggleEl.querySelector('[data-theme-btn="' + currentTheme() + '"]'));
+  savePrefs();
+  renderVideo();
+  syncUrl();
+}
+
+function videoExit() { state.video = false; render(); }
+
+document.addEventListener("keydown", e => {
+  if (!videoShown || e.ctrlKey || e.metaKey || e.altKey || e.key === "Tab") return;
+  const help = document.getElementById("videoHelp");
+  if (e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return;   // let a focused button work
+  if (e.key === "Escape") { e.preventDefault(); videoExit(); return; }
+  if (!help.hidden) { e.preventDefault(); help.hidden = true; return; }   // any key closes the card, nothing else
+  const k = e.key.toLowerCase(), cats = Object.keys(DATA);
+  if (k === " " || k === "arrowright" || k === "arrowdown" || k === "pagedown" || k === "enter") videoGo(videoStep + 1);
+  else if (k === "arrowleft" || k === "arrowup" || k === "pageup") videoGo(videoStep - 1);
+  else if (/^[1-9]$/.test(k) && cats[+k - 1]) {
+    videoResetMarks();
+    state.category = cats[+k - 1];
+    videoStep = VID_STEPS.question; videoLast = null;
+    syncControlsToState();
+    render();
+  }
+  else if (k === "a") videoGo(VID_STEPS.verdict);
+  else if (k === "r") { videoResetMarks(); renderVideo("swing"); }
+  else if (k === "t") videoNextTheme();
+  else if (k === "f") videoFullscreen();
+  else if (k === "s") videoSavePng();
+  else if (k === "h") help.hidden = false;
+  else return;
+  e.preventDefault();
+});
+videoStage.addEventListener("click", () => {
+  const help = document.getElementById("videoHelp");
+  if (!help.hidden) help.hidden = true; else videoGo(videoStep + 1);
+});
+videoRoot.addEventListener("pointermove", e => {
+  const near = e.clientX > window.innerWidth - VID_HOT_CORNER_PX * 1.4 && e.clientY < VID_HOT_CORNER_PX / 2;
+  document.getElementById("videoTools").classList.toggle("near", near);
+  videoRoot.classList.remove("idle");
+  clearTimeout(videoIdleTimer);
+  videoIdleTimer = setTimeout(() => videoRoot.classList.add("idle"), VID_IDLE_MS);
+});
+document.getElementById("videoBtn").onclick = () => { state.video = true; render(); videoFullscreen(); };
+document.getElementById("videoExitBtn").onclick = videoExit;
+document.getElementById("videoHelpBtn").onclick = () => { const h = document.getElementById("videoHelp"); h.hidden = !h.hidden; };
+document.getElementById("videoHelpClose").onclick = () => { document.getElementById("videoHelp").hidden = true; document.activeElement.blur(); };
 
 // Initial view: defaults < saved preferences < URL.
 applyUrlState(Object.assign({}, sanitizeUrlState(loadPrefs()), sanitizeUrlState(parseHash())));

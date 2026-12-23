@@ -14,7 +14,25 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 - Hover or tap a dot on a category tab for details, including how far it sits from the fit line.
 - On phones (under 600 px wide) the chart is redrawn taller at its real size. Bike names are left off the dots; tap one. Exported images keep the desktop layout.
 - A sortable bike table: hide bikes, nudge weight (0.1 lb steps) or price ($50 steps), or add your own. A bike you add counts toward the fit line and the averages; Enter or the button adds it and scrolls to its dot.
+- **Video mode**: a full-screen 16:9 view for screen recording. See below.
 - Save the chart as PNG or SVG with a credit line and data date. If the viewer has added, adjusted or hidden bikes, the image says so under its title. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
+
+## Video mode
+
+Open it with the **Video mode** button under the chart, or a link ending `#video=1&cat=XC&theme=valdisole`. Record from the direct link: an embed may refuse full screen. It covers one category at a time (not All six) and starts with the question only.
+
+| Key | Does |
+|---|---|
+| Space, →, presentation clicker | Next step: dots, line, number, verdict |
+| ← | Back one step |
+| Click a dot | Name it; click again to remove it from the line; again to restore |
+| 1–6 | Switch category |
+| A / R | Show everything / reset names and removals |
+| T / F | Next color scheme / full screen |
+| S | Save the frame as a 1920 × 1080 PNG |
+| H / Esc | Key list / leave |
+
+A tap or a click on the background also advances. Bikes added, adjusted or unchecked on the main page carry in, and the subtitle says so. Bikes removed in video mode are restored when you leave. The Exit and Keys buttons appear only with the pointer in the top-right corner.
 
 ## Reading the numbers
 
@@ -87,6 +105,7 @@ The address bar tracks the view, for example `#cat=Enduro&unit=kg&cur=CHF&mat=ca
 | `mat` | `all`, `carbon`, `alloy` | `all` |
 | `fit` | `1`, `0` | `1` |
 | `theme` | `fortwilliam`, `valdisole`, `rampage`, `leogang` | `fortwilliam` |
+| `video` | `1`, `0` | `0` |
 
 Only non-default values appear in the address bar; "Copy link" writes all of them. On load, a link overrides saved settings, which override defaults. Spaces in a value are encoded in the link.
 
