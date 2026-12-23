@@ -33,13 +33,13 @@ The page fits one straight line: $1,000 buys 0.56 lb. Split the 17 XC bikes by p
 
 Average weight by price: under $5,000, 28.9 lb; $5,000–8,000, 25.4; $8,000–11,000, 23.3; above that, 22.9. The split was chosen after seeing the chart and the groups are small, so treat it as a pattern to test, not a proven threshold. A curved fit, or a sentence on the XC tab, would show it.
 
-Enduro has the mirror problem: p = 0.066, and removing any one of the Trek Slash, Propain Tyee 6.1 AL Enduro or Nukeproof Mega makes it "significant".
+Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the source tests but leans on frame-material mix: see the Enduro pass in section 2.
 
 | Category | Page says | Carbon bikes only | Verdict survives dropping any one bike | Read |
 |---|---|---|---|---|
 | XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
 | Trail | significant † | p = 0.003 | yes | holds |
-| Enduro | not significant | p = 0.170 | no | borderline |
+| Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
 | DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
 | Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
@@ -52,7 +52,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.42 to 0.86 | −0.02 to 0.44 | 0.11 to 0.97 | −0.50 to 0.36 | 0.75 to 1.44 |
+| 0.34 to 0.78 | 0.42 to 0.86 | 0.17 to 0.63 | 0.11 to 0.97 | −0.50 to 0.36 | 0.75 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -63,7 +63,7 @@ An interval that crosses zero is the "not significant" verdict in a form a reade
 ### 1.5 Smaller caveats
 
 - Repeat platforms aren't independent observations: three Pivot Phoenix builds in DH (one possibly not real), and five model families with two builds each in XC. With one build per family XC still holds (12 bikes, 0.40 to 0.61 lb, p 0.014 or lower).
-- Prices are nominal launch or list prices across 2022–2026, not adjusted for inflation or tariffs.
+- Prices are nominal launch or list prices across 2020–2026, not adjusted for inflation or tariffs.
 
 ## 2. Data accuracy
 
@@ -124,20 +124,24 @@ Result: 23 bikes, $1,000 buys 0.54 lb (95% interval 0.11 to 0.97), p = 0.015, R�
 
 The other four categories have not had a pass.
 
+### Enduro pass, 2026-12-23
+
+What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md). Still open: the trend does not hold among carbon bikes alone (23 bikes, p = 0.13) or with frame material held fixed (p = 0.095), and the Canyon Strive price, Sunn Radical Finest price and Giant Reign Pro 0 weight are unconfirmed.
+
 ### Still unconfirmed
 
-- Price: Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
-- Weight: Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight); YT Tues Core 4 (38.1 lb; YT shows 35.4 and 36.8); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
+- Price: Canyon Strive US$8,000; Sunn Radical Finest US$6,800; Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
+- Weight: Giant Reign Advanced Pro 0 (34.8 lb); Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight); YT Tues Core 4 (38.1 lb; YT shows 35.4 and 36.8); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
 - DH records in doubt: Nukeproof Dissent 297 (alloy or carbon), Norco Aurum HSP C1 (year), Mondraker Summum Carbon RR MX (2024 build may be 29er only), Pivot Phoenix 29 Team (no such build found), GT Fury Team (price).
-- Whole record or frame material: Propain Tyee AL, Nukeproof Megawatt and Dissent.
-- Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
+- Whole record or frame material: Nukeproof Megawatt and Dissent.
+- Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
 
 Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spokes, Bikerumor, Marin, MTB Database, Orbea, Specialized, Gear Junkie, Singletracks, BikeMag, MB Action. Check those by hand in a browser.
 
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 85 of 109 records are 2022–2024 models. A refresh is due.
+- 91 of 120 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
@@ -185,7 +189,7 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 9. Not checked
 
-About 75 records with no source link, nearly all outside XC; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+About 55 records with no source link, all in Trail, DH and eMTB; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
 
 ## 10. Engagement, ease of use and video (added 2026-12-22)
 
