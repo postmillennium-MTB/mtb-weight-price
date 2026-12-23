@@ -591,7 +591,7 @@
   <div class="table-panel" id="tablePanel">
     <div class="table-head">
       <h2 id="tableTitle">Bike table</h2>
-      <button class="expand-btn" id="tableToggle">Show table &#9662;</button>
+      <button class="expand-btn" id="tableToggle" aria-expanded="false" aria-controls="tableWrap">Show table &#9662;</button>
     </div>
     <div id="tableWrap" class="collapsed">
       <table class="bikes">
@@ -642,7 +642,8 @@
       </div>
       <button id="addBtn">Add to chart</button>
     </div>
-    <div class="add-msg" id="addMsg"></div>
+    <div class="table-note">Your bike counts toward the fit line and averages. Press Enter or the button to add.</div>
+    <div class="add-msg" id="addMsg" role="status"></div>
     <div class="user-chips" id="userChips"></div>
   </div>
 
@@ -960,7 +961,7 @@ const CATEGORY_COLORS = {
    so no count or threshold quoted in this copy can drift out of step with
    the data or with the SIG_* constants below. */
 const COMPARE_LEDE =
-  "Every category's fit line on one pair of axes. Each is the same least-squares fit the red " +
+  "Every category's fit line on one pair of axes. Each is the same least-squares fit the " +
   "dashed line draws on that category's own tab — recolored here so six can share a chart, and " +
   "drawn only across the price range that category's bikes actually cover. None of them is " +
   "extrapolated past its own data, which is why the lines start and stop in different places.";
@@ -1531,10 +1532,13 @@ function drawAxesAndGrid(m, X, Y, xMin, xMax, yMin, yMax) {
     lbl.textContent = fmtMoney(t);
     svg.appendChild(lbl);
   }
-  for (const t of niceTicks(yMin, yMax, 7)) {
+  const yTicks = niceTicks(yMin, yMax, 7);
+  // A 0.25 step needs two decimals, or 33.25 prints as "33.3" and the gaps look uneven.
+  const yDecimals = yTicks.some(t => Math.abs(t * 10 - Math.round(t * 10)) > 1e-6) ? 2 : 1;
+  for (const t of yTicks) {
     svg.appendChild(svgEl("line", { x1: m.left, x2: W - m.right, y1: Y(t), y2: Y(t), stroke: gridC, "stroke-width": 1 }));
     const lbl = svgEl("text", { x: m.left - 10, y: Y(t) + 4, "text-anchor": "end", "font-size": 12, fill: mutedC });
-    lbl.textContent = fmtW(t);
+    lbl.textContent = t.toFixed(yDecimals);
     svg.appendChild(lbl);
   }
 
@@ -1617,7 +1621,8 @@ function renderInner() {
 
   drawAxesAndGrid(M, X, Y, xMin, xMax, yMin, yMax);
 
-  // fit line
+  // fit line. Bikes the visitor adds are fitted too, on purpose (owner's call).
+  const fitLo = Math.min(...xs), fitHi = Math.max(...xs);
   const stats = document.getElementById("fitStats");
   stats.textContent = "";
   let fitReg = null;   // kept so the hover tooltip can say how far each bike sits from the line
@@ -1625,10 +1630,11 @@ function renderInner() {
     const reg = linReg(pts);
     fitReg = reg;
     if (reg) {
-      const y1 = reg.slope * xMin + reg.intercept;
-      const y2 = reg.slope * xMax + reg.intercept;
+      // Drawn only across the plotted price range, like the All-six lines.
+      const y1 = reg.slope * fitLo + reg.intercept;
+      const y2 = reg.slope * fitHi + reg.intercept;
       svg.appendChild(svgEl("line", {
-        x1: X(xMin), y1: Y(y1), x2: X(xMax), y2: Y(y2),
+        x1: X(fitLo), y1: Y(y1), x2: X(fitHi), y2: Y(y2),
         stroke: fitC, "stroke-width": 2.5, "stroke-dasharray": "8 5", opacity: .85
       }));
       // Same slope test the "All six" tab reports, appended here so the two
@@ -1703,6 +1709,7 @@ function renderInner() {
     };
   });
   pointEls = ptEls;
+  pointBikes = bikes;   // same order as pts
 
   /* ---- label placement with collision avoidance ---- */
   // Phone layout: no room for 15-20 names, so names come from the tap tooltip instead.
@@ -1821,6 +1828,7 @@ const CMP_BASELINES = { name: 12, verdict: 27, headline: 41 };
 const CMP_NAME_FS = 13;         // gutter label line 1: category name
 const CMP_VERDICT_FS = 11.5;    // gutter label line 2: significance verdict
 const CMP_HEADLINE_FS = 11;     // gutter label line 3: the headline number
+const CMP_KEY_W = 10;           // color bar before each gutter name
 const CMP_LINE_W = 3;           // fit-line stroke; thicker than the scatter view's 2.5 because here the lines are the whole content
 const CMP_DOT_R = 2.6;          // faint context dots behind the lines
 const CMP_DOT_OPACITY = .28;    // low enough that ~100 dots never compete with 6 lines
@@ -2005,21 +2013,18 @@ function renderCompare() {
   for (const L of labels) {
     const sig = isSignificant(L.f.reg);
 
-    // The leader line doubles as the color key: it is drawn in the category's
-    // own color, so the name beside it can stay in --ink and never has to be
-    // legible in a mid-tone hue on a pale panel.
-    // A leader for a category with NO fit is drawn finer and fainter on
-    // purpose: a long leader in the same weight as the others reads as a flat
-    // fit line at a glance, which is the one thing that category does not have.
+    // Leaders are grey: in the line's own color a near-flat one read as more
+    // fit line. The color bar beside the name is the key instead, so the name
+    // can stay in --ink. A category with NO fit gets a finer, fainter leader.
     svg.appendChild(svgEl("line", {
-      x1: L.endX, y1: L.endY, x2: gutterX - 6, y2: L.y + CMP_BASELINES.name + 3,
-      stroke: L.f.color,
-      "stroke-width": L.f.reg ? 1.2 : 1,
-      "stroke-dasharray": L.f.reg ? "3 3" : "1 5",
-      opacity: L.f.reg ? .85 : .5
+      x1: L.endX, y1: L.endY, x2: gutterX - 6, y2: L.y + CMP_BASELINES.name - 4,
+      stroke: mutedC, "stroke-width": 1,
+      "stroke-dasharray": L.f.reg ? "2 4" : "1 5",
+      opacity: L.f.reg ? .7 : .45
     }));
+    svg.appendChild(svgEl("rect", { x: gutterX, y: L.y + CMP_BASELINES.name - 6, width: CMP_KEY_W, height: 4, rx: 2, fill: L.f.color }));
 
-    const name = svgEl("text", { x: gutterX, y: L.y + CMP_BASELINES.name, "font-size": CMP_NAME_FS, "font-weight": 700, fill: inkC });
+    const name = svgEl("text", { x: gutterX + CMP_KEY_W + 5, y: L.y + CMP_BASELINES.name, "font-size": CMP_NAME_FS, "font-weight": 700, fill: inkC });
     name.textContent = L.f.cat;
     svg.appendChild(name);
 
@@ -2241,7 +2246,7 @@ const ADJ_STEP_USD = 50;     // one click = $50 (or CHF equivalent) price step
  * @param {string} opts.label - short row label at the left ("price"/"wt")
  * @param {() => number} opts.getVal - current adjustment value (0 if unset)
  * @param {(v: number) => void} opts.setVal - apply a new value; the caller
- *   owns rounding (price rounds to whole units, weight to 2 decimals)
+ *   owns rounding (price keeps fractions, weight rounds to 2 decimals)
  * @param {number} opts.step - amount one click changes the value by
  * @param {string} opts.stepDescription - human-readable step for titles/aria,
  *   e.g. "50 USD" or "0.1 lb"
@@ -2294,6 +2299,9 @@ function makeStepperRow(opts) {
  */
 function renderTable() {
   const tbody = document.getElementById("tableBody");
+  // Rebuilding the rows would drop keyboard focus to the top of the page.
+  const focused = tbody.contains(document.activeElement) ? document.activeElement : null;
+  const focusKey = focused && focused.dataset.focusKey;
   tbody.innerHTML = "";
   document.getElementById("tableTitle").textContent = state.category + " bikes \u2014 tweak weight & price";
   // Count reflects what's actually on the chart: checked AND passing the material filter
@@ -2379,7 +2387,8 @@ function renderTable() {
     cell.appendChild(makeStepperRow({
       label: "price",
       getVal: () => sess.priceAdj || 0,
-      setVal: (v) => { sess.priceAdj = Math.round(v); },
+      // Not rounded: in CHF one click is a fraction of a dollar, and rounding drifted.
+      setVal: (v) => { sess.priceAdj = Math.abs(v) < 0.01 ? 0 : v; },
       step: priceStepBase,
       stepDescription: ADJ_STEP_USD + " " + state.currency,
       subjectName: b.name,
@@ -2400,6 +2409,14 @@ function renderTable() {
     tr.appendChild(tdC);
 
     tbody.appendChild(tr);
+    // Stable id per control, so focus can return to the same one after a redraw.
+    tr.querySelectorAll("input, button").forEach(el => {
+      el.dataset.focusKey = b.name + "|" + (el.getAttribute("aria-label") || "").replace(/^(Show|Hide) /, "");
+      if (el.dataset.focusKey === focusKey) el.focus({ preventScroll: true });
+    });
+    if (focusKey && focusKey.startsWith(b.name + "|") && !tr.contains(document.activeElement)) {
+      tr.querySelector("input").focus({ preventScroll: true });
+    }
   }
 }
 
@@ -2458,6 +2475,7 @@ const tableToggle = document.getElementById("tableToggle");
 tableToggle.onclick = () => {
   const wrap = document.getElementById("tableWrap");
   const collapsed = wrap.classList.toggle("collapsed");
+  tableToggle.setAttribute("aria-expanded", String(!collapsed));
   tableToggle.innerHTML = collapsed ? "Show table &#9662;" : "Hide table &#9652;";
 };
 
@@ -2632,7 +2650,7 @@ for (const group of SHIMMER_GROUPS) {
 }
 
 // add bike
-document.getElementById("addBtn").onclick = () => {
+function addBike() {
   const name = document.getElementById("inName").value.trim();
   const year = parseInt(document.getElementById("inYear").value, 10);
   let price = parseFloat(document.getElementById("inPrice").value);
@@ -2661,7 +2679,7 @@ document.getElementById("addBtn").onclick = () => {
   if (state.unit === "kg") weight = weight * LBS_PER_KG;
 
   if (price < VALIDATION_BOUNDS.price.min || price > VALIDATION_BOUNDS.price.max) {
-    msg.textContent = `That price looks off for a flagship bike (expected roughly $${VALIDATION_BOUNDS.price.min.toLocaleString()}–$${VALIDATION_BOUNDS.price.max.toLocaleString()}). Double-check it, or add it anyway by adjusting slightly.`;
+    msg.textContent = `That price looks off for a flagship bike (expected roughly $${VALIDATION_BOUNDS.price.min.toLocaleString()}–$${VALIDATION_BOUNDS.price.max.toLocaleString()}). Double-check it.`;
     return;
   }
   if (weight < VALIDATION_BOUNDS.lbs.min || weight > VALIDATION_BOUNDS.lbs.max) {
@@ -2674,14 +2692,36 @@ document.getElementById("addBtn").onclick = () => {
   }
 
   const mat = document.getElementById("inMat").value;
-  userBikes[state.category].push({ name, year: isFinite(year) ? year : new Date().getFullYear(), price, lbs: weight, mat });
+  const bike = { name, year: isFinite(year) ? year : new Date().getFullYear(), price, lbs: weight, mat };
+  userBikes[state.category].push(bike);
   msg.textContent = "";
   document.getElementById("inName").value = "";
   document.getElementById("inYear").value = "";
   document.getElementById("inPrice").value = "";
   document.getElementById("inWeight").value = "";
   renderChips(); render();
-};
+  revealBike(bike);
+}
+document.getElementById("addBtn").onclick = addBike;
+// Enter adds too. A keydown handler rather than a <form>: a sandboxed iframe
+// without "allow-forms" would silently block a form's submit.
+document.querySelector(".add-form").addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); addBike(); }
+});
+
+/** Scroll up to the chart and pin the tooltip on a newly added bike's dot. */
+function revealBike(bike) {
+  const i = pointBikes.indexOf(bike);
+  if (i < 0) {   // the frame-material filter is hiding it
+    document.getElementById("addMsg").textContent = "Added, but the " + MATERIALS[state.material].label +
+      " filter is hiding it. Choose Both to see it.";
+    return;
+  }
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  svg.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
+  pinnedPoint = i;
+  showPoint(i);
+}
 
 /** Fill the add-bike form's material dropdown from the MATERIALS config. */
 function populateMaterialSelect() {
@@ -2725,12 +2765,13 @@ const POINT_HIT_R = 13;       // px (SVG units) radius of the invisible touch ta
 const TIP_GAP_PX = 10;        // gap between the dot and its tooltip
 let pointEls = [];            // per point: { dot, label, leader } - rebuilt every render
 let pointTips = [];           // per point: { name, detail, fit } - rebuilt every render
+let pointBikes = [];          // per point: the bike object behind it - rebuilt every render
 let pinnedPoint = null;       // index of the tapped/pinned point, or null
 const tipEl = document.getElementById("ptTip");
 
 /** Called at the top of every chart redraw: the old SVG nodes are gone, so forget them. */
 function resetPointHighlight() {
-  pointEls = []; pointTips = []; pinnedPoint = null;
+  pointEls = []; pointTips = []; pointBikes = []; pinnedPoint = null;
   svg.classList.remove("hl");
   tipEl.hidden = true;
 }
@@ -2902,6 +2943,8 @@ window.addEventListener("resize", () => {
 });
 
 window.addEventListener("hashchange", () => {
+  // A plain in-page anchor carries none of our keys: leave the view alone.
+  if (location.hash && !Object.keys(sanitizeUrlState(parseHash())).length) return;
   applyUrlState(Object.assign({}, DEFAULT_URL_STATE, sanitizeUrlState(parseHash())));
   syncControlsToState();
   render();
