@@ -64,7 +64,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 - **Weight:** manufacturer-claimed or magazine-tested, usually a middle size without pedals.
 - **Year:** approximate. Brands don't use model years consistently.
 - **Frame material:** main frame only. Some "carbon" bikes have alloy rear triangles.
-- **Confidence:** not recorded. Corrected records carry a source comment; treat the rest as unverified.
+- **Sources:** `priceSrc` and `lbsSrc` link the page that shows a figure. The bike table and the CSV include them; a figure without one is unverified.
 
 | Category | Bikes | Carbon | Alloy |
 |---|---|---|---|
