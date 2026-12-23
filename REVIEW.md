@@ -97,7 +97,7 @@ Weights are not on one basis. Canyon is size M without pedals, Scalpel 4 include
 Candidates checked on 2026-12-23 and not added:
 
 - **Norco:** norco.com put up a CAPTCHA; other sources showed only 2020–2021 Revolver figures.
-- **Antidote and Hope HB** (trail, enduro, DH): no complete-bike weights; prices in euros and pounds.
+- **Antidote and Hope HB:** no US price found. Makers show euros and pounds, and the dollar prices at 20Twenty (a Scottish shop) are conversions. Reviews give weights: Hope HB916 33.8 to 34.6 lb (V2: Loam Wolf 34.2 on an H3, MBR 34.4 on an H2); Antidote Woodsprite 31.3 lb (two identical figures, independence unclear); one Carbonjack build 32.3 lb. A search result puts Mountain Bike Action's Carbonjack test at $10,885 and 33.05 lb; that site refuses the reader, so check by hand.
 - **Ancillotti:** frame kit only, €3,600, no weight.
 - **NSMB:** readable, but its weights are as tested, not maker figures, and recent pieces are mostly trail.
 - **Yeti ASR** (weights only from a retailer), **Rocky Mountain Element** (no maker weight), **Revel Ranger** (reviewer weight), **Chisel base** (no weight).
