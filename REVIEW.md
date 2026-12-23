@@ -11,7 +11,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC verdict depends on one bike | The tool now says so, but the headline claim still doesn't hold | Small (find bikes) | 1.1 |
-| 2 | Scott Gambler and Transition Relay records look wrong; most others unchecked | The Gambler decides the DH verdict | Owner's call, then medium | 2 |
+| 2 | Scott Gambler record looks wrong; most others unchecked | The Gambler decides the DH verdict | Owner's call, then medium | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -43,7 +43,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.85 | 0.42 to 0.86 | −0.02 to 0.44 | −0.03 to 0.63 | −0.50 to 0.36 | 0.75 to 1.40 |
+| 0.34 to 0.85 | 0.42 to 0.86 | −0.02 to 0.44 | −0.03 to 0.63 | −0.50 to 0.36 | 0.75 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -62,13 +62,13 @@ Records have no source field or confidence tier, which the PMR build standard re
 
 Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VLT CX C2, Whyte E-180 RSX, Trek Slash.
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
+Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
 
 ### Waiting on the owner
 
 | Bike | Tool says | Found | Effect |
 |---|---|---|---|
 | Scott Gambler 900 Tuned (2022) | $7,700, 36.5 lb | 33.5 lb (15.2 kg) and €9,599 ([EurekaBike](https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022)). US$9,599.99 appeared in search results for a retailer page that has since gone | With $9,599 and 33.5 lb, DH turns significant (p = 0.035) but rests on four single bikes. Removing the record: p = 0.069 |
-| Transition Relay PNW XT (2024) | $9,000, 42.0 lb | No XT build found. Transition lists the Relay PNW Alloy at 22.63 kg (49.9 lb) and the Carbon PNW Eagle 90 at 20.21 kg (44.6 lb), US$9,999 ([transitionbikes.com](https://www.transitionbikes.com/Bikes/Relay), current builds) | Removing it: Lite eMTB stays significant |
 
 ### Still unconfirmed
 
@@ -83,7 +83,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 
 - The footer says points are good to "±0.5 lb / ±a few hundred dollars". Corrected records have been off by up to 6.5 lb and $2,000. Soften that until records are sourced.
 - The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
-- 89 of 104 records are 2022–2024 models. A refresh is due.
+- 88 of 103 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
