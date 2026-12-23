@@ -1,6 +1,6 @@
 # Weight vs. Price — MTB Scatterplot
 
-A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 104 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
+A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 103 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
 
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
@@ -73,7 +73,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 | Enduro | 20 | 16 | 4 |
 | DH | 19 | 12 | 7 |
 | Full Power | 18 | 13 | 5 |
-| Lite eMTB | 13 | 11 | 2 |
+| Lite eMTB | 12 | 10 | 2 |
 
 The carbon-vs-alloy readout needs at least two of each, so it shows everywhere except XC. It compares averages across different models and price levels. It is not a like-for-like frame swap.
 
