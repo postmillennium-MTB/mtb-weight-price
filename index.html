@@ -894,8 +894,12 @@ const DATA = {
     { name: "Ibis Ripmo V2S XT",                   year: 2023, price: 6899,  lbs: 31.0, mat: "carbon" },
     { name: "Canyon Spectral 29 CFR",              year: 2023, price: 6499,  lbs: 29.8, mat: "carbon" },
     { name: "Commencal Meta TR V4 Signature",      year: 2023, price: 5800,  lbs: 33.1, mat: "alloy"  },
-    { name: "YT Jeffsy Core 4",                    year: 2023, price: 5499,  lbs: 31.3, mat: "carbon" },
-    { name: "Devinci Troy GX AXS (Gen 5)",         year: 2025, price: 5549,  lbs: 34.0, mat: "alloy"  },
+    // Weight corrected 2026-12-23: 33.3 lb (15.1 kg) claimed, size S (theloamwolf.com Core 4 review).
+    // US$5,499 is the Mk III list price (bikeradar.com first ride, Oct 2023).
+    { name: "YT Jeffsy Core 4",                    year: 2023, price: 5499,  lbs: 33.3, mat: "carbon" },
+    // Weight corrected 2026-12-23: 16.05 kg / 35.38 lb (devinci.com Troy launch page; 33.95 lb there is the
+    // Troy ST). Price is the launch price; that page now says "starting at US$6,149".
+    { name: "Devinci Troy GX AXS (Gen 5)",         year: 2025, price: 5549,  lbs: 35.4, mat: "alloy"  },
     { name: "Propain Tyee 6.1 AL Trail",           year: 2026, price: 3799,  lbs: 32.9, mat: "alloy"  },
     { name: "Trek Top Fuel 8",                     year: 2023, price: 3999,  lbs: 32.8, mat: "alloy"  },
     { name: "Marin Rift Zone 2",                   year: 2024, price: 2400,  lbs: 33.8, mat: "alloy"  }
@@ -921,7 +925,9 @@ const DATA = {
     { name: "Propain Tyee 6.1 AL Enduro",      year: 2026, price: 3999,  lbs: 34.2, mat: "alloy"  },
     { name: "Sunn Radical Finest",             year: 2025, price: 6800,  lbs: 36.6, mat: "carbon" },
     { name: "Nukeproof Mega 297 Alloy Pro",    year: 2024, price: 4299,  lbs: 34.1, mat: "alloy"  },
-    { name: "Marin Alpine Trail XR",           year: 2025, price: 5399,  lbs: 38.1, mat: "alloy"  }
+    // Price corrected 2026-12-23: $5,399 was the XR AXS. XR list price US$4,699-4,700 (alldaybike.com
+    // shows 4,700 before discount; marinbikes.com listing seen in search results shows 4,699).
+    { name: "Marin Alpine Trail XR",           year: 2025, price: 4699,  lbs: 38.1, mat: "alloy"  }
   ],
   "DH": [
     { name: "Santa Cruz V10 DH X01",             year: 2023, price: 10300, lbs: 37.5, mat: "carbon" },
@@ -935,12 +941,16 @@ const DATA = {
     { name: "Pivot Phoenix 29 Team",             year: 2023, price: 11000, lbs: 36.9, mat: "carbon" },
     // Frame corrected 2026-12-22: 6061 aluminium (mbr.co.uk on the 2024 M1 frame; Vital MTB lists
     // this build as "M1 Alloy Pro").
-    { name: "Intense M1 Pro",                    year: 2024, price: 8000,  lbs: 38.5, mat: "alloy"  },
+    // Price corrected 2026-12-23: US$7,499 (gohuckyourself.com, M1 Pro Alloy).
+    { name: "Intense M1 Pro",                    year: 2024, price: 7499,  lbs: 38.5, mat: "alloy"  },
     { name: "Norco Aurum HSP C1",                year: 2023, price: 9000,  lbs: 38.8, mat: "carbon" },
     { name: "GT Fury Team",                      year: 2022, price: 6800,  lbs: 38.6, mat: "carbon" },
     { name: "Scott Gambler 900 Tuned",           year: 2022, price: 7700,  lbs: 36.5, mat: "carbon" },
     { name: "Mondraker Summum Carbon RR MX",     year: 2024, price: 9500,  lbs: 37.0, mat: "carbon" },
-    { name: "Devinci Chainsaw DH",               year: 2024, price: 6499,  lbs: 39.5, mat: "alloy"  },
+    // Price and year corrected 2026-12-23: US$4,999 at the April 2023 launch (bikeradar.com/news/
+    // devinci-chainsaw-steve-smith; its spec list also says 4,699). devinci.com later listed US$4,499.
+    // Weight not confirmed.
+    { name: "Devinci Chainsaw DH",               year: 2023, price: 4999,  lbs: 39.5, mat: "alloy"  },
     { name: "Propain Rage CF Highend",           year: 2024, price: 6299,  lbs: 37.3, mat: "carbon" },
     { name: "Nukeproof Dissent 297",             year: 2023, price: 6499,  lbs: 37.3, mat: "alloy"  },
     // 2026 Phoenix (pivotcycles.com/en-us/bikes/phoenix): price and complete-bike weight as listed by Pivot
@@ -980,13 +990,16 @@ const DATA = {
     { name: "Santa Cruz Heckler SL X0 AXS RSV",  year: 2024, price: 11500, lbs: 41.5, mat: "carbon" },
     { name: "Orbea Rise M-LTD",                  year: 2024, price: 11000, lbs: 38.8, mat: "carbon" },
     { name: "Pivot Shuttle SL Team World Cup",   year: 2023, price: 13000, lbs: 36.5, mat: "carbon" },
-    { name: "Scott Lumen eRide 900 SL",          year: 2023, price: 15000, lbs: 34.4, mat: "carbon" },
+    // Price corrected 2026-12-23: MSRP US$15,999.99 (notebookcheck.net launch article; incycle.com).
+    { name: "Scott Lumen eRide 900 SL",          year: 2023, price: 15999, lbs: 34.4, mat: "carbon" },
     { name: "Transition Relay PNW XT",           year: 2024, price: 9000,  lbs: 42.0, mat: "carbon" },
     { name: "Mondraker Neat RR SL",              year: 2024, price: 12500, lbs: 39.7, mat: "carbon" },
     { name: "Canyon Neuron:ONfly CFR LTD",       year: 2024, price: 9000,  lbs: 41.0, mat: "carbon" },
     { name: "Norco Fluid VLT C1",                year: 2024, price: 9500,  lbs: 42.5, mat: "carbon" },
     { name: "Cannondale Moterra SL 1",           year: 2024, price: 9500,  lbs: 44.0, mat: "carbon" },
-    { name: "Devinci E-Troy Lite GX",            year: 2024, price: 7499,  lbs: 46.5, mat: "alloy"  },
+    // Price corrected 2026-12-23: US$6,399 for the GX 12S (theloamwolf.com 2024 review; devinci.com now
+    // says "US$6,999"). Weight not confirmed: that review's bike was 46.2 lb on non-stock tires.
+    { name: "Devinci E-Troy Lite GX",            year: 2024, price: 6399,  lbs: 46.5, mat: "alloy"  },
     { name: "Trek Fuel EXe 8 Alloy GX AXS",      year: 2024, price: 7399,  lbs: 44.3, mat: "alloy"  }
   ]
 };

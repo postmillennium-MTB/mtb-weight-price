@@ -1,6 +1,6 @@
 # Review: Weight vs. Price MTB Scatterplot
 
-Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and the home link were fixed the same day. Figures below use the corrected data. Delete items here as they are fixed. Items fixed by PR #6 (headline figure, phone layout, theme buttons and others) have been removed.
+Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and the home link were fixed the same day. Figures below use the data as corrected on 2026-12-23. Delete items here as they are fixed. Items fixed by PR #6 (headline figure, phone layout, theme buttons and others) have been removed.
 
 ## Bottom line
 
@@ -11,7 +11,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC verdict depends on one bike | The tool now says so, but the headline claim still doesn't hold | Small (find bikes) | 1.1 |
-| 2 | Most records unverified, several doubtful | Possible wrong facts under the PMR name | Medium | 2 |
+| 2 | Scott Gambler and Transition Relay records look wrong; most others unchecked | The Gambler decides the DH verdict | Owner's call, then medium | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -24,14 +24,14 @@ What's right:
 
 The page says XC has a reliable slope that "survives correcting for six tests at once". Remove the Specialized Chisel FS Comp (the only alloy XC bike, $3,400, 28.4 lb) and p goes from 0.0002 to 0.079, and the figure from $1,690 to $4,472 per lb. Its Cook's distance is 5.5 against a usual flag of 4/n = 0.27. The record itself matches search results. The problem is that the other 14 bikes sit between $6,500 and $12,500, so one cheap bike sets the line.
 
-Enduro has the mirror problem: p = 0.091, and removing any one of the Trek Slash, Propain Tyee 6.1 AL Enduro or Nukeproof Mega makes it "significant".
+Enduro has the mirror problem: p = 0.066, and removing any one of the Trek Slash, Propain Tyee 6.1 AL Enduro or Nukeproof Mega makes it "significant".
 
 | Category | Page says | Carbon bikes only | Verdict survives dropping any one bike | Read |
 |---|---|---|---|---|
 | XC | significant † | p = 0.079 | no | not established |
-| Trail | significant † | p = 0.011 (loses †) | yes | holds, weaker than shown |
+| Trail | significant † | p = 0.003 | yes | holds |
 | Enduro | not significant | p = 0.170 | no | borderline |
-| DH | not significant | p = 0.401 | yes | no pattern |
+| DH | not significant (p = 0.076) | p = 0.401 | no (Norco Aurum) | borderline, see 2 |
 | Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
 
@@ -43,13 +43,13 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.85 | 0.40 to 0.76 | −0.04 to 0.44 | −0.12 to 0.64 | −0.50 to 0.36 | 0.76 to 1.57 |
+| 0.34 to 0.85 | 0.42 to 0.86 | −0.02 to 0.44 | −0.03 to 0.63 | −0.50 to 0.36 | 0.75 to 1.40 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
 ### 1.4 The carbon-vs-alloy line compares price tiers
 
-"Carbon adds $4,476 and sheds 3.3 lbs" (Trail) is a difference of averages between expensive and cheap bikes. At the same price, Trail alloy bikes are 1.8 lb heavier than carbon (p = 0.018, five alloy bikes), and the price effect shrinks from 0.58 to 0.34 lb per $1,000. The same-price statement is the better one to show.
+"Carbon adds $4,476 and sheds 3.4 lbs" (Trail) is a difference of averages between expensive and cheap bikes. At the same price, Trail alloy bikes are 1.5 lb heavier than carbon (p = 0.13, five alloy bikes, so not established), and the price effect shrinks from 0.64 to 0.44 lb per $1,000.
 
 ### 1.5 Smaller caveats
 
@@ -58,31 +58,31 @@ An interval that crosses zero is the "not significant" verdict in a form a reade
 
 ## 2. Data accuracy
 
-Records have no source field or confidence tier, which the PMR build standard requires. I checked about 25 of the 104, picked for their influence on the results or because something looked off. That is not a random sample, so don't read an error rate into it. Five errors were corrected on 2026-12-22 (Trek Session 9 X01, Intense M1 Pro, Norco Sight VLT CX C2, Whyte E-180 RSX and Trek Slash); each has a source comment beside it in `index.html`.
+Records have no source field or confidence tier, which the PMR build standard requires. Only the records checked because they influenced results or looked wrong have been looked at, so don't read an error rate into it. Each correction has a source comment beside it in `index.html`.
 
-### Probably wrong: verify before editing
+Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VLT CX C2, Whyte E-180 RSX, Trek Slash.
+Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 
-These come from search summaries or sources that disagree.
+### Waiting on the owner
 
-| Bike | Tool says | Found |
-|---|---|---|
-| Devinci Chainsaw DH | $6,499 | $4,699 or $4,999 at 2023 launch ([BikeRadar](https://www.bikeradar.com/news/devinci-chainsaw-steve-smith/) gives both) |
-| Intense M1 Pro | $8,000 | $7,499 |
-| YT Jeffsy Core 4 (2023) | $5,499 | $4,999; $5,499 is the 2024 price |
-| Marin Alpine Trail XR | $5,399 | that is the XR AXS price; the XR lists near $4,700–$4,800 |
-| Scott Gambler 900 Tuned | $7,700 | $9,599.99 regular price at a US retailer |
-| Devinci E-Troy Lite GX | 46.5 lb | about 42–43 lb (builds may differ) |
-| Whyte E-180 RSX | $9,500 | £5,499 UK list; no US price found |
+| Bike | Tool says | Found | Effect |
+|---|---|---|---|
+| Scott Gambler 900 Tuned (2022) | $7,700, 36.5 lb | 33.5 lb (15.2 kg) and €9,599 ([EurekaBike](https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022)). US$9,599.99 appeared in search results for a retailer page that has since gone | With $9,599 and 33.5 lb, DH turns significant (p = 0.035) but rests on four single bikes. Removing the record: p = 0.069 |
+| Transition Relay PNW XT (2024) | $9,000, 42.0 lb | No XT build found. Transition lists the Relay PNW Alloy at 22.63 kg (49.9 lb) and the Carbon PNW Eagle 90 at 20.21 kg (44.6 lb), US$9,999 ([transitionbikes.com](https://www.transitionbikes.com/Bikes/Relay), current builds) | Removing it: Lite eMTB stays significant |
 
-### Matched, or unresolved
+### Still unconfirmed
 
-- Matched in search results: Specialized Chisel (price, weight); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical and Marin Alpine Trail.
-- Unresolved: Devinci Troy weight; Canyon Lux; Propain Tyee AL; Scott Lumen; Transition Relay; frame material of Nukeproof Megawatt and Dissent and YT Decoy.
+- Price: Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
+- Weight: Devinci Chainsaw DH (39.5 lb; devinci.com gives 38.47 lb for the later GX 7s Air); Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight).
+- Whole record or frame material: Canyon Lux, Propain Tyee AL, Nukeproof Megawatt and Dissent.
+- Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
+
+Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spokes, Bikerumor, Marin, MTB Database. Check those by hand in a browser.
 
 ### Related
 
-- The footer says points are good to "±0.5 lb / ±a few hundred dollars". The Whyte record was 6.5 lb off. Soften that until records are sourced.
-- The data stamp mentions the November DH additions but not the five December corrections. Move it after a full recheck.
+- The footer says points are good to "±0.5 lb / ±a few hundred dollars". Corrected records have been off by up to 6.5 lb and $2,000. Soften that until records are sourced.
+- The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
 - 89 of 104 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
