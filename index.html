@@ -452,6 +452,9 @@
   table.bikes th.num, table.bikes td.num { text-align: right; font-variant-numeric: tabular-nums; }
   table.bikes td { padding: 6px 8px; border-bottom: 1px solid var(--grid); }
   table.bikes tr:last-child td { border-bottom: none; }
+  /* The source line under a catalog price or weight. */
+  table.bikes .src { display: block; font-size: .64rem; font-weight: 400; line-height: 1.4; white-space: nowrap; color: var(--muted); }
+  table.bikes a.src { color: var(--accent-ink); text-decoration: underline; }
   table.bikes td.delta { color: var(--fit); font-weight: 700; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .76rem; }
   .adj-cell { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
   .adj-controls { display: flex; gap: 4px; justify-content: flex-end; align-items: center; }
@@ -649,7 +652,7 @@
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
-      <div class="table-note">Uncheck a bike to hide it from the chart (and the fit line) without deleting it. Weight steps 0.1 lb (0.05 kg) per click; price steps $50 (or the CHF equivalent) per click. Adjusted bikes are marked * on the chart and move in real time. &ldquo;Reset&rdquo; returns a value to the listed default.</div>
+      <div class="table-note">Uncheck a bike to hide it from the chart (and the fit line) without deleting it. Weight steps 0.1 lb (0.05 kg) per click; price steps $50 (or the CHF equivalent) per click. Adjusted bikes are marked * on the chart and move in real time. &ldquo;Reset&rdquo; returns a value to the listed default. A site name under a price or weight links to a page that shows that figure; &ldquo;unverified&rdquo; means no such page has been confirmed.</div>
     </div>
   </div>
 
@@ -686,7 +689,7 @@
   </div>
 
   <footer>
-    Prices are approximate US MSRP at launch; weights are manufacturer-claimed or magazine-verified for the listed build (typically size M/L, tubeless, no pedals). Treat individual points as ±0.5 lb / ±a few hundred dollars — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
+    Prices are approximate US MSRP at launch; weights are manufacturer-claimed or magazine-verified for the listed build (typically size M/L, tubeless, no pedals). A price or weight without a source link in the bike table is unverified, and corrections so far have been as large as 6.5 lb and $2,000 — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
     <br>A <a href="https://www.postmillenniumrenaissance.com/" target="_top">Post Millennium Renaissance</a> tool.
   </footer>
 </div>
@@ -896,10 +899,10 @@ const DATA = {
     { name: "Commencal Meta TR V4 Signature",      year: 2023, price: 5800,  lbs: 33.1, mat: "alloy"  },
     // Weight corrected 2026-12-23: 33.3 lb (15.1 kg) claimed, size S (theloamwolf.com Core 4 review).
     // US$5,499 is the Mk III list price (bikeradar.com first ride, Oct 2023).
-    { name: "YT Jeffsy Core 4",                    year: 2023, price: 5499,  lbs: 33.3, mat: "carbon" },
+    { name: "YT Jeffsy Core 4",                    year: 2023, price: 5499,  lbs: 33.3, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-jeffsy-core-4-first-ride-review", lbsSrc: "https://theloamwolf.com/reviews/bikes/review-yt-industries-jeffsy-core-4/" },
     // Weight corrected 2026-12-23: 16.05 kg / 35.38 lb (devinci.com Troy launch page; 33.95 lb there is the
     // Troy ST). Price is the launch price; that page now says "starting at US$6,149".
-    { name: "Devinci Troy GX AXS (Gen 5)",         year: 2025, price: 5549,  lbs: 35.4, mat: "alloy"  },
+    { name: "Devinci Troy GX AXS (Gen 5)",         year: 2025, price: 5549,  lbs: 35.4, mat: "alloy", lbsSrc: "https://www.devinci.com/en/stories/product-launch/troy-2025/" },
     { name: "Propain Tyee 6.1 AL Trail",           year: 2026, price: 3799,  lbs: 32.9, mat: "alloy"  },
     { name: "Trek Top Fuel 8",                     year: 2023, price: 3999,  lbs: 32.8, mat: "alloy"  },
     { name: "Marin Rift Zone 2",                   year: 2024, price: 2400,  lbs: 33.8, mat: "alloy"  }
@@ -927,7 +930,7 @@ const DATA = {
     { name: "Nukeproof Mega 297 Alloy Pro",    year: 2024, price: 4299,  lbs: 34.1, mat: "alloy"  },
     // Price corrected 2026-12-23: $5,399 was the XR AXS. XR list price US$4,699-4,700 (alldaybike.com
     // shows 4,700 before discount; marinbikes.com listing seen in search results shows 4,699).
-    { name: "Marin Alpine Trail XR",           year: 2025, price: 4699,  lbs: 38.1, mat: "alloy"  }
+    { name: "Marin Alpine Trail XR",           year: 2025, price: 4699,  lbs: 38.1, mat: "alloy", priceSrc: "https://alldaybike.com/2025-marin-alpine-trail-xr-mountain-bike", lbsSrc: "https://flowmountainbike.com/?p=207605" }
   ],
   "DH": [
     { name: "Santa Cruz V10 DH X01",             year: 2023, price: 10300, lbs: 37.5, mat: "carbon" },
@@ -942,17 +945,17 @@ const DATA = {
     // Frame corrected 2026-12-22: 6061 aluminium (mbr.co.uk on the 2024 M1 frame; Vital MTB lists
     // this build as "M1 Alloy Pro").
     // Price corrected 2026-12-23: US$7,499 (gohuckyourself.com, M1 Pro Alloy).
-    { name: "Intense M1 Pro",                    year: 2024, price: 7499,  lbs: 38.5, mat: "alloy"  },
+    { name: "Intense M1 Pro",                    year: 2024, price: 7499,  lbs: 38.5, mat: "alloy", priceSrc: "https://www.gohuckyourself.com/product/intense-cycles-m1-pro-alloy-15750.htm" },
     { name: "Norco Aurum HSP C1",                year: 2023, price: 9000,  lbs: 38.8, mat: "carbon" },
     { name: "GT Fury Team",                      year: 2022, price: 6800,  lbs: 38.6, mat: "carbon" },
     // Price and weight set 2026-12-23 on the owner's instruction. 33.5 lb (15.2 kg): eurekabike.com 2022
     // listing (it gives EUR 9,599). US$9,599 was seen only in search results for a retailer listing.
-    { name: "Scott Gambler 900 Tuned",           year: 2022, price: 9599,  lbs: 33.5, mat: "carbon" },
+    { name: "Scott Gambler 900 Tuned",           year: 2022, price: 9599,  lbs: 33.5, mat: "carbon", lbsSrc: "https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022" },
     { name: "Mondraker Summum Carbon RR MX",     year: 2024, price: 9500,  lbs: 37.0, mat: "carbon" },
     // Price and year corrected 2026-12-23: US$4,999 at the April 2023 launch (bikeradar.com/news/
     // devinci-chainsaw-steve-smith; its spec list also says 4,699). devinci.com later listed US$4,499.
     // Weight not confirmed.
-    { name: "Devinci Chainsaw DH",               year: 2023, price: 4999,  lbs: 39.5, mat: "alloy"  },
+    { name: "Devinci Chainsaw DH",               year: 2023, price: 4999,  lbs: 39.5, mat: "alloy", priceSrc: "https://www.bikeradar.com/news/devinci-chainsaw-steve-smith/" },
     { name: "Propain Rage CF Highend",           year: 2024, price: 6299,  lbs: 37.3, mat: "carbon" },
     { name: "Nukeproof Dissent 297",             year: 2023, price: 6499,  lbs: 37.3, mat: "alloy"  },
     // 2026 Phoenix (pivotcycles.com/en-us/bikes/phoenix): price and complete-bike weight as listed by Pivot
@@ -983,7 +986,7 @@ const DATA = {
     { name: "Nukeproof Megawatt Elite",              year: 2024, price: 7500,  lbs: 53.5, mat: "alloy"  },
     // Weight corrected 2026-12-22: 26.1 kg in size M (whytebikes.com/products/e-180-rsx).
     // Price not confirmed: Whyte lists £5,499 and no US price.
-    { name: "Whyte E-180 RSX",                       year: 2024, price: 9500,  lbs: 57.5, mat: "alloy"  },
+    { name: "Whyte E-180 RSX",                       year: 2024, price: 9500,  lbs: 57.5, mat: "alloy", lbsSrc: "https://whytebikes.com/products/e-180-rsx" },
     { name: "Propain Ekano AL Trail",                year: 2026, price: 5799,  lbs: 48.7, mat: "alloy"  }
   ],
   "Lite eMTB": [
@@ -993,14 +996,14 @@ const DATA = {
     { name: "Orbea Rise M-LTD",                  year: 2024, price: 11000, lbs: 38.8, mat: "carbon" },
     { name: "Pivot Shuttle SL Team World Cup",   year: 2023, price: 13000, lbs: 36.5, mat: "carbon" },
     // Price corrected 2026-12-23: MSRP US$15,999.99 (notebookcheck.net launch article; incycle.com).
-    { name: "Scott Lumen eRide 900 SL",          year: 2023, price: 15999, lbs: 34.4, mat: "carbon" },
+    { name: "Scott Lumen eRide 900 SL",          year: 2023, price: 15999, lbs: 34.4, mat: "carbon", priceSrc: "https://www.notebookcheck.net/Scott-Lumen-eRide-electric-bike-series-launches-with-top-model-weighing-15-5-kg.672842.0.html" },
     { name: "Mondraker Neat RR SL",              year: 2024, price: 12500, lbs: 39.7, mat: "carbon" },
     { name: "Canyon Neuron:ONfly CFR LTD",       year: 2024, price: 9000,  lbs: 41.0, mat: "carbon" },
     { name: "Norco Fluid VLT C1",                year: 2024, price: 9500,  lbs: 42.5, mat: "carbon" },
     { name: "Cannondale Moterra SL 1",           year: 2024, price: 9500,  lbs: 44.0, mat: "carbon" },
     // Price corrected 2026-12-23: US$6,399 for the GX 12S (theloamwolf.com 2024 review; devinci.com now
     // says "US$6,999"). Weight not confirmed: that review's bike was 46.2 lb on non-stock tires.
-    { name: "Devinci E-Troy Lite GX",            year: 2024, price: 6399,  lbs: 46.5, mat: "alloy"  },
+    { name: "Devinci E-Troy Lite GX",            year: 2024, price: 6399,  lbs: 46.5, mat: "alloy", priceSrc: "https://theloamwolf.com/emtb/devinci-e-troy-lite-gx-12s-review-2024-emtb-lite-roundup/" },
     { name: "Trek Fuel EXe 8 Alloy GX AXS",      year: 2024, price: 7399,  lbs: 44.3, mat: "alloy"  }
   ]
 };
@@ -1190,6 +1193,11 @@ function validateData() {
       }
       if (!isFinite(b.lbs) || b.lbs < VALIDATION_BOUNDS.lbs.min || b.lbs > VALIDATION_BOUNDS.lbs.max) {
         issues.push(`${where}: weight (${b.lbs} lbs) is outside the expected ${VALIDATION_BOUNDS.lbs.min}–${VALIDATION_BOUNDS.lbs.max} lb range — check for a unit mix-up.`);
+      }
+      for (const field of ["priceSrc", "lbsSrc"]) {
+        if (b[field] !== undefined && !/^https:\/\/\S+$/.test(b[field])) {
+          issues.push(`${where}: "${field}" must be a full https:// link.`);
+        }
       }
       if (!REQUIRED_MAT.includes(b.mat)) {
         issues.push(`${where}: "mat" is "${b.mat}" — expected one of: ${REQUIRED_MAT.join(", ")}.`);
@@ -2378,6 +2386,33 @@ function makeStepperRow(opts) {
 }
 
 /**
+ * The small line under a price or weight in the bike table: a link to the page
+ * that shows the figure (priceSrc / lbsSrc in DATA), "unverified" when there is
+ * none, or "edited" once the visitor has nudged it. A visitor's own bike gets
+ * nothing.
+ * @param {HTMLElement} cell - the price or weight cell
+ * @param {object} bike
+ * @param {string|undefined} url - the source link for this figure
+ * @param {boolean} edited - the visitor has changed the figure
+ * @param {string} what - "price" or "weight", for the aria-label
+ */
+function addSourceNote(cell, bike, url, edited, what) {
+  if (isUserBike(state.category, bike)) return;
+  const linked = url && !edited;
+  const el = document.createElement(linked ? "a" : "span");
+  el.className = "src";
+  if (linked) {
+    el.href = url;
+    el.target = "_top";   // leaves the tool; see the embed note in CLAUDE.md
+    el.textContent = new URL(url).hostname.replace(/^www\./, "");
+    el.setAttribute("aria-label", `Source for the ${what} of ${bike.name}: ${el.textContent}`);
+  } else {
+    el.textContent = edited ? "edited" : "unverified";
+  }
+  cell.appendChild(el);
+}
+
+/**
  * Rebuild the bike table for the current category: one row per bike
  * (including checked-off/filtered-out ones, dimmed), with checkbox,
  * material, year, price/weight plus their adjustment deltas, and the
@@ -2436,6 +2471,7 @@ function renderTable() {
     const tdPrice = document.createElement("td");
     tdPrice.className = "num";
     tdPrice.textContent = fmtMoney(toDisplayPrice(b.price + (sess.priceAdj || 0)));
+    addSourceNote(tdPrice, b, b.priceSrc, !!sess.priceAdj, "price");
     tr.appendChild(tdPrice);
 
     const tdPD = document.createElement("td");
@@ -2452,6 +2488,7 @@ function renderTable() {
     const tdW = document.createElement("td");
     tdW.className = "num";
     tdW.textContent = fmtW(toDisplayWeight(b.lbs + (sess.adj || 0)));
+    addSourceNote(tdW, b, b.lbsSrc, !!sess.adj, "weight");
     tr.appendChild(tdW);
 
     const tdD = document.createElement("td");
@@ -3181,7 +3218,7 @@ function csvField(v) {
 function saveCsv() {
   try {
     const cats = state.category === COMPARE_ID ? Object.keys(DATA) : [state.category];
-    const rows = [["category", "model", "frame", "model_year", "price_usd", "weight_lbs", "adjusted", "user_added", "on_chart"]];
+    const rows = [["category", "model", "frame", "model_year", "price_usd", "weight_lbs", "adjusted", "user_added", "on_chart", "price_source", "weight_source"]];
     for (const cat of cats) {
       for (const b of allBikesIn(cat)) {
         const s = getBikeSession(b);
@@ -3189,7 +3226,9 @@ function saveCsv() {
           cat, b.name, MATERIALS[b.mat]?.label ?? "", b.year,
           Math.round(b.price + (s.priceAdj || 0)), +(b.lbs + (s.adj || 0)).toFixed(2),
           (s.adj || s.priceAdj) ? "yes" : "no", isUserBike(cat, b) ? "yes" : "no",
-          (!s.off && matchesMat(b)) ? "yes" : "no"
+          (!s.off && matchesMat(b)) ? "yes" : "no",
+          // A link backs the listed figure only, not one the visitor changed.
+          s.priceAdj ? "" : (b.priceSrc || ""), s.adj ? "" : (b.lbsSrc || "")
         ]);
       }
     }
