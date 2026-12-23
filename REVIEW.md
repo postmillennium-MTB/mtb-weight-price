@@ -4,13 +4,13 @@ Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and th
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in the data: the XC headline depends on one bike and most records are unchecked. Deal with both before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and most records outside XC are unchecked. Deal with both before citing the tool in an article.
 
 ## Fix first
 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
-| 1 | XC verdict depends on one bike | The tool now says so, but the headline claim still doesn't hold | Small (find bikes) | 1.1 |
+| 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
 | 2 | Most records unchecked | The DH verdict rests on an unconfirmed Gambler price | Owner's call, then medium | 2 |
 
 ## 1. Statistics and conclusions
@@ -20,22 +20,31 @@ What's right:
 - The p-value code matches independent numerical integration to within 2 × 10⁻¹⁴ for 1–40 degrees of freedom.
 - The comparison tab corrects for multiple tests, brackets weak slopes and doesn't extrapolate. Keep those habits.
 
-### 1.1 The XC headline rests on one bike
+### 1.1 The XC trend lives below $8,000
 
-The page says XC has a reliable slope. Remove the Specialized Chisel FS Comp (the only alloy XC bike, $3,400, 28.4 lb) and it disappears: p goes from 0.015 to 0.619, and $1,000 buys 0.07 lb instead of 0.37. Its Cook's distance is 3.1 against a usual flag of 4/n = 0.27. The record matches the pages read for it. The problem is that the other 14 bikes sit between $7,499 and $14,500, so one cheap bike sets the line. Since the 2026-12-23 rebuild XC also no longer clears the six-test correction (p = 0.015 against 0.0083).
+The page fits one straight line: $1,000 buys 0.56 lb. Split the 17 XC bikes by price and there are two different pictures:
+
+| Split at | Below: lb per $1,000 (p) | At or above: lb per $1,000 (p) |
+|---|---|---|
+| $8,000 (7 / 10 bikes) | 0.99 (0.014) | 0.05 (0.83) |
+| $9,000 (8 / 9) | 1.07 (0.002) | 0.10 (0.73) |
+| $10,000 (9 / 8) | 0.88 (0.004) | −0.25 (0.41) |
+| $11,000 (11 / 6) | 0.86 (<0.001) | −0.27 (0.59) |
+
+Average weight by price: under $5,000, 28.9 lb; $5,000–8,000, 25.4; $8,000–11,000, 23.3; above that, 22.9. The split was chosen after seeing the chart and the groups are small, so treat it as a pattern to test, not a proven threshold. A curved fit, or a sentence on the XC tab, would show it.
 
 Enduro has the mirror problem: p = 0.066, and removing any one of the Trek Slash, Propain Tyee 6.1 AL Enduro or Nukeproof Mega makes it "significant".
 
 | Category | Page says | Carbon bikes only | Verdict survives dropping any one bike | Read |
 |---|---|---|---|---|
-| XC | significant (p = 0.015) | p = 0.619 | no | not established |
+| XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
 | Trail | significant † | p = 0.003 | yes | holds |
 | Enduro | not significant | p = 0.170 | no | borderline |
 | DH | significant (p = 0.035) | p = 0.235 | no (four bikes) | fragile, see 2 |
 | Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
 
-The tool now warns when one bike decides a verdict. Still to do: add several $3,000–$7,000 bikes to XC.
+The tool warns when one bike decides a verdict. XC no longer triggers it.
 
 ### 1.2 The uncertainty isn't shown
 
@@ -43,7 +52,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.09 to 0.66 | 0.42 to 0.86 | −0.02 to 0.44 | 0.04 to 0.86 | −0.50 to 0.36 | 0.75 to 1.44 |
+| 0.34 to 0.78 | 0.42 to 0.86 | −0.02 to 0.44 | 0.04 to 0.86 | −0.50 to 0.36 | 0.75 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -67,32 +76,31 @@ Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 3
 
 ### XC rebuild, 2026-12-23
 
-Rule: the maker's US price and claimed weight at launch, linked in `priceSrc` and `lbsSrc` where a page that was read shows the figure. The Santa Cruz and BMC weights come from the maker's current product page, because no launch figure was read. Eleven records changed. Result: $1,000 buys 0.37 lb (was 0.59), p = 0.015, and it still depends on the Chisel.
+Rule: a US price and the maker's stated weight for the complete bike, linked in `priceSrc` and `lbsSrc` where a page that was read shows the figure. At most two builds per model family. The cheapest build that met the test was added first, because XC had nothing between $3,400 and $7,499.
 
-| Bike | Was | Now | Still unverified |
-|---|---|---|---|
-| Specialized S-Works Epic 8 | $12,500, 22.7 | $14,500, 22.6 | |
-| Trek Supercaliber SLR 9.9 XX AXS | $11,750, 21.8 | $11,700, 20.8 | |
-| Orbea Oiz M-LTD (now 2023) | $10,000, 22.1 | $10,499, 22.0 | (weight includes pedals) |
-| Santa Cruz Blur XX AXS RSV | 22.4 | 23.0 | price |
-| Pivot Mach 4 SL World Cup (now 2023) | $11,900, 21.9 | $10,999, 23.0 | (XX SL build; weight is "as little as", size S) |
-| BMC Fourstroke 01 LTD | $11,500, 21.5 | $13,499, 23.6 | (maker's page lists $12,999 for model year 2024) |
-| Mondraker F-Podium RR SL | $10,500 | $13,999 | weight 22.0 |
-| Cervelo ZFS-5 XX AXS | $10,500 | $10,700 | weight 22.5 |
-| Specialized Epic World Cup Pro | $9,000 | $8,900 | weight 22.0 |
-| YT Izzo Uncaged 7 (now 2022) | $6,500, 24.3 | $7,499, 25.1 | |
-| Cannondale Scalpel LAB71 (was Hi-Mod Ultimate) | $11,000, 22.3 | $14,000, 22.9 | (10.4 kg is not labelled claimed or weighed) |
-| Specialized Chisel FS Comp | | unchanged | |
-| Scott Spark RC World Cup AXS | | unchanged | price and weight |
-| Canyon Lux World Cup CFR | | unchanged | price and weight |
-| Giant Anthem Advanced Pro 29 0 | | unchanged | price and weight |
+Result: 17 bikes, $1,000 buys 0.56 lb, p < 0.001, R² 0.66, and no single bike decides it. 33 of 34 figures are linked. The exception is the price of the Santa Cruz Blur XX AXS RSV ($11,000).
 
-Open, for the owner:
+- **Removed** (owner's instruction, figures not confirmed): Scott Spark RC World Cup AXS, Canyon Lux World Cup CFR 2024, Giant Anthem Advanced Pro 29 0, Cervelo ZFS-5 XX AXS.
+- **Updated:** Mondraker F-Podium RR SL to the current bike ($12,999, 24.7 lb; the page states no model year, so 2026 comes from its size-guide file name). Epic World Cup Pro weight 22.0 to 22.8 (a spec database copying Specialized's page). LAB71 links moved to BikeRadar's launch article.
 
-- **Cannondale:** swapped on the owner's instruction 2026-12-23. No Hi-Mod Ultimate appears in the 2024 launch lineup, so the record is now the LAB71 ([Gear Patrol](https://www.gearpatrol.com/outdoors/2024-cannondale-scalpel-mountain-bike/) for price, [Brujula](https://en.brujulabike.com/cannondale-scalpel-2024-en/) for weight).
-- **Mondraker weight looks too light.** Mondraker's current page showed 24.7 lb for a later model year. At 24.7 the XC slope is no longer significant (p = 0.070).
-- **Epic World Cup Pro weight may be light:** 22.8 lb appeared in search results.
-- **Check by hand in a browser:** Spark, Lux, Anthem, and the four unverified weights and prices above.
+| Added | Price, weight | Note |
+|---|---|---|
+| Trek Supercaliber SL 9.6 (2024) | $4,200, 28.9 | launch article |
+| Cannondale Scalpel 4 (2024) | $4,000, 29.3 | weight from a euro-price table, size M with inner tube |
+| Canyon Lux World Cup CF 9 (2026) | $5,499, 25.4 | list price; on sale at $5,099 |
+| Canyon Lux World Cup CFR X0 AXS (2026) | $7,499, 24.2 | page says "Coming soon" |
+| Santa Cruz Blur X0 AXS RSV (2025) | $9,349, 25.3 | current list price |
+| Mondraker F-Podium R (2026) | $6,999, 26.9 | current list price |
+
+Weights are not on one basis. Canyon is size M without pedals, Scalpel 4 includes an inner tube, Orbea includes pedals, bottle and mount, and Mondraker states neither size nor pedals.
+
+Candidates checked on 2026-12-23 and not added:
+
+- **Norco:** norco.com put up a CAPTCHA; other sources showed only 2020–2021 Revolver figures.
+- **Antidote and Hope HB** (trail, enduro, DH): no complete-bike weights; prices in euros and pounds.
+- **Ancillotti:** frame kit only, €3,600, no weight.
+- **NSMB:** readable, but its weights are as tested, not maker figures, and recent pieces are mostly trail.
+- **Yeti ASR** (weights only from a retailer), **Rocky Mountain Element** (no maker weight), **Revel Ranger** (reviewer weight), **Chisel base** (no weight).
 
 The other five categories have not had this pass.
 
@@ -100,7 +108,7 @@ The other five categories have not had this pass.
 
 - Price: Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
 - Weight: Devinci Chainsaw DH (39.5 lb; devinci.com gives 38.47 lb for the later GX 7s Air); Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight).
-- Whole record or frame material: Canyon Lux, Propain Tyee AL, Nukeproof Megawatt and Dissent.
+- Whole record or frame material: Propain Tyee AL, Nukeproof Megawatt and Dissent.
 - Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
 
 Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spokes, Bikerumor, Marin, MTB Database, Orbea, Specialized, Gear Junkie, Singletracks, BikeMag, MB Action. Check those by hand in a browser.
@@ -110,7 +118,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 - The footer says points are good to "±0.5 lb / ±a few hundred dollars". Corrected records have been off by up to 6.5 lb and $2,000. Soften that until records are sourced.
 - The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
 - The video and image captions say "US MSRP, claimed weights", which is not confirmed for unverified records.
-- 88 of 103 records are 2022–2024 models. A refresh is due.
+- 85 of 105 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 

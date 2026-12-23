@@ -1,11 +1,11 @@
 # Weight vs. Price — MTB Scatterplot
 
-A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 103 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
+A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 105 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
 
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
 
-> **Check before citing.** Most records have no source. A spot check on 2026-12-22 led to five corrections and left other figures in doubt. The XC result also depends on a single bike. Details are in [REVIEW.md](REVIEW.md).
+> **Check before citing.** Most records have no source. XC now links one for every figure but one; the other five categories have not had that pass. The XC trend comes from bikes under about $8,000 and is flat above that. Details are in [REVIEW.md](REVIEW.md).
 
 ## What it does
 
@@ -60,7 +60,7 @@ The tool used to headline a cost per pound (1 ÷ slope). That equals the price-o
 
 Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital MTB and magazine reviews (MBR, BikeRadar and others), then assembled by hand. Three DH bikes were added in November 2026, and five records were corrected in December 2026. There is no live feed.
 
-- **Price:** launch or list price in US dollars, mostly for the top build of each model. Not street price. Whether a figure is launch or current list isn't recorded.
+- **Price:** launch or list price in US dollars, mostly for the top build of each model; XC also includes some cheaper builds. Not street price. Whether a figure is launch or current list isn't recorded.
 - **Weight:** manufacturer-claimed or magazine-tested, usually a middle size without pedals.
 - **Year:** approximate. Brands don't use model years consistently.
 - **Frame material:** main frame only. Some "carbon" bikes have alloy rear triangles.
@@ -68,7 +68,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 
 | Category | Bikes | Carbon | Alloy |
 |---|---|---|---|
-| XC | 15 | 14 | 1 |
+| XC | 17 | 16 | 1 |
 | Trail | 19 | 14 | 5 |
 | Enduro | 20 | 16 | 4 |
 | DH | 19 | 12 | 7 |
