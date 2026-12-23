@@ -41,7 +41,7 @@ Search for these labels. Line numbers drift.
 
 ## Adding things
 
-- **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Then update the counts in `README.md` and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
+- **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Optional `priceSrc` and `lbsSrc`: the full https link of a page you read that shows that exact figure; leave it out otherwise. Then update the counts in `README.md` and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
 - **Category:** a `DATA` key; a `CATEGORY_COLORS` entry; a `--cat-*` color in both the Fort William and Val di Sole CSS blocks; reword the sentences that say "six".
 - **Theme:** a CSS block with the full token set (see the header comment) and a `data-theme-btn` button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
 - **Frame material:** a `MATERIALS` key. `renderMatStats()` handles exactly two.

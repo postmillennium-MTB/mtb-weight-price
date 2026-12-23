@@ -58,12 +58,37 @@ An interval that crosses zero is the "not significant" verdict in a form a reade
 
 ## 2. Data accuracy
 
-Records have no source field or confidence tier, which the PMR build standard requires. Only the records checked because they influenced results or looked wrong have been looked at, so don't read an error rate into it. Each correction has a source comment beside it in `index.html`.
+Records can carry `priceSrc` and `lbsSrc` links (added 2026-12-23); the bike table shows "unverified" where there is none. Only the records checked because they influenced results or looked wrong have been looked at, so don't read an error rate into it. Each correction has a source comment beside it in `index.html`.
 
 Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VLT CX C2, Whyte E-180 RSX, Trek Slash.
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
 Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decides the DH verdict.
+
+### XC source check, 2026-12-23
+
+Pages were read for all 15 XC bikes where the site allowed it. Only the Chisel matches on both price and weight. Sale and present-day prices are not launch prices, so treat differences as leads, not corrections.
+
+| Bike | Tool says | On the page |
+|---|---|---|
+| Specialized S-Works Epic 8 | $12,500, 22.7 lb | No US price read. 22.6 lb claimed, 22.8 weighed ([Flow](https://flowmountainbike.com/tests/2024-specialized-epic-8-review-s-works/)) |
+| Trek Supercaliber SLR 9.9 XX AXS | $11,750, 21.8 lb | $11,700, 21.2 lb size M ([BikeRadar](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/trek-supercaliber-slr-9-9-xx-axs-gen-2-review)) |
+| Scott Spark RC World Cup AXS | $10,000, 22.3 lb | $9,999.99, 24.0 lb, but an X0 "EVO" build with no year ([Contender](https://contenderbicycles.com/products/scott-spark-rc-world-cup)) |
+| Cannondale Scalpel Hi-Mod Ultimate | $11,000, 22.3 lb | $11,000 only as a crossed-out price; no bike weight ([Opticycles](https://opticycles.com/en-us/bike/mtb/Cannondale/2024/scalpel-hi-mod-ultimate)) |
+| Canyon Lux World Cup CFR | $8,000, 21.4 lb | No US price. Stock CFR Team 22.5 lb ([Flow](https://flowmountainbike.com/tests/canyon-lux-review-2024-rockshox-sid-sram-xx-sl/)) |
+| Orbea Oiz M-LTD | $10,000, 22.1 lb | Nothing for 2024; search results showed $10,999 |
+| Santa Cruz Blur XX AXS RSV | $11,000, 22.4 lb | 23.02 lb; sale page price $9,049 ([Santa Cruz](https://www.santacruzbicycles.com/products/blur-xx-axs-rsv-2024)) |
+| Pivot Mach 4 SL World Cup | $11,900, 21.9 lb | Pages refused or empty |
+| BMC Fourstroke 01 LTD | $11,500, 21.5 lb | $13,000 before discount, no weight ([All Day Bike](https://alldaybike.com/2024-bmc-fourstroke-01-ltd-mountain-bike)) |
+| Giant Anthem Advanced Pro 29 0 | $9,000, 23.4 lb | $11,500, no year or weight ([Montgomery Cyclery](https://www.montgomerycyclery.com/product/giant-anthem-advanced-pro-29-0-343014-1.htm)) |
+| Mondraker F-Podium RR SL | $10,500, 22.0 lb | $12,999, 24.7 lb, apparently a later season ([Mondraker](https://mondraker.com/us/en/f-podium-rr-sl1755174301)) |
+| Cervelo ZFS-5 XX AXS | $10,500, 22.5 lb | $10,700, 22.4 lb size M ([Escape Collective](https://escapecollective.com/cervelo-zfs-5-review/)) |
+| Specialized Epic World Cup Pro | $9,000, 22.0 lb | No US price read. 22.8 lb ([Flow](https://flowmountainbike.com/tests/specialized-epic-world-cup-review-2023/)) |
+| YT Izzo Uncaged 7 | $6,500, 24.3 lb | $7,499 for the range, 26.7 lb size L with bottle ([BikeRadar](https://www.bikeradar.com/features/bike-of-the-week/yt-izzo-uncaged-7)) |
+
+Swapping in the figures above where a page gave them: XC stays significant, $1,000 buys 0.54 lb instead of 0.59 (p = 0.006), and it still depends on the Chisel.
+
+The other five categories have not had this pass.
 
 ### Still unconfirmed
 
