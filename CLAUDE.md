@@ -49,6 +49,7 @@ Search for these labels. Line numbers drift.
 ## Invariants and traps
 
 - `DATA` is never mutated. Visitor state lives in `bikeSession` (a WeakMap) and `userBikes`.
+- A bike the visitor adds joins the fit line and the averages. That is intended (owner, 2026-12-22); don't "fix" it.
 - `"All six"` is `COMPARE_ID`, deliberately not a `DATA` key.
 - After touching `logGamma`, `betaContinuedFraction` or `incompleteBeta`, run the check. A wrong p-value looks plausible on screen.
 - Visitor text goes through `textContent`, never `innerHTML`. `fitStats` uses `innerHTML`, so escape any literal `<` there.

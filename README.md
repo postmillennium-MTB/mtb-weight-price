@@ -13,7 +13,7 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 - Units (lbs/kg), currency (USD/CHF), frame material (both/carbon/alloy), fit line on/off, four color schemes.
 - Hover or tap a dot on a category tab for details, including how far it sits from the fit line.
 - On phones (under 600 px wide) the chart is redrawn taller at its real size. Bike names are left off the dots; tap one. Exported images keep the desktop layout.
-- A sortable bike table: hide bikes, nudge weight (0.1 lb steps) or price ($50 steps), or add your own.
+- A sortable bike table: hide bikes, nudge weight (0.1 lb steps) or price ($50 steps), or add your own. A bike you add counts toward the fit line and the averages; Enter or the button adds it and scrolls to its dot.
 - Save the chart as PNG or SVG with a credit line and data date. If the viewer has added, adjusted or hidden bikes, the image says so under its title. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
 
 ## Reading the numbers
@@ -34,7 +34,7 @@ The tool used to headline a cost per pound (1 ÷ slope). That equals the price-o
 
 - "Not significant" means this sample can't tell, not that there is no relationship. With 13–20 bikes per category the test has little power.
 - These are observational, cross-brand bikes. A significant slope shows that price and weight move together, not that spending more causes lightness.
-- All-six lines span only each category's observed prices. Category-tab lines run slightly past them.
+- Fit lines span only the prices of the bikes plotted, on category tabs and on All six.
 - R² and p don't change with units or currency. Cost figures do.
 - The material filter and checkboxes apply to All six too.
 
