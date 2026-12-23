@@ -572,11 +572,11 @@
 <div class="texture" aria-hidden="true"></div>
 <div class="wrap">
   <header>
-    <h1>Weight vs. Price <span>// what a pound costs</span></h1>
+    <h1>Weight vs. Price <span>// what $1,000 buys</span></h1>
     <!-- target="_top": inside the PMR page's iframe, a plain link would open the whole site in the frame. -->
     <a class="home-link" href="https://www.postmillenniumrenaissance.com/" target="_top">&larr; Post Millennium Renaissance</a>
   </header>
-  <p class="subtitle">Flagship-tier mountain bikes plotted by MSRP and claimed weight, with model year. Toggle the fit line to see the going rate for a lighter bike — no free lunches, only tradeoffs.</p>
+  <p class="subtitle">Mostly top-spec mountain bikes plotted by US list price and weight, with model year. The fit line shows how weight moves as price rises — no free lunches, only tradeoffs.</p>
 
   <div id="dataWarning"></div>
 
@@ -695,7 +695,7 @@
   </div>
 
   <footer>
-    Prices are approximate US MSRP at launch; weights are manufacturer-claimed or magazine-verified for the listed build (typically size M/L, tubeless, no pedals). A price or weight without a source link in the bike table is unverified, and corrections so far have been as large as 6.5 lb and $2,000 — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
+    Prices are approximate US list prices, at launch or current when recorded, not street prices; weights are manufacturer-claimed or magazine-tested for the listed build. Frame size, pedals and tubes differ between sources and are often not stated. A price or weight without a source link in the bike table is unverified, and corrections so far have been as large as 6.5 lb and $2,000 — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
     <br>A <a href="https://www.postmillenniumrenaissance.com/" target="_top">Post Millennium Renaissance</a> tool.
   </footer>
 </div>
@@ -862,11 +862,11 @@ const MATERIALS = {
 // When the DATA below was last researched (README: "How the data was built"). Shown under
 // the chart, in the footer and on exported images. UPDATE THIS whenever the
 // data is refreshed - it is the visitor's only cue for how stale a price is.
-const DATA_AS_OF = "July 2026 (DH additions November 2026)";
+const DATA_AS_OF = "July–December 2026";
 
 /* =====================================================
    DATA — price in USD, weight in lbs (base units)
-   Approximate launch MSRP + claimed/tested weights.
+   Approximate US list price (launch or current) + claimed/tested weights.
    See the validateData() function below for the integrity checks
    that run against this object at page load.
 ===================================================== */
@@ -2819,7 +2819,7 @@ function addBike() {
   if (state.unit === "kg") weight = weight * LBS_PER_KG;
 
   if (price < VALIDATION_BOUNDS.price.min || price > VALIDATION_BOUNDS.price.max) {
-    msg.textContent = `That price looks off for a flagship bike (expected roughly $${VALIDATION_BOUNDS.price.min.toLocaleString()}–$${VALIDATION_BOUNDS.price.max.toLocaleString()}). Double-check it.`;
+    msg.textContent = `That price looks off for a mountain bike (expected roughly $${VALIDATION_BOUNDS.price.min.toLocaleString()}–$${VALIDATION_BOUNDS.price.max.toLocaleString()}). Double-check it.`;
     return;
   }
   if (weight < VALIDATION_BOUNDS.lbs.min || weight > VALIDATION_BOUNDS.lbs.max) {
@@ -3187,7 +3187,7 @@ function buildExportSvg() {
   const title = "Weight vs. Price — " +
     (state.category === COMPARE_ID ? "all six categories" : state.category) +
     (state.material !== "all" ? " (" + MATERIALS[state.material].label + " frames)" : "");
-  const credit = "Post Millennium Renaissance · postmillenniumrenaissance.com · US MSRP, claimed weights · data as of " + DATA_AS_OF;
+  const credit = "Post Millennium Renaissance · postmillenniumrenaissance.com · US list prices, claimed or tested weights · data as of " + DATA_AS_OF;
 
   const first = clone.firstChild;
   clone.insertBefore(mk("rect", { x: 0, y: -padTop, width: EW, height: totalH, fill: panelC }), first);
@@ -3302,7 +3302,7 @@ document.getElementById("savePngBtn").onclick = savePng;
 document.getElementById("saveSvgBtn").onclick = saveSvg;
 document.getElementById("csvBtn").onclick = saveCsv;
 document.getElementById("copyLinkBtn").onclick = copyLink;
-document.getElementById("dataAsOf").textContent = "Prices & claimed weights as of " + DATA_AS_OF;
+document.getElementById("dataAsOf").textContent = "Prices & weights as of " + DATA_AS_OF;
 document.getElementById("asOfNote").textContent = DATA_AS_OF;
 
 /* =====================================================
@@ -3430,7 +3430,7 @@ function renderVideo(animate) {
   if (adjusted) notes.push(adjusted + " adjusted");
   vidText(videoStage, VID_PLOT.x, 160, 30, muted, notes.join("  \u00B7  "));
   vidText(videoStage, VID_PLOT.x, 1056, 22, muted,
-    "postmillenniumrenaissance.com  \u00B7  US MSRP, claimed weights  \u00B7  data as of " + DATA_AS_OF);
+    "postmillenniumrenaissance.com  \u00B7  US list prices, claimed or tested weights  \u00B7  data as of " + DATA_AS_OF);
 
   if (!all.length) {
     vidText(videoStage, VID_PLOT.x + VID_PLOT.w / 2, VID_PLOT.y + VID_PLOT.h / 2, 34, muted,

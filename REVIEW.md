@@ -97,7 +97,7 @@ Weights are not on one basis. Canyon is size M without pedals, Scalpel 4 include
 Candidates checked on 2026-12-23 and not added:
 
 - **Norco:** norco.com put up a CAPTCHA; other sources showed only 2020–2021 Revolver figures.
-- **Antidote and Hope HB** (trail, enduro, DH): no complete-bike weights; prices in euros and pounds.
+- **Antidote and Hope HB:** no US price found. Makers show euros and pounds, and the dollar prices at 20Twenty (a Scottish shop) are conversions. Reviews give weights: Hope HB916 33.8 to 34.6 lb (V2: Loam Wolf 34.2 on an H3, MBR 34.4 on an H2); Antidote Woodsprite 31.3 lb (two identical figures, independence unclear); one Carbonjack build 32.3 lb. A search result puts Mountain Bike Action's Carbonjack test at $10,885 and 33.05 lb; that site refuses the reader, so check by hand.
 - **Ancillotti:** frame kit only, €3,600, no weight.
 - **NSMB:** readable, but its weights are as tested, not maker figures, and recent pieces are mostly trail.
 - **Yeti ASR** (weights only from a retailer), **Rocky Mountain Element** (no maker weight), **Revel Ranger** (reviewer weight), **Chisel base** (no weight).
@@ -136,10 +136,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 
 ### Related
 
-- The footer says prices are "at launch" and weights are "typically size M/L, tubeless, no pedals". XC now includes current list prices and mixed weight bases.
-- The subtitle says "Flagship-tier", which XC no longer is.
-- The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
-- The video and image captions say "US MSRP, claimed weights", which is not confirmed for unverified records.
+- Video and image captions don't say that many records are unverified.
 - 85 of 109 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
@@ -201,7 +198,6 @@ Checked in headless Chromium at 390, 760, 1280 and 1920 px. No console errors.
 | No vertical export | Video mode saves 16:9 frames; Shorts need 9:16 | Add a 9:16 layout |
 | The answer is off screen on a laptop | At 1280 x 720 the price axis and readout are below the fold | Put a plain-language answer above the chart |
 | Chart starts low on phones | 414 px down an 844 px screen | Move units, currency and theme into a settings menu |
-| Stale header copy | Title says "what a pound costs" but the readout is what $1,000 buys; subtitle says to toggle on a fit line that is already on | Reword |
 | Large what-ifs are tedious | $50 per click: Chisel from $3,400 to $6,000 is 52 clicks | Typed values or draggable dots |
 | Val di Sole line colors are close | Enduro and DH differ by Delta E 13.3 (floor 15); end labels mitigate | Re-pick those hues |
 
