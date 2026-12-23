@@ -11,7 +11,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
-| 2 | Most records unchecked | The DH verdict rests on an unconfirmed Gambler price | Owner's call, then medium | 2 |
+| 2 | Most records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -40,7 +40,7 @@ Enduro has the mirror problem: p = 0.066, and removing any one of the Trek Slash
 | XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
 | Trail | significant † | p = 0.003 | yes | holds |
 | Enduro | not significant | p = 0.170 | no | borderline |
-| DH | significant (p = 0.035) | p = 0.235 | no (four bikes) | fragile, see 2 |
+| DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
 | Full Power | not significant | p = 0.205 | yes | no pattern |
 | Lite eMTB | significant † | p = 0.002 | yes | robust |
 
@@ -52,7 +52,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.42 to 0.86 | −0.02 to 0.44 | 0.04 to 0.86 | −0.50 to 0.36 | 0.75 to 1.44 |
+| 0.34 to 0.78 | 0.42 to 0.86 | −0.02 to 0.44 | 0.11 to 0.97 | −0.50 to 0.36 | 0.75 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -62,7 +62,7 @@ An interval that crosses zero is the "not significant" verdict in a form a reade
 
 ### 1.5 Smaller caveats
 
-- Repeat platforms aren't independent observations: three Pivot Phoenix builds in DH, and five model families with two builds each in XC. With one build per family XC still holds (12 bikes, 0.40 to 0.61 lb, p 0.014 or lower).
+- Repeat platforms aren't independent observations: three Pivot Phoenix builds in DH (one possibly not real), and five model families with two builds each in XC. With one build per family XC still holds (12 bikes, 0.40 to 0.61 lb, p 0.014 or lower).
 - Prices are nominal launch or list prices across 2022–2026, not adjusted for inflation or tariffs.
 
 ## 2. Data accuracy
@@ -102,12 +102,33 @@ Candidates checked on 2026-12-23 and not added:
 - **NSMB:** readable, but its weights are as tested, not maker figures, and recent pieces are mostly trail.
 - **Yeti ASR** (weights only from a retailer), **Rocky Mountain Element** (no maker weight), **Revel Ranger** (reviewer weight), **Chisel base** (no weight).
 
-The other five categories have not had this pass.
+### DH pass, 2026-12-23
+
+Source: a Gemini research report, treated as leads. A figure counted only from a maker's page, a launch article or magazine that could be opened, or a shop page naming the build and year. Database sites did not count. Records were changed only where the source named the same build.
+
+Result: 23 bikes, $1,000 buys 0.54 lb (95% interval 0.11 to 0.97), p = 0.015, R² 0.25. No single bike flips it. It is still weak:
+
+| Test | lb per $1,000 | p |
+|---|---|---|
+| Frame material held fixed | 0.35 | 0.13 |
+| Carbon only (13) | 0.37 | 0.20 |
+| Alloy only (10) | 0.29 | 0.53 |
+| YT Tues at 35.4 lb (maker's lower figure) | 0.46 | 0.054 |
+| Gambler at $7,999 and 34.5 lb (Pinkbike, as reported) | 0.43 | 0.050 |
+| Only bikes with price and weight linked (8) | 0.78 | 0.17 |
+
+- **Changed:** Commencal Supreme DH V5 Signature to the 2025 maker page ($7,400, 39.9 lb). Devinci Chainsaw weight 39.5 to 38.3. Specialized Demo Race price $7,500 to $7,100 (shop page). YT Tues price $6,500 to $5,999 (Loam Wolf). Pivot's two 2026 builds linked.
+- **Added:** Transition TR11 (2026), Canyon Sender CFR Team (2025), Mondraker Summum R (2026), Trek Session 8 (2022, weight as tested by a magazine).
+- **Not added:** Commencal Öhlins (model year reads as 2023, 2024 or 2025); a second current build of Canyon Sender and Mondraker Summum (two per family); Santa Cruz V10 (site refused); Specialized Demo Expert (no readable weight).
+- **Gemini claims not used:** figures from database sites, and from pages that refuse automated reading (Pinkbike, Specialized, Scott and others). Check by hand: Gambler price, Intense M1 weight.
+
+The other four categories have not had a pass.
 
 ### Still unconfirmed
 
 - Price: Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
-- Weight: Devinci Chainsaw DH (39.5 lb; devinci.com gives 38.47 lb for the later GX 7s Air); Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight).
+- Weight: Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight); YT Tues Core 4 (38.1 lb; YT shows 35.4 and 36.8); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
+- DH records in doubt: Nukeproof Dissent 297 (alloy or carbon), Norco Aurum HSP C1 (year), Mondraker Summum Carbon RR MX (2024 build may be 29er only), Pivot Phoenix 29 Team (no such build found), GT Fury Team (price).
 - Whole record or frame material: Propain Tyee AL, Nukeproof Megawatt and Dissent.
 - Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci Spartan HP, E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
 
@@ -119,7 +140,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 - The subtitle says "Flagship-tier", which XC no longer is.
 - The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
 - The video and image captions say "US MSRP, claimed weights", which is not confirmed for unverified records.
-- 85 of 105 records are 2022–2024 models. A refresh is due.
+- 85 of 109 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
@@ -167,7 +188,7 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 9. Not checked
 
-About 80 records with no source link, nearly all outside XC; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+About 75 records with no source link, nearly all outside XC; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
 
 ## 10. Engagement, ease of use and video (added 2026-12-22)
 
