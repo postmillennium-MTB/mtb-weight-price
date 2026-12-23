@@ -1,11 +1,11 @@
 # Weight vs. Price — MTB Scatterplot
 
-A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 103 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
+A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 109 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
 
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
 
-> **Check before citing.** Most records have no source. A spot check on 2026-12-22 led to five corrections and left other figures in doubt. The XC result also depends on a single bike. Details are in [REVIEW.md](REVIEW.md).
+> **Check before citing.** Most records have no source. XC links one for every figure but one; DH has had a partial pass; the other four have had none. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
 
 ## What it does
 
@@ -58,9 +58,9 @@ The tool used to headline a cost per pound (1 ÷ slope). That equals the price-o
 
 ## Data
 
-Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital MTB and magazine reviews (MBR, BikeRadar and others), then assembled by hand. Three DH bikes were added in November 2026, and five records were corrected in December 2026. There is no live feed.
+Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital MTB and magazine reviews (MBR, BikeRadar and others), then assembled by hand. Three DH bikes were added in November 2026. In December 2026 several records were corrected, the XC set was rebuilt and DH was partly sourced. There is no live feed.
 
-- **Price:** launch or list price in US dollars, mostly for the top build of each model. Not street price. Whether a figure is launch or current list isn't recorded.
+- **Price:** launch or list price in US dollars, mostly for the top build of each model; XC also includes some cheaper builds. Not street price. Whether a figure is launch or current list isn't recorded.
 - **Weight:** manufacturer-claimed or magazine-tested, usually a middle size without pedals.
 - **Year:** approximate. Brands don't use model years consistently.
 - **Frame material:** main frame only. Some "carbon" bikes have alloy rear triangles.
@@ -68,16 +68,92 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 
 | Category | Bikes | Carbon | Alloy |
 |---|---|---|---|
-| XC | 15 | 14 | 1 |
+| XC | 17 | 16 | 1 |
 | Trail | 19 | 14 | 5 |
 | Enduro | 20 | 16 | 4 |
-| DH | 19 | 12 | 7 |
+| DH | 23 | 13 | 10 |
 | Full Power | 18 | 13 | 5 |
 | Lite eMTB | 12 | 10 | 2 |
 
 The carbon-vs-alloy readout needs at least two of each, so it shows everywhere except XC. It compares averages across different models and price levels. It is not a like-for-like frame swap.
 
 CHF is a conversion of US prices, not Swiss retail. The rate is the ECB reference rate from Frankfurter, cached for 5 days. If the fetch fails, the tool uses an older cached rate, then a built-in 0.866 (the published rate on 21 December 2026). The footer says which is in use.
+
+## Known issues
+
+Open as of 2026-12-23. Evidence and method are in [REVIEW.md](REVIEW.md).
+
+### What not to claim
+
+- **XC is not a straight line.** Below $8,000, $1,000 buys 0.99 lb (7 bikes). At $8,000 and up it buys 0.05 lb (10 bikes). The split was chosen after seeing the chart.
+- **XC leans on the cheap end.** Without the three cheapest bikes the figure drops from 0.56 to 0.33 lb (p = 0.027).
+- **XC has pairs from one model family,** which are not independent. With one build per family the trend holds: 0.40 to 0.61 lb (12 bikes). DH has three builds of one bike (Pivot Phoenix), one of which (29 Team) may not exist.
+- **DH says "significant" but is weak.** With frame material held fixed it is not (p = 0.13). It also fails on two disputed figures (YT Tues weight, Scott Gambler price) and on the 8 fully sourced bikes alone (p = 0.17).
+- **Enduro is borderline** (p = 0.066). Dropping any one of three bikes turns it "significant".
+- **Uncertainty is not shown.** The page gives "$1,000 buys X lb" with no range around X.
+- **Carbon vs. alloy compares price tiers,** not frames. At equal price, Trail alloy bikes are about 1.5 lb heavier than carbon, on too few bikes to establish.
+- **Prices are not comparable across years:** 2022 to 2026, unadjusted for inflation or tariffs.
+
+### Data
+
+| Category | Bikes with no source link |
+|---|---|
+| XC | 0 of 17 (one price still unlinked) |
+| Trail | 17 of 19 |
+| Enduro | 19 of 20 |
+| DH | 11 of 23 |
+| Full Power | 17 of 18 |
+| Lite eMTB | 10 of 12 |
+
+- **Prices not confirmed:** Santa Cruz Blur XX AXS RSV ($11,000), Scott Gambler 900 Tuned ($9,599, set by the owner), Devinci Troy launch price (search results only), Whyte E-180 RSX (no US price found).
+- **Weights not confirmed:** Devinci E-Troy Lite GX, YT Tues Core 4 (maker shows two), Intense M1 Pro (41.2 lb reported, chart has 38.5).
+- **DH records in doubt:** Nukeproof Dissent 297 (marked alloy; the 2023 RS tested by BikeRadar is carbon), Norco Aurum 2023 and Mondraker Summum RR MX 2024 (year or build may be wrong), Pivot Phoenix 29 Team.
+- **Whole record or frame material not confirmed:** Propain Tyee AL, Nukeproof Megawatt and Dissent.
+- **Weights are not on one basis.** Frame size, pedals and inner tubes differ or are not stated. The Trek Session 8 figure is a magazine weigh-in, not a maker's claim.
+- **Weaker XC sources:** the Scalpel 4 weight is from a euro-price table; the Epic World Cup Pro weight is from a database that copied Specialized; Mondraker states no model year, so 2026 is inferred from a file name.
+- **Current XC prices:** the Canyon CF 9 is listed at $5,499 but on sale at $5,099; the CFR X0 AXS says "Coming soon".
+- **Age:** 85 of 109 bikes are 2022 to 2024 models.
+- **Not added for lack of a usable figure:** Norco, Antidote, Hope and Ancillotti (reasons in [REVIEW.md](REVIEW.md)).
+
+### Wording on the page
+
+- The title says "what a pound costs"; the readout gives what $1,000 buys.
+- The subtitle says "Flagship-tier" bikes, which XC no longer is, and says to switch on a fit line that is already on.
+- The footer says prices are "at launch" and weights are "typically size M/L, tubeless, no pedals". Neither holds for every record.
+- The video and image captions say "US MSRP, claimed weights", which is not confirmed for unlinked records.
+- The data date (July 2026, DH additions November) leaves out the December changes.
+
+### Layout, video and ease of use
+
+- On a 1280 x 720 laptop the fit-line answer is below the bottom of the screen.
+- On a phone the chart starts about 410 px down an 844 px screen.
+- No vertical (9:16) export for Shorts.
+- Large price what-ifs are slow: $50 per click.
+- In the Val di Sole color scheme the Enduro and DH lines look similar.
+
+### Sharing and embedding
+
+- "Copy link" points at github.io, so followers skip the PMR site.
+- The page is long inside an article embed (about 1,380 px on desktop, 1,890 px on a phone). There is no compact view.
+- No description, social preview image or tab icon.
+- The site wrapper has a leftover TODO comment and flashes a dark background first (separate repository, not rechecked).
+
+### Accessibility
+
+- Chart dots cannot be reached by keyboard, and screen readers cannot read them. The bike table is the fallback.
+- Category tabs ignore the arrow keys.
+- Some buttons are as small as 22 px, under the 40 px standard.
+
+### Code and housekeeping
+
+- No marker where the data ends, and some text and layout numbers sit inside the drawing code.
+- "Six" is typed into sentences, so adding a seventh category would read wrong.
+- No file map at the top of `index.html`, one comment is out of date, and desktop styles are the base rather than phone styles.
+- Old branches remain on GitHub. No pull requests are open.
+
+### Not yet checked
+
+Most records outside XC; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed. Pinkbike and several other sites refuse automated reading, so those figures need a check by hand.
 
 ## Editing the data
 
