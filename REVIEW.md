@@ -62,7 +62,7 @@ An interval that crosses zero is the "not significant" verdict in a form a reade
 
 ### 1.5 Smaller caveats
 
-- Repeat platforms (three Pivot Phoenix builds in DH) aren't independent observations.
+- Repeat platforms aren't independent observations: three Pivot Phoenix builds in DH, and five model families with two builds each in XC. With one build per family XC still holds (12 bikes, 0.40 to 0.61 lb, p 0.014 or lower).
 - Prices are nominal launch or list prices across 2022–2026, not adjusted for inflation or tariffs.
 
 ## 2. Data accuracy
@@ -115,7 +115,8 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 
 ### Related
 
-- The footer says points are good to "±0.5 lb / ±a few hundred dollars". Corrected records have been off by up to 6.5 lb and $2,000. Soften that until records are sourced.
+- The footer says prices are "at launch" and weights are "typically size M/L, tubeless, no pedals". XC now includes current list prices and mixed weight bases.
+- The subtitle says "Flagship-tier", which XC no longer is.
 - The data stamp mentions the November DH additions but not the December corrections. Move it after a full recheck.
 - The video and image captions say "US MSRP, claimed weights", which is not confirmed for unverified records.
 - 85 of 105 records are 2022–2024 models. A refresh is due.
@@ -162,12 +163,11 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 8. Repository housekeeping
 
-- PR #1 and `claude/pmr-homepage-link-targets-2a8s33` hold an older copy of the home-link fix, now applied. Close PR #1.
-- `claude/practical-shannon-cwpnro` adds a PolyForm Noncommercial license that never reached `main`, so the repo has none. Merge it or delete it; merging now means resolving one README conflict.
+- Old `claude/*` branches remain on GitHub. No pull requests are open.
 
 ## 9. Not checked
 
-The other 78 or so records; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+About 80 records with no source link, nearly all outside XC; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
 
 ## 10. Engagement, ease of use and video (added 2026-12-22)
 
