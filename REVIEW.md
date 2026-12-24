@@ -42,7 +42,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | Trail | significant † | p = 0.062 | yes | holds with material fixed (p = 0.032), not within carbon |
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
 | DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
-| Full Power | not significant (p = 0.072) | p = 0.85 | no: three bikes can flip it | not proven, see 2 |
+| Full Power | not significant (p = 0.077) | p = 0.79 | no: two bikes can flip it | not proven, see 2 |
 | Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
 
 The tool warns when one bike decides a verdict. XC no longer triggers it.
@@ -53,7 +53,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | -0.05 to 1.02 | 0.53 to 1.29 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | -0.06 to 1.02 | 0.53 to 1.29 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -86,10 +86,10 @@ Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
 ### Full Power rebuild, 2026-12-24
 
 Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
-- Not significant (p = 0.072), but one bike can flip it: Moterra, Propain Ekano or Yeti LTe. Fully linked records alone read significant (p = 0.041). With frame material held fixed it is flat (0.03 lb per $1,000, p = 0.90).
-- Rocky Mountain C90, Nukeproof Megawatt and Propain Ekano have no source; Whyte has no US price.
+- Not significant (p = 0.077), but one bike can flip it: Moterra or Propain Ekano. Fully linked records alone read significant (p = 0.042). With frame material held fixed it is flat (0.04 lb per $1,000, p = 0.89).
+- Propain Ekano's weight and Whyte's US price have no source.
 - Yeti weight may include control tires; the Pivot review gives two weights.
-- Battery size is not on the chart. With it and frame material held fixed, price adds almost nothing (0.06 lb, p = 0.81).
+- Battery size is not on the chart. With it and frame material held fixed, price adds almost nothing (0.03 lb, p = 0.89).
 
 ### Trail rebuild, 2026-12-24
 
@@ -211,7 +211,7 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 9. Not checked
 
-17 records with no source link, in Trail (3), DH and Full Power (3); Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+14 records with no source link, in Trail (3) and DH; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
 
 ## 10. Engagement, ease of use and video (added 2026-12-22)
 
