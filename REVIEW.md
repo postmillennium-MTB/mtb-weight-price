@@ -53,7 +53,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | -0.05 to 1.02 | 0.53 to 1.33 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | -0.05 to 1.02 | 0.53 to 1.29 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -78,8 +78,8 @@ Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 3
 ### Lite eMTB rebuild, 2026-12-24
 
 Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
-- $1,000 buys 0.93 lb, but 0.52 on the 13 bikes with a weighed or tested weight, and 0.52 with frame material and battery size held fixed.
-- Nine alloy bikes, none above $8,500.
+- $1,000 buys 0.91 lb, but 0.52 on the 13 bikes with a weighed or tested weight, and 0.49 with frame material and battery size held fixed.
+- Ten alloy bikes, none above $8,500.
 - The Mondraker and Relay pages state no model year; the Levo SL Comp Alloy year is its review's date.
 - Commencal's claimed weights are for size S without pedals.
 
@@ -163,7 +163,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 94 of 155 records are 2022–2024 models. A refresh is due.
+- 96 of 157 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
