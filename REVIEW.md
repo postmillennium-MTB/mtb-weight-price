@@ -4,15 +4,16 @@ Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and th
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and much of DH and Lite eMTB is unchecked. Deal with both before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and much of DH is unchecked. Deal with both before citing the tool in an article.
 
 ## Fix first
 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
-| 2 | Half of DH and most Lite eMTB records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
+| 2 | Half of DH records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
 | 3 | Full Power "significant" is a frame-material effect | Quoting it would overstate what money buys | Owner's call | 2 |
+| 4 | Cannondale Moterra SL 1 (85 Nm) sits in Lite eMTB | Moving it to Full Power, where the rule puts it, turns that verdict to "not significant" | Owner's call | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -43,7 +44,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
 | DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
 | Full Power | significant (p = 0.042) | p = 0.60 | no: nine bikes can flip it | unproven, see 2 |
-| Lite eMTB | significant † | p = 0.002 | yes | robust |
+| Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
 
 The tool warns when one bike decides a verdict. XC no longer triggers it.
 
@@ -53,7 +54,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | 0.02 to 1.01 | 0.75 to 1.44 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | 0.02 to 1.01 | 0.54 to 1.38 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -74,6 +75,14 @@ Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VL
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
 Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decides the DH verdict.
+
+### Lite eMTB rebuild, 2026-12-24
+
+Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
+- Cannondale Moterra SL 1: its 85 Nm motor meets the Full Power rule. Moving it leaves Lite at 0.96 lb (p < 0.001) and takes Full Power from p = 0.042 to p = 0.072.
+- $1,000 buys 0.96 lb, but 0.67 without the five bikes that have only a maker's claimed weight.
+- Four alloy bikes, none above $7,399.
+- The Mondraker page states no model year; the Levo SL Comp Alloy year is its review's date; the Marin page does not say how its weight was taken.
 
 ### Full Power rebuild, 2026-12-24
 
@@ -144,7 +153,7 @@ What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md
 ### Still unconfirmed
 
 - Price: Canyon Strive US$8,000; Sunn Radical Finest US$6,800; Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
-- Weight: Giant Reign Advanced Pro 0 (34.8 lb); Devinci E-Troy Lite GX (46.5 lb; devinci.com lists only the GX AXS weight); YT Tues Core 4 (38.1 lb; YT shows 35.4 and 36.8); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
+- Weight: Giant Reign Advanced Pro 0 (34.8 lb); YT Tues Core 4 (38.1 lb; YT shows 35.4 and 36.8); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
 - Enduro: whether the 2022 Loam Wolf shootout weighed seven bikes on stock tires.
 - DH records in doubt: Nukeproof Dissent 297 (alloy or carbon), Norco Aurum HSP C1 (year), Mondraker Summum Carbon RR MX (2024 build may be 29er only), Pivot Phoenix 29 Team (no such build found), GT Fury Team (price).
 - Whole record or frame material: Nukeproof Megawatt and Dissent.
@@ -155,7 +164,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 91 of 142 records are 2022–2024 models. A refresh is due.
+- 92 of 147 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
@@ -203,7 +212,7 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 9. Not checked
 
-27 records with no source link, in Trail (3), DH, Full Power (3) and Lite eMTB; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+17 records with no source link, in Trail (3), DH and Full Power (3); Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
 
 ## 10. Engagement, ease of use and video (added 2026-12-22)
 
