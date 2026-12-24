@@ -13,7 +13,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
 | 2 | Half of DH records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
 | 3 | Full Power "significant" is a frame-material effect | Quoting it would overstate what money buys | Owner's call | 2 |
-| 4 | Cannondale Moterra SL 1 (85 Nm) sits in Lite eMTB | Moving it to Full Power, where the rule puts it, turns that verdict to "not significant" | Owner's call | 2 |
+| 4 | Cannondale Moterra SL 1 (85 Nm) is off the chart | Adding it to Full Power, where the rule puts it, turns that verdict to "not significant" | Owner's call | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -44,7 +44,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
 | DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
 | Full Power | significant (p = 0.042) | p = 0.60 | no: nine bikes can flip it | unproven, see 2 |
-| Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
+| Lite eMTB | significant † | p = 0.006 | yes | holds; size of the figure is soft |
 
 The tool warns when one bike decides a verdict. XC no longer triggers it.
 
@@ -54,7 +54,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | 0.02 to 1.01 | 0.54 to 1.38 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | 0.02 to 1.01 | 0.64 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -79,10 +79,11 @@ Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 3
 ### Lite eMTB rebuild, 2026-12-24
 
 Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
-- Cannondale Moterra SL 1: its 85 Nm motor meets the Full Power rule. Moving it leaves Lite at 0.96 lb (p < 0.001) and takes Full Power from p = 0.042 to p = 0.072.
-- $1,000 buys 0.96 lb, but 0.67 without the five bikes that have only a maker's claimed weight.
-- Four alloy bikes, none above $7,399.
-- The Mondraker page states no model year; the Levo SL Comp Alloy year is its review's date; the Marin page does not say how its weight was taken.
+- Cannondale Moterra SL 1: taken out of Lite because its motor is 85 Nm. Not yet added to Full Power; adding it takes that tab from p = 0.042 to p = 0.072.
+- $1,000 buys 1.04 lb, but 0.66 on the 12 bikes with a weighed or tested weight.
+- Nine alloy bikes, none above $8,500.
+- The Mondraker and Relay pages state no model year; the Levo SL Comp Alloy year is its review's date.
+- Commencal's claimed weights are for size S without pedals.
 
 ### Full Power rebuild, 2026-12-24
 
@@ -164,7 +165,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 92 of 147 records are 2022–2024 models. A refresh is due.
+- 92 of 153 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
