@@ -13,16 +13,96 @@ A record of where the chart's figures come from and the decisions behind them. S
 
 **Trail added, 2026-12-24:** 53 more linked figures. 52 are on their page; the Ibis Ripmo price is a sum of two figures on its page. A link can change or die later.
 
+**Full Power rebuilt, 2026-12-24:** all 49 linked figures were found on their saved page, two only in a collapsed spec table (Santa Cruz Vala R and Aventon Current EXP weights).
+
 ## Judgement calls that apply to the whole chart
 
 | Call | What was done | What it costs |
 |---|---|---|
 | Which price | US launch or list price. Where a page shows a sale price too, the list price. Some 2022 Enduro figures are a review's price as tested. | "As tested" can include parts a buyer would pay extra for. |
-| Which weight | XC: the maker's stated weight where readable. DH, Enduro and Trail: a maker's claim or a magazine weigh-in. Where the Sunn had both, the weigh-in; for the S-Works Epic 8, the claim. | Claims can run light (Sunn: 34.8 lb stated, 36.6 weighed), and sizes and pedals differ. Not like-for-like. |
+| Which weight | XC: the maker's stated weight where readable. DH, Enduro, Trail and Full Power: a maker's claim or a magazine weigh-in. Where the Sunn had both, the weigh-in; for the S-Works Epic 8, the claim. | Claims can run light (Sunn: 34.8 lb stated, 36.6 weighed), and sizes and pedals differ. Not like-for-like. |
 | Units | kg × 2.20462, rounded to 0.1 lb. | None material. |
 | Model year | As stated; otherwise inferred and noted. | Years are approximate. Prices are not adjusted for inflation or tariffs (2020 to 2026). |
-| Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro and Trail. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
+| Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro, Trail and Full Power. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
 | Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
+
+## Full Power rebuild, 2026-12-24
+
+Result: 28 bikes (18 before, 10 added). Each extra $1,000 buys 0.51 lb (95% interval 0.02 to 1.01), p = 0.042, R² 0.15. **Treat this as unproven:** it is barely past the bar, dropping any one of nine bikes undoes it, and it disappears once frame material is held fixed.
+
+### How much to trust it
+
+| Test | Bikes | lb per $1,000 | p |
+|---|---|---|---|
+| As on the chart | 28 | 0.51 | 0.042 |
+| Before this update | 18 | -0.07 | 0.73 |
+| The same 18 re-sourced, nothing added | 18 | 0.35 | 0.27 |
+| Fully linked records only | 24 | 0.63 | 0.020 |
+| Without Outdoor Gear Lab's weights | 21 | 0.51 | 0.089 |
+| 2023 and newer | 25 | 0.58 | 0.036 |
+| Without the Giant (400 Wh battery) | 27 | 0.38 | 0.11 |
+| Frame material held fixed | 28 | 0.11 | 0.67 |
+| Carbon only | 19 | 0.16 | 0.60 |
+| Alloy only | 9 | -0.12 | 0.87 |
+
+**Battery size** (the 24 bikes where a page states it; not shown on the chart):
+
+| Model | lb per $1,000 | Extra 100 Wh adds | Carbon saves | R² |
+|---|---|---|---|---|
+| Price alone | 0.63 (p = 0.020) | | | 0.22 |
+| Price and battery | 0.60 (p = 0.023) | 1.1 lb (p = 0.12) | | 0.31 |
+| Price, battery and frame material | 0.13 (p = 0.58) | 1.4 lb (p = 0.017) | 5.9 lb (p = 0.002) | 0.58 |
+
+- **The fair reading:** carbon bikes are lighter and dearer. Within one frame material, this set cannot show that price buys weight.
+- **The old flat line was partly bad data.** Re-sourcing the same 18 moved it from a slight rise to a slight fall.
+
+### Calls made
+
+| Call | What was done | What it costs |
+|---|---|---|
+| What counts as full power | Full suspension, motor of 80 Nm or more. No light eMTBs, hardtails or touring bikes. | The Giant (85 Nm, 400 Wh) passes the rule and sits near the line. It carries much of the slope. |
+| Records with no usable source | Rocky Mountain, Nukeproof and Propain are kept and marked unverified. | They count in the fit. The fully-linked row above leaves them out. |
+| Newer or older builds | Where the old figure had no source, the documented build replaced it, even when its year differs (Pivot 2023 to 2026; Devinci 2025 to 2023; Trek 2024 to 2022). | Some dots are not the newest model. |
+| Loam Wolf eMTB shootouts | Weights not used: control tires were fitted before weighing. | Fewer high-end comparisons. |
+| Frame material | Carbon or alloy by the main frame. | Aventon EXP has a carbon front and counts as carbon. |
+
+### Changed figures (was, now)
+
+| Bike | Was | Now |
+|---|---|---|
+| Specialized S-Works Turbo Levo 4 | $14,000, 52.0 | $13,499, 52.1 |
+| Trek Rail 9.9 | XX AXS, 2024, $13,500, 52.5 | XX1 AXS, 2022, $13,550, 52.6 |
+| Santa Cruz Vala X0 AXS RSV | $11,999, 51.5 | $11,499, 47.4 |
+| Yeti 160E T1 | 2023, $13,000, 52.3 | 2022, $12,700, 52.4 |
+| Orbea Wild M-LTD | 2024, $12,000, 49.6 | 2025, $11,999, 47.8 |
+| Canyon Spectral:ON CFR | 2024, $8,500, 49.2 | 2022, $10,150, 48.2 |
+| Giant Trance X Adv E+ Elite 0 | $12,000, 48.5 | $13,500, 42.4 |
+| Pivot Shuttle LT Team | 2023, $12,500, 51.7 | 2026 XX, $14,999, 52.0 |
+| Commencal Meta Power SX | 2023, $7,500, 53.5 | Signature, 2024, $8,000, 54.6 |
+| YT Decoy Core 5 | $8,500, 50.7 | $8,499, 53.8 |
+| Mondraker Crafty Carbon RR | 2024, $10,500, 51.0 | 2025, $9,499, 53.8 |
+| Devinci E-Troy | GX AXS, 2025, $8,499, 51.5 | GX LTD, 2023, $7,999, 54.3 |
+| Ibis Oso GX AXS | $5,999, 52.0 | $5,999, 53.6 |
+
+Unchanged: Norco Sight VLT CX C2, Whyte E-180 RSX, Rocky Mountain, Nukeproof, Propain.
+
+### Added, and left out
+
+- **Added (10):** Yeti LTe T4, Amflow PL and PX Carbon Pro, Specialized Turbo Levo 4 Comp, Santa Cruz Vala R, Marin Alpine Trail E2 and E XR, Commencal Meta Power SX Ride, Aventon Current EXP and ADV.
+- **How they were chosen:** by model and by what could be documented, at most two builds per model family.
+- **Reviews from before 2023:** YT Decoy 29 Core 4, Giant Full-E+ 2, Specialized Turbo Levo Comp Alloy.
+- **No US price found:** Atherton S.170E.2, Merida Lithos, Santa Cruz Bullit, Canyon Neuron:ON AL 9, Whyte Kado RSX.
+- **Price not confirmed as US:** Husqvarna Mountain Cross 5 (a UK review's $7,787 beside £5,199).
+- **Wrong kind of bike:** Amflow TL Carbon (touring, rack and fenders), light eMTBs, hardtails.
+- **About the Gemini report:** used for leads only. Its pasted copy lost the weight lines, and several of its weights came from shootouts with control tires.
+
+## Open question: tires in the 2022 Enduro shootout
+
+Seven Enduro weights are from Loam Wolf's 2022 enduro shootout. Loam Wolf's eMTB shootouts say they fitted control tires before weighing. No page read says that for the 2022 enduro one.
+
+- **For stock tires:** each bike's review lists different Maxxis models and casings.
+- **For swapped tires:** Maxxis sponsored the series and the finale says Maxxis "gave each of our bikes predictable traction". The Specialized Enduro in that test is listed on Maxxis, although Specialized normally fits its own tires (general knowledge, not checked).
+- **What was done:** the weights stay. Without the shootout bikes the Enduro result holds (0.44 lb, p < 0.001).
 
 ## Trail rebuild, 2026-12-24
 
@@ -237,13 +317,38 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Mondraker Summum R | 2026 | alloy | $6,499 | [mondraker.com](https://mondraker.com/us/en/summum-r-quasar-blue) | 42.1 | [mondraker.com](https://mondraker.com/us/en/summum-r-quasar-blue) | Year from a file name. |
 | Trek Session 8 | 2022 | alloy | $4,999 | [nsmb.com](https://nsmb.com/articles/new-2022-trek-session/) | 39.6 | [ambmag.com.au](https://www.ambmag.com.au/gallery/tested-2022-trek-session-8-567277/) | Launch price; weighed by a magazine, size R2, no pedals. |
 
-## Full Power: records with a source
-
-17 of 18 records have no source and are not listed. They are unverified.
+## Full Power: every record
 
 | Bike | Year | Frame | Price (USD) | Price source | Weight (lb) | Weight source | Notes |
 |---|---|---|---|---|---|---|---|
+| Specialized S-Works Turbo Levo 4 | 2025 | carbon | $13,499 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/specialized-s-works-turbo-levo-4-review) | 52.1 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/specialized-s-works-turbo-levo-4-review) | Price and weight from one review: 23.62 kg, size S3, no pedals. 840 Wh. |
+| Trek Rail 9.9 XX1 AXS | 2022 | carbon | $13,550 | [electricbikereview.com](https://electricbikereview.com/trek/rail-9-9-xx1-axs/) | 52.6 | [electricbikereview.com](https://electricbikereview.com/trek/rail-9-9-xx1-axs/) | Weighed, size M, 750 Wh. Another magazine gives 22.2 kg (XL) and $13,799.99; not used, as this page pairs US price and weight for a named size. |
+| Santa Cruz Vala X0 AXS RSV | 2025 | carbon | $11,499 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/santa-cruz-vala-cc-x0-axs-rsv-review) | 47.4 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/santa-cruz-vala-cc-x0-axs-rsv-review) | 21.51 kg, size L; a BikePerfect test agrees (21.6 kg). 600 Wh. |
+| Yeti 160E T1 | 2022 | carbon | $12,700 | [theloamwolf.com](https://theloamwolf.com/emtb/review-yeti-160e-t1/) | 52.4 | [theloamwolf.com](https://theloamwolf.com/emtb/review-yeti-160e-t1/) | 630 Wh. **Weight may include control tires:** the same 52.4 lb appears on the site's shootout page, which fitted Schwalbes. That page lists $13,000. Dropping this bike does not change the verdict. |
+| Orbea Wild M-LTD | 2025 | carbon | $11,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/orbea-wild-m-ltd-first-ride-review) | 47.8 | [bike-magazin.de](https://www.bike-magazin.de/en/enduro-bikes/orbea-wild-with-new-bosch-cx-motor-lighter-quieter-more-powerful-better-the-new-wild-in-review/) | Two pages: US price from a first ride, 21.7 kg (size L) from a German lab weigh-in. 600 Wh. |
+| Canyon Spectral:ON CFR | 2022 | carbon | $10,150 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/canyon-spectralon-cfr-review) | 48.2 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/canyon-spectralon-cfr-review) | 21.87 kg, size L, no pedals. 900 Wh. |
+| Giant Trance X Advanced E+ Elite 0 | 2024 | carbon | $13,500 | [giant-bicycles.com](https://www.giant-bicycles.com/us/trance-x-advanced-eplus-elite-0) | 42.4 | [giant-bicycles.com](https://www.giant-bicycles.com/us/trance-x-advanced-eplus-elite-0) | Giant's figure, 19.24 kg in size S. 400 Wh battery, 85 Nm. Lightest bike in the set. |
+| Pivot Shuttle LT Team XX | 2026 | carbon | $14,999 | [freehub.com](https://freehub.com/reviews/2026-pivot-shuttle-lt) | 52.0 | [freehub.com](https://freehub.com/reviews/2026-pivot-shuttle-lt) | Weight stated by Freehub. 800 Wh. BikeRadar's review calls it a 25 kg bike (55 lb). |
+| Rocky Mountain Altitude Powerplay C90 | 2024 | carbon | $12,700 | none | 52.9 | none | No current source. A review of an older generation gives $9,399 and 51.37 lb; the 2023 figures come from a shootout with control tires. |
+| Commencal Meta Power SX Signature | 2024 | alloy | $8,000 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/commencal-meta-power-sx-bosch-signature-review) | 54.6 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/commencal-meta-power-sx-bosch-signature-review) | 24.76 kg, size L. 625 Wh. |
+| YT Decoy MX Core 5 | 2024 | carbon | $8,499 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/yt-decoy-mx-core-5) | 53.8 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/yt-decoy-mx-core-5) | 24.39 kg, size XL, so on the heavy side for the model. 720 Wh. |
+| Mondraker Crafty Carbon RR | 2025 | carbon | $9,499 | [mondraker.com](https://mondraker.com/us/en/crafty-carbon-rr-1748416661) | 53.8 | [mondraker.com](https://mondraker.com/us/en/crafty-carbon-rr-1748416661) | Maker's page, 800 Wh. BikeRadar (2024) listed $7,999 and 24.4 kg. |
+| Devinci E-Troy GX LTD | 2023 | alloy | $7,999 | [theloamwolf.com](https://theloamwolf.com/emtb/review-devinci-e-troy-gx-ltd-emtb/) | 54.3 | [theloamwolf.com](https://theloamwolf.com/emtb/review-devinci-e-troy-gx-ltd-emtb/) | Claimed, size M. 625 Wh. Devinci's launch page gives the same figure as the range's "from" weight. |
+| Norco Sight VLT CX C2 | 2025 | carbon | $7,999 | [evo.com](https://www.evo.com/mountain/norco-sight-vlt-cx-c2-e-bike) | 49.0 | [evo.com](https://www.evo.com/mountain/norco-sight-vlt-cx-c2-e-bike) | Shop page: 49 lb (22.2 kg), size S3. 800 Wh. |
+| Ibis Oso GX AXS | 2025 | carbon | $5,999 | [theloamwolf.com](https://theloamwolf.com/news/the-new-ibis-oso-1-1/) | 53.6 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/ibis-oso-1-1) | Two pages: launch price, and a 53.57 lb weigh-in from Outdoor Gear Lab, which lists $6,449. 750 Wh. |
+| Nukeproof Megawatt Elite | 2024 | alloy | $7,500 | none | 53.5 | none | No current source. The $6,599 and 24.4 kg read are the 2021 model; $7,799 and 54.9 lb are from a shootout with control tires. |
 | Whyte E-180 RSX | 2024 | alloy | $9,500 | none | 57.5 | [whytebikes.com](https://whytebikes.com/products/e-180-rsx) | Maker's 26.1 kg, size M. No US price found. |
+| Propain Ekano AL Trail | 2026 | alloy | $5,799 | none | 48.7 | none | No source: Propain's site refuses automated reading. |
+| Commencal Meta Power SX Ride | 2023 | alloy | $5,500 | [commencal.com](https://www.commencal.com/us/en/commencal-meta-power-sx-bosch-ride-light-orange/23METAPWRIBS.html) | 55.1 | [commencal.com](https://www.commencal.com/us/en/commencal-meta-power-sx-bosch-ride-light-orange/23METAPWRIBS.html) | List price; on sale at $4,900. 25 kg, size S, no pedals. 625 Wh. Year from the product code. |
+| Santa Cruz Vala R | 2025 | carbon | $7,299 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/santa-cruz-vala-r) | 50.1 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/santa-cruz-vala-r) | Weighed, size L. 600 Wh. The reviewer later rode it on carbon wheels; the weight is taken as stock. |
+| Specialized Turbo Levo 4 Comp | 2025 | carbon | $9,199 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/specialized-turbo-levo-4-comp) | 53.3 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/specialized-turbo-levo-4-comp) | Size S4. 840 Wh. The page also prints 53.35 lb. |
+| Amflow PL Carbon Pro | 2025 | carbon | $10,199 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/amflow-pl-carbon-pro) | 44.5 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/amflow-pl-carbon-pro) | Weighed 44.53 lb, no pedals. 800 Wh. Gear Lab's roundup says 44 lb 6 oz. |
+| Amflow PX Carbon Pro | 2026 | carbon | $10,199 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/amflow-px-carbon-pro) | 46.3 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/electric-mountain-bike/amflow-px-carbon-pro) | No pedals. 700 Wh. |
+| Marin Alpine Trail E2 | 2024 | alloy | $6,599 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/marin-alpine-trail-e2-bosch-review) | 60.7 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/marin-alpine-trail-e2-bosch-review) | 27.55 kg, size L. 750 Wh. Heaviest bike in the set. |
+| Marin Alpine Trail E XR | 2026 | alloy | $8,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/marin-alpine-trail-e-xr) | 55.5 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/marin-alpine-trail-e-xr) | 25.18 kg, size M. 800 Wh. |
+| Yeti LTe T4 | 2026 | carbon | $14,900 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/yeti-lte-t4-review) | 52.4 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/yeti-lte-t4-review) | 23.76 kg, size M. 800 Wh. |
+| Aventon Current EXP | 2026 | carbon | $5,999 | [outdoorgearlab.com](https://www.outdoorgearlab.com/topics/biking/best-electric-mountain-bike) | 52.4 | [outdoorgearlab.com](https://www.outdoorgearlab.com/topics/biking/best-electric-mountain-bike) | Carbon front triangle. 52 lb 6 oz, size L; a chart on the same page says 52.47. 800 Wh. |
+| Aventon Current ADV | 2026 | alloy | $3,999 | [outdoorgearlab.com](https://www.outdoorgearlab.com/topics/biking/best-electric-mountain-bike) | 57.4 | [outdoorgearlab.com](https://www.outdoorgearlab.com/topics/biking/best-electric-mountain-bike) | Alloy. 57 lb 7 oz, size L. 800 Wh. |
 
 ## Lite eMTB: records with a source
 
