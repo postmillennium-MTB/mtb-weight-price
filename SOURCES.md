@@ -28,23 +28,26 @@ A record of where the chart's figures come from and the decisions behind them. S
 
 ## Lite eMTB rebuild, 2026-12-24
 
-Result: 23 bikes (14 carbon, 9 alloy). Each extra $1,000 buys 1.04 lb (95% interval 0.64 to 1.44), p < 0.001, R² 0.58. Removing any one bike leaves the verdict unchanged. All 23 link a source for price and weight, and each figure was found on its page (after unit conversion and rounding).
+Result: 25 bikes (16 carbon, 9 alloy). Each extra $1,000 buys 0.93 lb (95% interval 0.53 to 1.33), p < 0.001, R² 0.50. Removing any one bike leaves the verdict unchanged. All 25 link a source for price and weight, and each figure was found on its page (after unit conversion and rounding).
 
 ### How much to trust it
 
 | Test | Bikes | lb per $1,000 | p |
 |---|---|---|---|
-| As on the chart | 23 | 1.04 | < 0.001 |
+| As on the chart | 25 | 0.93 | < 0.001 |
 | Before this update | 12 | 1.10 | < 0.001 |
-| Without the Commencals, Relays and Heckler X0 | 16 | 0.95 | < 0.001 |
-| Only weights a source says were weighed or tested | 12 | 0.66 | 0.002 |
-| 2024 and newer | 18 | 0.73 | 0.006 |
-| Carbon only | 14 | 0.86 | 0.006 |
-| Frame material held fixed | 23 | 0.78 | 0.004 |
+| Without the two Spectral:ONflys | 23 | 1.04 | < 0.001 |
+| Only weights a source says were weighed or tested | 13 | 0.52 | 0.019 |
+| 2024 and newer | 20 | 0.57 | 0.030 |
+| Carbon only | 16 | 0.71 | 0.007 |
+| Frame material held fixed | 25 | 0.65 | 0.005 |
+| Frame material and battery size held fixed | 25 | 0.52 | 0.018 |
 
-- **That price buys weight holds in every test. How much does not:** 0.66 to 1.04 lb per $1,000.
-- **Makers' claims steepen the line.** Eleven bikes have a claimed or unstated weight. The dearest of them are very light.
-- **Alloy now spans $5,400 to $8,500** and none dearer, so its slope on its own means little.
+- **That price buys weight holds in every test. How much does not:** 0.52 to 0.93 lb per $1,000.
+- **Some narrower sets rest on single bikes.** In the weighed-only set, dropping the S-Works Levo SL ends significance; in 2024-and-newer, dropping the Mondraker, the Norco or the Commencal SX 400 Essential does.
+- **Battery sizes** are as given in these records' sources. With material held fixed, carbon is 3.8 lb lighter and each extra 100 Wh adds 2.6 lb.
+- **Makers' claims steepen the line.** Twelve bikes have a claimed or unstated weight. The dearest of them are very light.
+- **Alloy spans $5,400 to $8,500** and none dearer, so its slope on its own means little.
 
 ### Calls made
 
@@ -52,6 +55,7 @@ Result: 23 bikes (14 carbon, 9 alloy). Each extra $1,000 buys 1.04 lb (95% inter
 |---|---|---|
 | What counts as lite | Full suspension, motor under 80 Nm. | Heavy 'light' bikes count: the alloy Relay is 49.9 lb. |
 | Cannondale Moterra SL 1 (85 Nm, 601 Wh) | **Taken out of Lite. Not yet added to Full Power; owner to decide.** It meets that rule. | Adding it takes Full Power from 0.51 lb (p = 0.042) to 0.49 lb (p = 0.072), which is not significant. Leaving it off both tabs keeps that verdict by dropping a bike that qualifies. |
+| Canyon Spectral:ONfly CF CLLCTV weight | Canyon's 19.5 kg (size M). road.cc weighed 20.02 kg but had fitted a heavier front tire. | A claim beside its weighed sibling, the CF 8 (18.7 kg, size L). |
 | Makers' claims | Used where no weigh-in was found. Commencal's are for size S without pedals. | They read light beside weighed size L bikes. |
 | Build could not be documented | Replaced by the build that could be (Canyon CFR LTD to CF 7; Devinci GX to GX AXS). | Some dots are cheaper or older than before. |
 | Loam Wolf eMTB shootouts | Prices used, weights not: control tires were fitted before weighing. | Several bikes rest on one other weigh-in or a claim. |
@@ -79,12 +83,12 @@ The old Scott weight (34.4) was not on the page it linked, which says 15.5 kg, a
 
 ### Added, and left out
 
-- **Added (12, against the old set):** Specialized Turbo Levo SL Comp Alloy, Marin Rift Zone EL XR, YT Decoy SN 29 Core 4 and SN MX Core 4, Rocky Mountain Instinct Powerplay SL Carbon 70, Commencal T.E.M.P.O. Power Essential and Signature AXS, Commencal Meta Power SX 400 Essential and Signature AXS, Transition Relay PNW Alloy Eagle 90 and Carbon Eagle 90, and a second Heckler (the SL S).
+- **Added (14, against the old set):** Canyon Spectral:ONfly CF 8 and CF CLLCTV, Specialized Turbo Levo SL Comp Alloy, Marin Rift Zone EL XR, YT Decoy SN 29 Core 4 and SN MX Core 4, Rocky Mountain Instinct Powerplay SL Carbon 70, Commencal T.E.M.P.O. Power Essential and Signature AXS, Commencal Meta Power SX 400 Essential and Signature AXS, Transition Relay PNW Alloy Eagle 90 and Carbon Eagle 90, and a second Heckler (the SL S).
 - **Two-build cap:** Specialized Turbo Levo SL Comp carbon ($8,000, 40.1 lb), YT Decoy SN Core 2 ($6,499) and Core 3 ($7,499), Santa Cruz Heckler SL R, Transition Relay PNW Carbon Eagle 90.
 - **Only a control-tire weight:** Pivot Shuttle SL Team XTR, Orbea Rise M-Team.
 - **No build with both a US price and a usable weight:** Canyon Neuron:ONfly CF LTD (not sold in the US at launch), Devinci E-Troy Lite GX and NX, Marin Rift Zone EL 1 and 2, Trek Fuel EXe 5, Orbea Rise LT M-Team and 2025 SL M-LTD, Ari Nebo Peak, Rocky Mountain's alloy builds.
 - **Weight includes pedals:** Rocky Mountain Carbon 90 (the Carbon 70 is used).
-- **About the AI reports:** all were used as leads only. A second report (2026-12-24) led to the Commencal, Relay and weighed Marin figures. insideevs.com, its source for the Heckler X0 price, refused reading, so a shop page is used. Perplexity verified one bike (Canyon CF 7), matching the chart.
+- **About the AI reports:** all were used as leads only. A second report (2026-12-24) led to the Commencal, Relay and weighed Marin figures. insideevs.com, its source for the Heckler X0 price, refused reading, so a shop page is used. Perplexity verified one bike (Canyon CF 7), matching the chart. Copilot pointed to the two Spectral:ONfly builds (price only). It could not date the Neuron:ONfly CF 7; [BikeRadar's launch article](https://www.bikeradar.com/news/canyon-neurononfly), April 25, 2024, does.
 
 ## Full Power rebuild, 2026-12-24
 
@@ -422,6 +426,8 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Scott Lumen eRide 900 SL | 2023 | carbon | $15,999 | [notebookcheck.net](https://www.notebookcheck.net/Scott-Lumen-eRide-electric-bike-series-launches-with-top-model-weighing-15-5-kg.672842.0.html) | 34.2 | [notebookcheck.net](https://www.notebookcheck.net/Scott-Lumen-eRide-electric-bike-series-launches-with-top-model-weighing-15-5-kg.672842.0.html) | Scott's 15.5 kg. 360 Wh. |
 | Mondraker Neat RR SL | 2024 | carbon | $14,399 | [mondraker.com](https://mondraker.com/us/en/neat-rr-sl1718266804) | 40.3 | [mondraker.com](https://mondraker.com/us/en/neat-rr-sl1718266804) | Maker's current page; it states no model year. BikeRadar (2023) listed $15,699 and 17.9 kg claimed. |
 | Canyon Neuron:ONfly CF 7 | 2024 | carbon | $5,499 | [theloamwolf.com](https://theloamwolf.com/emtb/review-canyon-neurononfly/) | 44.1 | [theloamwolf.com](https://theloamwolf.com/emtb/review-canyon-neurononfly/) | Weighed "as stock", size L. The only build sold in the US at launch. 400 Wh. |
+| Canyon Spectral:ONfly CF 8 | 2024 | carbon | $5,999 | [theloamwolf.com](https://theloamwolf.com/news/canyon-launches-new-lightweight-e-mtb-the-spectralonfly/) | 41.2 | [emtb-test.com](https://emtb-test.com/en/e-bike-review/canyon-spectral-onfly-review/) | Two pages: US launch price, 18.7 kg weighed by emtb-test.com (size L, no pedals, tubeless). 360 Wh. |
+| Canyon Spectral:ONfly CF CLLCTV | 2024 | carbon | $7,499 | [theloamwolf.com](https://theloamwolf.com/news/canyon-launches-new-lightweight-e-mtb-the-spectralonfly/) | 43.0 | [canyon.com](https://www.canyon.com/en-nl/electric-bikes/electric-mountain-bikes/spectral-on/spectral-on-fly/spectral-onfly-cf-cllctv/3535.html) | Two pages: US launch price, Canyon's 19.5 kg (size M), from its Netherlands page. 360 Wh. |
 | Norco Fluid VLT C1 130 | 2024 | carbon | $11,499 | [theloamwolf.com](https://theloamwolf.com/emtb/review-2024-norco-fluid-carbon-vlt/) | 39.9 | [electricbikereport.com](https://electricbikereport.com/norco-fluid-vlt-review/) | Two pages: price from Loam Wolf, 39.9 lb tested by Electric Bike Report; ebike-mtb.com gives 18.1 kg (size S4). Loam Wolf's 40 lb is not used (tires were swapped). 400 Wh. |
 | Santa Cruz Heckler SL X0 AXS RSV | 2024 | carbon | $11,699 | [cripplecreekbc.com](https://cripplecreekbc.com/products/sc-24-heckler-sl-1-cc-mx-x0-axs-rsv-bike) | 42.3 | [bike-x.de](https://www.bike-x.de/mtb/tests/santa-cruz-heckler-im-test/) | Two pages: a shop's list price (shown marked down), 19.2 kg from a German test that does not say how it was taken. 430 Wh. |
 | Devinci E-Troy Lite GX AXS | 2024 | alloy | $7,999 | [devinci.com](https://www.devinci.com/en/bikes-2024/e-mountain-2024/e-troylite-gx-axs-12s-al13/) | 44.2 | [nsmb.com](https://nsmb.com/articles/devinci-e-troy-lite-gx-axs/) | **Alloy.** Two pages: Devinci's 2024 price, NSMB's 44.2 lb weigh-in. Devinci claims 19.5 kg (43.0 lb), size M; Loam Wolf gave $7,399 at launch. 400 Wh. |
