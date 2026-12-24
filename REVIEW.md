@@ -4,14 +4,14 @@ Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and th
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and most records outside XC are unchecked. Deal with both before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and most DH and eMTB records are unchecked. Deal with both before citing the tool in an article.
 
 ## Fix first
 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
-| 2 | Most records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
+| 2 | Most DH and eMTB records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -38,7 +38,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | Category | Page says | Carbon bikes only | Verdict survives dropping any one bike | Read |
 |---|---|---|---|---|
 | XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
-| Trail | significant † | p = 0.003 | yes | holds |
+| Trail | significant † | p = 0.062 | yes | holds with material fixed (p = 0.032), not within carbon |
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
 | DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
 | Full Power | not significant | p = 0.205 | yes | no pattern |
@@ -52,13 +52,13 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.42 to 0.86 | 0.17 to 0.63 | 0.11 to 0.97 | −0.50 to 0.36 | 0.75 to 1.44 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | −0.50 to 0.36 | 0.75 to 1.44 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
 ### 1.4 The carbon-vs-alloy line compares price tiers
 
-"Carbon adds $4,476 and sheds 3.4 lbs" (Trail) is a difference of averages between expensive and cheap bikes. At the same price, Trail alloy bikes are 1.5 lb heavier than carbon (p = 0.13, five alloy bikes, so not established), and the price effect shrinks from 0.64 to 0.44 lb per $1,000.
+"Carbon adds $4,325 and sheds 2.8 lbs" (Trail) is a difference of averages between expensive and cheap bikes. At the same price, Trail alloy bikes are 1.3 lb heavier than carbon (p = 0.15, ten alloy bikes, so not established), and the price effect shrinks from 0.52 to 0.35 lb per $1,000.
 
 ### 1.5 Smaller caveats
 
@@ -73,6 +73,10 @@ Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VL
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
 Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decides the DH verdict.
+
+### Trail rebuild, 2026-12-24
+
+Sources, judgement calls and sensitivity are in [SOURCES.md](SOURCES.md). Open: Pivot Trail 429, Orbea Occam and Propain Tyee have no source; the set lacks cheap carbon and dear alloy bikes.
 
 ### XC rebuild, 2026-12-23
 
@@ -136,7 +140,7 @@ What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md
 - Whole record or frame material: Nukeproof Megawatt and Dissent.
 - Matched in search results or on a read page: Specialized Chisel, Marin Alpine Trail weight (17.3 kg, size L, flowmountainbike.com); frame material of Devinci E-Troy and Chainsaw, YT Tues, Jeffsy, Decoy and Capra Core 5, GT Fury (carbon front, alloy rear), Scott Gambler, Sunn Radical.
 
-Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spokes, Bikerumor, Marin, MTB Database, Orbea, Specialized, Gear Junkie, Singletracks, BikeMag, MB Action. Check those by hand in a browser.
+Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spokes, Bikerumor, Marin, MTB Database, Orbea, Specialized, Gear Junkie, Singletracks, BikeMag, MB Action, and on 2026-12-24 Propain. Check those by hand in a browser.
 
 ### Related
 
@@ -189,7 +193,7 @@ Non-negotiables: one file and no libraries, yes; two network requests (exchange 
 
 ## 9. Not checked
 
-About 55 records with no source link, all in Trail, DH and eMTB; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
+41 records with no source link, in Trail (3), DH and eMTB; Safari, Firefox and physical phones; a real screen reader; a live Pinkbike embed.
 
 ## 10. Engagement, ease of use and video (added 2026-12-22)
 
@@ -211,6 +215,6 @@ Video mode, the step reveal and "break the verdict" (click a dot twice) are buil
 
 1. **"Where is my bike?"** card, shareable by link.
 2. **Guess first:** the viewer guesses the figure before the line appears.
-3. **Relatable units:** Trail's 0.58 lb is about 9 oz, under half a full large water bottle.
+3. **Relatable units:** Trail's 0.52 lb is about 8 oz, under half a full large water bottle.
 4. **Search box** to highlight a bike or brand.
 5. **Lightest-for-the-money ranking.** Wait for section 2: it names brands on unverified data.

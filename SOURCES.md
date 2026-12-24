@@ -1,6 +1,6 @@
 # Sources and judgement calls
 
-A record of where the chart's figures come from and the decisions behind them. Snapshot: 2026-12-23. The live record is `index.html` (the `priceSrc` and `lbsSrc` links, also in the bike table and CSV). Open problems are in [REVIEW.md](REVIEW.md).
+A record of where the chart's figures come from and the decisions behind them. Snapshot: 2026-12-24. The live record is `index.html` (the `priceSrc` and `lbsSrc` links, also in the bike table and CSV). Open problems are in [REVIEW.md](REVIEW.md).
 
 ## What counts as a source
 
@@ -9,18 +9,69 @@ A record of where the chart's figures come from and the decisions behind them. S
 - Sites that refuse automated reading (Pinkbike, Vital MTB, Specialized, Santa Cruz, Trek and others) were not worked around. Figures seen only in search-result summaries do not count, except where a table note says so.
 - AI research reports (Gemini) were treated as leads. A figure went in only after its page was read.
 
-**Link check, 2026-12-23:** every linked page was re-opened and searched for the chart's figure, and the surrounding text read to confirm the build. Of 118 linked figures, 114 are on their page, 1 differs by $1 (Marin Alpine Trail XR) and 3 were not re-checked (santacruzbicycles.com now refuses automated reading). A link can change or die later.
+**Link check, 2026-12-23:** every linked page was re-opened and searched for the chart's figure, and the surrounding text read to confirm the build. Of 118 linked figures, 114 are on their page, 1 differs by $1 (Marin Alpine Trail XR) and 3 were not re-checked (santacruzbicycles.com now refuses automated reading).
+
+**Trail added, 2026-12-24:** 53 more linked figures. 52 are on their page; the Ibis Ripmo price is a sum of two figures on its page. A link can change or die later.
 
 ## Judgement calls that apply to the whole chart
 
 | Call | What was done | What it costs |
 |---|---|---|
 | Which price | US launch or list price. Where a page shows a sale price too, the list price. Some 2022 Enduro figures are a review's price as tested. | "As tested" can include parts a buyer would pay extra for. |
-| Which weight | XC: the maker's stated weight where readable. DH and Enduro: a maker's claim or a magazine weigh-in. Where the Sunn had both, the weigh-in; for the S-Works Epic 8, the claim. | Claims can run light (Sunn: 34.8 lb stated, 36.6 weighed), and sizes and pedals differ. Not like-for-like. |
+| Which weight | XC: the maker's stated weight where readable. DH, Enduro and Trail: a maker's claim or a magazine weigh-in. Where the Sunn had both, the weigh-in; for the S-Works Epic 8, the claim. | Claims can run light (Sunn: 34.8 lb stated, 36.6 weighed), and sizes and pedals differ. Not like-for-like. |
 | Units | kg × 2.20462, rounded to 0.1 lb. | None material. |
 | Model year | As stated; otherwise inferred and noted. | Years are approximate. Prices are not adjusted for inflation or tariffs (2020 to 2026). |
-| Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC and Enduro. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
+| Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro and Trail. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
 | Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
+
+## Trail rebuild, 2026-12-24
+
+Result: 31 bikes (19 before, 12 added). Each extra $1,000 buys 0.52 lb (95% interval 0.32 to 0.72), p < 0.001, R² 0.48. No single bike flips the verdict.
+
+### How much to trust it
+
+| Test | Bikes | lb per $1,000 | p |
+|---|---|---|---|
+| As on the chart | 31 | 0.52 | < 0.001 |
+| Before this update | 19 | 0.64 | < 0.001 |
+| The same 19 re-sourced, nothing added | 19 | 0.45 | 0.003 |
+| Fully linked records only | 28 | 0.46 | < 0.001 |
+| Without Outdoor Gear Lab's weights | 24 | 0.51 | < 0.001 |
+| 2023 and newer | 28 | 0.49 | < 0.001 |
+| Frame material held fixed | 31 | 0.35 | 0.032 |
+| Carbon only | 21 | 0.35 | 0.062 |
+| Alloy only | 10 | 0.35 | 0.33 |
+
+- **The old slope was too steep.** Re-sourcing alone took it from 0.64 to 0.45 lb: several expensive bikes are heavier in print than the unsourced figures said.
+- **It survives holding frame material fixed,** which Enduro does not.
+- **Within carbon alone it is borderline,** and dropping any one of five bikes tips it to significant.
+- **Alloy and carbon barely overlap in price:** alloy $1,799 to $6,200, carbon $5,499 to $11,300. Cheap carbon and dear alloy bikes are still what the set lacks.
+
+### Replaced by a documented build (no source for the old figure)
+
+| Was | Now |
+|---|---|
+| Scott Genius 900 Ultimate, $11,999, 28.4 | Genius ST, $11,000, 30.1 |
+| S-Works Stumpjumper EVO, $10,500, 29.5 | S-Works Stumpjumper 15 EVO, $11,300, 30.7 |
+| Trek Fuel EX 9.9 XX AXS, $10,499, 30.2 | 9.9 XX1 AXS, $10,750, 31.9 |
+| Santa Cruz Hightower CC X01, $8,499, 30.8 | C GX AXS Reserve, $9,799, 32.4 |
+| Revel Rascal X0 Transmission, $8,499, 30.5 | Rascal X0, $7,199, 30.0 |
+| Evil Offering LS X01, $8,299, 31.5 | LS X0 AXS, $8,999, 31.3 |
+| Ibis Ripmo V2S XT, $6,899, 31.0 | Ripmo V3 GX AXS with carbon wheels, $9,199, 31.8 |
+
+### Same bike, checked against a page
+
+- **Figures changed:** Yeti SB140 TLR T3 ($9,600, 30.1 to $10,200, 31.1), Transition Smuggler ($8,299, 30.6 to $8,499, 30.4), Canyon Spectral ($6,499, 29.8 to $6,799, 30.3), Commencal Meta TR ($5,800, 33.1 to $5,600, 33.5), Trek Top Fuel 8 ($3,999, 32.8, 2023 to $4,000, 32.6, 2022), Marin Rift Zone 2 ($2,400, 33.8 to $2,299, 34.2).
+- **Year only:** Giant Trance X, 2022 to 2021.
+- **Link added:** Devinci Troy price.
+- **Still unsourced:** Pivot Trail 429, Orbea Occam M-LTD, Propain Tyee 6.1 AL Trail.
+
+### Added, and left out
+
+- **Rule for additions:** bikes in the roundups and reviews read for this pass (Outside 2023 and 2026, Outdoor Gear Lab 2023 to 2025) with a US list price and a stated weight for the same bike, full suspension with 120 to 150 mm of rear travel, at most two builds per model family.
+- **Older reviews:** Gear Lab's current roundups still list bikes it reviewed in 2019 to 2021 (Canyon Neuron CF 8.0, Fezzari Delano Peak, two Marin Rift Zones, Polygon Siskiu T8, Salsa Horsethief). Left out because prices that old are not comparable. Three of them are cheap carbon bikes, the gap the chart most needs filled.
+- **Figures that don't pair up:** Propain Hugene (price is a configurator "from"), Intense Spider (frame price, custom-build weight), Stumpjumper 15 Comp (reviewer changed tires, unclear if before weighing), Polygon Siskiu D7 (cross-country).
+- **What the Gemini report got wrong:** it paired Gear Lab's headline prices with weights from bikes carrying a carbon wheel upgrade (Revel, Ibis), and treated 2019 to 2021 reviews as current.
 
 ## Enduro rebuild, 2026-12-23
 
@@ -78,12 +129,12 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Pivot Firebird Pro XT/XTR Air | 2025 | carbon | $8,199 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/pivot-firebird-pro-xt-xtr-air-review) | 34.3 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/pivot-firebird-pro-xt-xtr-air-review) | 15.58 kg, size L, no pedals. Other Firebird builds and years read ran 31.3 to 35.6 lb; this one was used because one page gives US price and weight for a named build with XTR parts. |
 | Rocky Mountain Altitude C90 Rally | 2024 | carbon | $9,999 | [freehub.com](https://freehub.com/features/2024-rocky-mountain-altitude) | 33.9 | [jonnysprockets.au](https://www.jonnysprockets.au/products/2024-rocky-mountain-altitude-c90-29-green) | Two pages. Weight is an Australian shop's spec for the same XTR build. |
 | Giant Reign Advanced Pro 0 | 2023 | carbon | $12,500 | [static.giant-bicycles.com](https://static.giant-bicycles.com/pdf/giant-reign-advanced-pro-0-en-us-3096.pdf) | 34.8 | none | Price from Giant's US spec sheet. Weight unconfirmed. |
-| Norco Sight C1 | 2024 | carbon | $7,499 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-2024-norco-sight-c1/) | 36 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-2024-norco-sight-c1/) | Weighed, size S4. |
+| Norco Sight C1 | 2024 | carbon | $7,499 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-2024-norco-sight-c1/) | 36.0 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-2024-norco-sight-c1/) | Weighed, size S4. |
 | Propain Tyee 6 AL Shred2 | 2024 | alloy | $4,484 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-propain-tyee-6-al-shred2-29/) | 35.8 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-propain-tyee-6-al-shred2-29/) | **Alloy.** Weighed. Year is the review's date. |
 | YT Capra Core 5 | 2024 | carbon | $6,499 | [bikeperfect.com](https://www.bikeperfect.com/news/yt-industries-latest-capra-core-5-is-equipped-with-a-great-value-high-end-spec-for-fast-enduro-riding) | 34.6 | [bikeperfect.com](https://www.bikeperfect.com/news/yt-industries-latest-capra-core-5-is-equipped-with-a-great-value-high-end-spec-for-fast-enduro-riding) | 15.7 kg for the 29er; the mullet is 15.6 kg. |
 | Commencal Meta SX V5 Signature | 2024 | alloy | $6,200 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-commencal-meta-sx-v5-signature/) | 36.4 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-commencal-meta-sx-v5-signature/) | Weighed. Review states no model year. |
 | Scott Ransom 900 RC | 2024 | carbon | $9,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/scott-ransom-900-rc-first-ride-review) | 33.5 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/scott-ransom-900-rc-first-ride-review) | Weight is Scott's approximate claim (15.2 kg, size M), as quoted in a first ride. |
-| Devinci Spartan HP GX | 2022 | carbon | $6,149 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/devinci-spartan-hp-gx-12s-review) | 36 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/devinci-spartan-hp-gx-12s-review) | 16.32 kg, size L, no pedals. |
+| Devinci Spartan HP GX | 2022 | carbon | $6,149 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/devinci-spartan-hp-gx-12s-review) | 36.0 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/devinci-spartan-hp-gx-12s-review) | 16.32 kg, size L, no pedals. |
 | Sunn Radical Finest | 2025 | carbon | $6,800 | none | 36.6 | [flowmountainbike.com](https://flowmountainbike.com/tests/2025-sunn-radical-review/) | Weighed 16.6 kg (size M, Australian version). Sunn states 15.8 kg ([sunn.fr](https://www.sunn.fr/fr/radical-finest/), 34.8 lb); the weighed figure is used. No US price found; sunn.fr shows €5,632. |
 | Nukeproof Mega 297 Pro | 2023 | alloy | $4,499 | [theloamwolf.com](https://theloamwolf.com/news/nukeproofs-2023-full-suspension-lineup/) | 35.3 | [bike-magazin.de](https://www.bike-magazin.de/en/enduro-bikes/enduro-test-2023-nukeproof-mega-297-pro/) | Weighed 16.01 kg, no pedals. |
 | Marin Alpine Trail XR | 2025 | alloy | $4,699 | [alldaybike.com](https://alldaybike.com/2025-marin-alpine-trail-xr-mountain-bike) | 38.1 | [flowmountainbike.com](https://flowmountainbike.com/?p=207605) | Linked shop shows $4,700 before discount; $4,699 was seen on Marin's listing in search results only. |
@@ -107,9 +158,9 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Specialized S-Works Epic 8 | 2024 | carbon | $14,500 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/specialized-s-works-epic-8-review) | 22.6 | [flowmountainbike.com](https://flowmountainbike.com/tests/2024-specialized-epic-8-review-s-works/) | 22.6 lb is the claimed 10.24 kg; the test bike weighed 10.32 kg (22.8 lb). |
 | Trek Supercaliber SLR 9.9 XX AXS | 2024 | carbon | $11,700 | [bikeradar.com](https://www.bikeradar.com/news/2023-trek-supercaliber) | 20.8 | [bikeradar.com](https://www.bikeradar.com/news/2023-trek-supercaliber) |  |
 | Cannondale Scalpel LAB71 | 2024 | carbon | $14,000 | [bikeradar.com](https://www.bikeradar.com/news/2024-cannondale-scalpel) | 22.9 | [bikeradar.com](https://www.bikeradar.com/news/2024-cannondale-scalpel) |  |
-| Orbea Oiz M-LTD | 2023 | carbon | $10,499 | [road.cc](https://road.cc/offroad/content/news/orbea-launches-updated-oiz-a-cross-country-mountain-bike-built-to-fly-11131) | 22 | [flowmountainbike.com](https://flowmountainbike.com/post-all/orbea-oiz-2023/) | Claimed 9.98 kg including pedals. |
-| Santa Cruz Blur XX AXS RSV | 2024 | carbon | $11,000 | none | 23 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-xx-axs-rsv-2024) | Price unconfirmed. Weight link not re-checked (site refuses automated reading). |
-| Pivot Mach 4 SL World Cup | 2023 | carbon | $10,999 | [bikepacking.com](https://bikepacking.com/news/2023-pivot-mach-4sl/) | 23 | [bikepacking.com](https://bikepacking.com/news/2023-pivot-mach-4sl/) | Claim of "as little as 23 pounds", size S. |
+| Orbea Oiz M-LTD | 2023 | carbon | $10,499 | [road.cc](https://road.cc/offroad/content/news/orbea-launches-updated-oiz-a-cross-country-mountain-bike-built-to-fly-11131) | 22.0 | [flowmountainbike.com](https://flowmountainbike.com/post-all/orbea-oiz-2023/) | Claimed 9.98 kg including pedals. |
+| Santa Cruz Blur XX AXS RSV | 2024 | carbon | $11,000 | none | 23.0 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-xx-axs-rsv-2024) | Price unconfirmed. Weight link not re-checked (site refuses automated reading). |
+| Pivot Mach 4 SL World Cup | 2023 | carbon | $10,999 | [bikepacking.com](https://bikepacking.com/news/2023-pivot-mach-4sl/) | 23.0 | [bikepacking.com](https://bikepacking.com/news/2023-pivot-mach-4sl/) | Claim of "as little as 23 pounds", size S. |
 | BMC Fourstroke 01 LTD | 2024 | carbon | $13,499 | [bikeradar.com](https://www.bikeradar.com/news/2023-bmc-fourstroke) | 23.6 | [us.bmc-switzerland.com](https://us.bmc-switzerland.com/products/fourstroke-01-ltd-bikes-bmc-24-10503-003) |  |
 | Mondraker F-Podium RR SL | 2026 | carbon | $12,999 | [mondraker.com](https://mondraker.com/us/en/f-podium-rr-sl1755174301) | 24.7 | [mondraker.com](https://mondraker.com/us/en/f-podium-rr-sl1755174301) | No model year stated; inferred from a size-guide file name. Size and pedals not stated. |
 | Specialized Epic World Cup Pro | 2023 | carbon | $8,900 | [escapecollective.com](https://escapecollective.com/quick-look-specializeds-new-epic-world-cup/) | 22.8 | [bikearchive.org](https://bikearchive.org/bikes/specialized/epic-world-cup/2023/epic-world-cup-pro-2023-6921) | **Exception to the no-database rule:** weight from a spec database that copied Specialized's page. |
@@ -121,6 +172,42 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Santa Cruz Blur X0 AXS RSV | 2025 | carbon | $9,349 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-x-0-axs-rsv-2025) | 25.3 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-x-0-axs-rsv-2025) | Current list price. Links not re-checked (site refuses automated reading). |
 | Mondraker F-Podium R | 2026 | carbon | $6,999 | [mondraker.com](https://mondraker.com/us/en/f-podium-r1755174243) | 26.9 | [mondraker.com](https://mondraker.com/us/en/f-podium-r1755174243) | No model year stated. Size and pedals not stated. |
 | Specialized Chisel FS Comp | 2025 | alloy | $3,400 | [bikepacking.com](https://bikepacking.com/news/2025-specialized-chisel-launch/) | 28.4 | [mbr.co.uk](https://mbr.co.uk/news/specialized-chisel-is-a-13kg-down-country-trail-bike-you-could-race-too-for-just-2000-439064) | Comp Shimano build, 12.87 kg. |
+
+## Trail: every record
+
+| Bike | Year | Frame | Price (USD) | Price source | Weight (lb) | Weight source | Notes |
+|---|---|---|---|---|---|---|---|
+| Specialized S-Works Stumpjumper 15 EVO | 2026 | carbon | $11,300 | [bicyclewarehouse.com](https://bicyclewarehouse.com/products/tumpjumper-15-s-works-di2-2026) | 30.7 | [bicyclewarehouse.com](https://bicyclewarehouse.com/products/tumpjumper-15-s-works-di2-2026) | Di2 build. List price; on sale at $9,499.99. 30 lb 11.6 oz. |
+| Scott Genius ST | 2023 | carbon | $11,000 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | 30.1 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | Magazine test bike; the article names no build level. |
+| Trek Fuel EX 9.9 XX1 AXS | 2023 | carbon | $10,750 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | 31.9 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | Magazine test bike, size large. |
+| Yeti SB140 TLR T3 | 2023 | carbon | $10,200 | [enduro-mtb.com](https://enduro-mtb.com/en/yeti-sb140-tlr-t3-2023-review/) | 31.1 | [enduro-mtb.com](https://enduro-mtb.com/en/yeti-sb140-tlr-t3-2023-review/) | 14.1 kg is Yeti's figure, size XL. |
+| Pivot Trail 429 Team XTR | 2022 | carbon | $9,799 | none | 28.5 | none | No readable page gives US price and weight for this build. |
+| Santa Cruz Hightower C GX AXS Reserve | 2023 | carbon | $9,799 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | 32.4 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | Magazine test bike, size large. Same $9,799 at [theloamwolf.com](https://theloamwolf.com/2022/06/21/first-ride-the-new-santa-cruz-hightower/). |
+| Orbea Occam M-LTD | 2023 | carbon | $9,599 | none | 28.2 | none | Found only euro prices, other builds or database figures. |
+| Ibis Ripmo V3 GX AXS (carbon wheels) | 2025 | carbon | $9,199 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/ibis-ripmo-v3-gx-axs) | 31.8 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/ibis-ripmo-v3-gx-axs) | $9,199 is $7,799 plus the $1,400 carbon wheel upgrade, both stated in the review. Weighed 31 lb 12 oz, size XM, no pedals. |
+| Evil The Offering LS X0 AXS | 2025 | carbon | $8,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/evil-offering-ls-x0-axs-t-type-review) | 31.3 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/evil-offering-ls-x0-axs-t-type-review) | Spec box says 14.2 kg, text says 14.6 kg. Year is the review's date. |
+| Giant Trance X Adv Pro 29 0 | 2021 | carbon | $8,500 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/giant-trance-x-advanced-pro-29-0-review) | 29.9 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/giant-trance-x-advanced-pro-29-0-review) | 2021 launch bike, 13.54 kg. |
+| Transition Smuggler Carbon XO AXS | 2023 | carbon | $8,499 | [evo.com](https://www.evo.com/mountain/transition-smuggler-carbon-xo-axs-complete-bike) | 30.4 | [evo.com](https://www.evo.com/mountain/transition-smuggler-carbon-xo-axs-complete-bike) | List price; on sale at $5,999. Size M. |
+| Yeti SB140 LR T2 | 2023 | carbon | $7,700 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/yeti-sb140-lr-t2-turq) | 31.6 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/yeti-sb140-lr-t2-turq) | Weighed 31 lb 10 oz, large, no pedals. Gear Lab's roundup says 31 lb 14 oz. |
+| Revel Rascal X0 | 2026 | carbon | $7,199 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | 30.0 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | Size L, carbon wheels. Year is the guide's test season. |
+| Forbidden Druid 2 | 2025 | carbon | $7,099 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | 32.4 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | List price; on sale at $4,899. Size S2. Year inferred. |
+| Trek Top Fuel 9.8 GX AXS | 2025 | carbon | $6,999 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/trek-top-fuel-9-8-gx-axs) | 29.6 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/trek-top-fuel-9-8-gx-axs) | Weighed 29 lb 9 oz, large, no pedals, alloy wheels. |
+| Norco Optic C2 | 2024 | carbon | $6,999 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/norco-optic-c2) | 33.1 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/norco-optic-c2) | Weighed 33 lb 1 oz, size 3, no pedals. |
+| Canyon Spectral 29 CFR | 2023 | carbon | $6,799 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/trail-bikes/spectral/29/spectral-29-cfr/3358.html) | 30.3 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/trail-bikes/spectral/29/spectral-29-cfr/3358.html) | Original price on Canyon's archive page; 30.34 lb. No model year stated. |
+| Trek Fuel EX XT Di2 | 2026 | carbon | $6,500 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | 32.1 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | Size L. Year is the guide's. |
+| Commencal Tempo LTD | 2026 | alloy | $6,200 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | 31.1 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | List price; on sale at $5,500. Size L. Year is the guide's. |
+| Santa Cruz Hightower 90 | 2025 | carbon | $6,099 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/santa-cruz-hightower-90) | 34.1 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/santa-cruz-hightower-90) | Weighed 34 lb 2 oz, large, tubeless, no pedals. |
+| Commencal Meta TR V4 Signature | 2023 | alloy | $5,600 | [commencal.com](https://www.commencal.com/us/en/bikes/bikes/trail/meta%20tr%20v4/BT2MTRSG4.html?lang=en_US) | 33.5 | [commencal.com](https://www.commencal.com/us/en/bikes/bikes/trail/meta%20tr%20v4/BT2MTRSG4.html?lang=en_US) | List price; on sale at $4,000. 15.2 kg, size S, no pedals. No model year stated. |
+| Cannondale Habit Carbon LT 1 | 2025 | carbon | $5,550 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | 31.4 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | List price; on sale at $3,399. Size L. Year inferred. |
+| Devinci Troy GX AXS (Gen 5) | 2025 | alloy | $5,549 | [freehub.com](https://freehub.com/reviews/devinci-troy) | 35.4 | [devinci.com](https://www.devinci.com/en/stories/product-launch/troy-2025/) | Launch price. Weight is Devinci's claim. |
+| YT Jeffsy Core 4 | 2023 | carbon | $5,499 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-jeffsy-core-4-first-ride-review) | 33.3 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-yt-industries-jeffsy-core-4/) | Claimed weight, size S. Mk III list price. |
+| Specialized Stumpjumper 15 Comp Alloy | 2025 | alloy | $4,500 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | 36.0 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/) | List price; on sale at $4,000. Size S4. Year inferred. |
+| Trek Top Fuel 8 | 2022 | alloy | $4,000 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/trek-top-fuel-8) | 32.6 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/trek-top-fuel-8) | 2022 test bike. 14.8 kg, size L, no pedals. |
+| Norco Fluid FS A1 | 2023 | alloy | $3,999 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | 33.8 | [outsideonline.com](https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/) | Magazine test bike, size large. Alloy per [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-norco-fluid-fs-a1/). |
+| Propain Tyee 6.1 AL Trail | 2026 | alloy | $3,799 | none | 32.9 | none | Maker's site refuses automated reading. [bikebiz.com](https://bikebiz.com/propain-launches-trail-version-of-the-tyee/) lists $3,299 for the cheapest alloy build; its 14.4 kg is the carbon bike, per [bike-magazin.de](https://www.bike-magazin.de/en/bicycles/mountain-bike/enduro-bikes/propain-tyee-trail-the-middle-way-is-the-best-way/). |
+| Marin Rift Zone 2 | 2024 | alloy | $2,299 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-marin-rift-zone-2/) | 34.2 | [bike-magazin.de](https://www.bike-magazin.de/en/trail-bikes/marin-rift-zone-2-29-budget-fun-shootout-test-winner-cheap-all-mountain-for-2529-euros/) | Two pages: US price from a 2024 budget test, weight (15.5 kg, size L, no pedals) from a German test of the same 29er. |
+| Norco Fluid FS 4 | 2023 | alloy | $1,899 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/norco-fluid-fs-4) | 36.1 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/norco-fluid-fs-4) | Weighed 36 lb 2 oz, XL, tubeless, no pedals. |
+| Canyon Neuron 5 | 2023 | alloy | $1,799 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/canyon-neuron-5) | 33.6 | [outdoorgearlab.com](https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/canyon-neuron-5) | Weighed 33 lb 10 oz, large, tubeless, no pedals. |
 
 ## DH: every record
 
@@ -138,26 +225,17 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Norco Aurum HSP C1 | 2023 | carbon | $9,000 | none | 38.8 | none |  |
 | GT Fury Team | 2022 | carbon | $6,800 | none | 38.6 | none |  |
 | Scott Gambler 900 Tuned | 2022 | carbon | $9,599 | none | 33.5 | [eurekabike.com](https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022) | **Set on the site owner's instruction.** $9,599 not confirmed on a readable page; the weight link is a database-type listing. |
-| Mondraker Summum Carbon RR MX | 2024 | carbon | $9,500 | none | 37 | none |  |
+| Mondraker Summum Carbon RR MX | 2024 | carbon | $9,500 | none | 37.0 | none |  |
 | Devinci Chainsaw DH | 2023 | alloy | $4,999 | [bikeradar.com](https://www.bikeradar.com/news/devinci-chainsaw-steve-smith/) | 38.3 | [devinci.com](https://www.devinci.com/en/bikes/mountain/chainsaw-dh-black-fuzzy/) | April 2023 launch price (the article's spec list also says $4,699; devinci.com later listed $4,499). Weight size M. |
 | Propain Rage CF Highend | 2024 | carbon | $6,299 | none | 37.3 | none |  |
 | Nukeproof Dissent 297 | 2023 | alloy | $6,499 | none | 37.3 | none |  |
 | Pivot Phoenix Ride GX | 2026 | carbon | $7,899 | [pivotcycles.com](https://www.pivotcycles.com/en-us/bikes/phoenix) | 35.98 | [pivotcycles.com](https://www.pivotcycles.com/en-us/bikes/phoenix) | Pivot's price and complete weight, size S3. |
 | Pivot Phoenix Pro Saint | 2026 | carbon | $9,499 | [pivotcycles.com](https://www.pivotcycles.com/en-us/bikes/phoenix) | 35.36 | [pivotcycles.com](https://www.pivotcycles.com/en-us/bikes/phoenix) | Pivot's price and complete weight, size S3. |
-| Knolly Delirium Saint | 2025 | alloy | $8,099 | none | 38 | none |  |
+| Knolly Delirium Saint | 2025 | alloy | $8,099 | none | 38.0 | none |  |
 | Transition TR11 | 2026 | alloy | $6,599 | [transitionbikes.com](https://www.transitionbikes.com/Bikes_TR11.cfm) | 39.4 | [transitionbikes.com](https://www.transitionbikes.com/Bikes_TR11.cfm) | Maker's weight, size M. Year from a file name. |
 | Canyon Sender CFR Team | 2025 | carbon | $7,799 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-team/3655.html) | 39.5 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-team/3655.html) | List price; on sale at $6,999. |
 | Mondraker Summum R | 2026 | alloy | $6,499 | [mondraker.com](https://mondraker.com/us/en/summum-r-quasar-blue) | 42.1 | [mondraker.com](https://mondraker.com/us/en/summum-r-quasar-blue) | Year from a file name. |
 | Trek Session 8 | 2022 | alloy | $4,999 | [nsmb.com](https://nsmb.com/articles/new-2022-trek-session/) | 39.6 | [ambmag.com.au](https://www.ambmag.com.au/gallery/tested-2022-trek-session-8-567277/) | Launch price; weighed by a magazine, size R2, no pedals. |
-
-## Trail: records with a source
-
-17 of 19 records have no source and are not listed. They are unverified.
-
-| Bike | Year | Frame | Price (USD) | Price source | Weight (lb) | Weight source | Notes |
-|---|---|---|---|---|---|---|---|
-| YT Jeffsy Core 4 | 2023 | carbon | $5,499 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-jeffsy-core-4-first-ride-review) | 33.3 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-yt-industries-jeffsy-core-4/) | Claimed weight, size S. Mk III list price. |
-| Devinci Troy GX AXS (Gen 5) | 2025 | alloy | $5,549 | none | 35.4 | [devinci.com](https://www.devinci.com/en/stories/product-launch/troy-2025/) | Price is the launch price, seen in search results only. |
 
 ## Full Power: records with a source
 
