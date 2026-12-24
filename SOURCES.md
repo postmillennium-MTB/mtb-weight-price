@@ -28,25 +28,25 @@ A record of where the chart's figures come from and the decisions behind them. S
 
 ## Lite eMTB rebuild, 2026-12-24
 
-Result: 26 bikes (16 carbon, 10 alloy). Each extra $1,000 buys 0.91 lb (95% interval 0.53 to 1.29), p < 0.001, R² 0.50. Removing any one bike leaves the verdict unchanged. All 26 link a source for price and weight, and each figure was found on its page (after unit conversion and rounding).
+Result: 27 bikes (16 carbon, 11 alloy). Each extra $1,000 buys 0.95 lb (95% interval 0.58 to 1.32), p < 0.001, R² 0.53. Removing any one bike leaves the verdict unchanged. All 27 link a source for price and weight, and each figure was found on its page (after unit conversion and rounding).
 
 ### How much to trust it
 
 | Test | Bikes | lb per $1,000 | p |
 |---|---|---|---|
-| As on the chart | 26 | 0.91 | < 0.001 |
+| As on the chart | 27 | 0.95 | < 0.001 |
 | Before this update | 12 | 1.10 | < 0.001 |
-| Without the last three added (two Spectrals, Devinci NX) | 23 | 1.04 | < 0.001 |
+| Without the last four added (two Spectrals, Devinci NX, Rocky Mountain Alloy 30) | 23 | 1.04 | < 0.001 |
 | Only weights a source says were weighed or tested | 13 | 0.52 | 0.019 |
-| 2024 and newer | 21 | 0.55 | 0.025 |
+| 2024 and newer | 22 | 0.63 | 0.011 |
 | Carbon only | 16 | 0.71 | 0.007 |
-| Frame material held fixed | 26 | 0.63 | 0.006 |
-| Frame material and battery size held fixed | 26 | 0.49 | 0.022 |
+| Frame material held fixed | 27 | 0.65 | 0.004 |
+| Frame material and battery size held fixed | 27 | 0.49 | 0.019 |
 
-- **That price buys weight holds in every test. How much does not:** 0.49 to 0.91 lb per $1,000.
-- **Some narrower sets rest on single bikes.** In the weighed-only set, dropping the S-Works Levo SL ends significance; in 2024-and-newer, dropping the Mondraker or the Norco does.
+- **That price buys weight holds in every test. How much does not:** 0.49 to 0.95 lb per $1,000.
+- **Some narrower sets rest on single bikes.** In the weighed-only set, dropping the S-Works Levo SL ends significance; in 2024-and-newer, dropping the Mondraker does.
 - **Battery sizes** are as given in these records' sources. With material held fixed, carbon is 3.7 lb lighter and each extra 100 Wh adds 2.6 lb.
-- **Makers' claims steepen the line.** Thirteen bikes have a claimed or unstated weight. The dearest of them are very light.
+- **Makers' claims steepen the line.** Fourteen bikes have a claimed or unstated weight. The dearest of them are very light.
 - **Alloy spans $5,400 to $8,500** and none dearer, so its slope on its own means little.
 
 ### Calls made
@@ -86,9 +86,9 @@ The old Scott weight (34.4) was not on the page it linked, which says 15.5 kg, a
 - **Added (15, against the old set):** Devinci E-Troy Lite NX 12S, Canyon Spectral:ONfly CF 8 and CF CLLCTV, Specialized Turbo Levo SL Comp Alloy, Marin Rift Zone EL XR, YT Decoy SN 29 Core 4 and SN MX Core 4, Rocky Mountain Instinct Powerplay SL Carbon 70, Commencal T.E.M.P.O. Power Essential and Signature AXS, Commencal Meta Power SX 400 Essential and Signature AXS, Transition Relay PNW Alloy Eagle 90 and Carbon Eagle 90, and a second Heckler (the SL S).
 - **Two-build cap:** Specialized Turbo Levo SL Comp carbon ($8,000, 40.1 lb), YT Decoy SN Core 2 ($6,499) and Core 3 ($7,499), Santa Cruz Heckler SL R, Transition Relay PNW Carbon Eagle 90.
 - **Only a control-tire weight:** Pivot Shuttle SL Team XTR, Orbea Rise M-Team.
-- **No build with both a US price and a usable weight:** Canyon Neuron:ONfly CF LTD (not sold in the US at launch), Devinci E-Troy Lite GX and NX, Marin Rift Zone EL 1 and 2, Trek Fuel EXe 5, Orbea Rise LT M-Team and 2025 SL M-LTD, Ari Nebo Peak, Rocky Mountain's alloy builds.
+- **No build with both a US price and a usable weight:** Canyon Neuron:ONfly CF LTD (not sold in the US at launch), Devinci E-Troy Lite GX and NX, Marin Rift Zone EL 1 and 2, Trek Fuel EXe 5, Orbea Rise LT M-Team and 2025 SL M-LTD, Ari Nebo Peak, Rocky Mountain's alloy builds other than the Alloy 30.
 - **Weight includes pedals:** Rocky Mountain Carbon 90 (the Carbon 70 is used).
-- **About the AI reports:** all were used as leads only. A second report (2026-12-24) led to the Commencal, Relay and weighed Marin figures. insideevs.com, its source for the Heckler X0 price, refused reading, so a shop page is used. Perplexity verified one bike (Canyon CF 7), matching the chart. Copilot pointed to the two Spectral:ONfly builds (price only). It could not date the Neuron:ONfly CF 7; [BikeRadar's launch article](https://www.bikeradar.com/news/canyon-neurononfly), April 25, 2024, does. A third report led to the Devinci E-Troy Lite NX 12S and to BikeRadar as the source for the Scott (same figures). Its other leads changed nothing: a third Heckler build (cap), a Norco C1 140 and an Orbea M-Team with no usable weight. Figures it took from sites that refuse automated reading were not used.
+- **About the AI reports:** all were used as leads only. A second report (2026-12-24) led to the Commencal, Relay and weighed Marin figures. insideevs.com, its source for the Heckler X0 price, refused reading, so a shop page is used. Perplexity verified one bike (Canyon CF 7), matching the chart. Copilot pointed to the two Spectral:ONfly builds (price only). It could not date the Neuron:ONfly CF 7; [BikeRadar's launch article](https://www.bikeradar.com/news/canyon-neurononfly), April 25, 2024, does. A fourth, from ChatGPT, led to the Rocky Mountain Instinct Powerplay SL Alloy 30. A third report led to the Devinci E-Troy Lite NX 12S and to BikeRadar as the source for the Scott (same figures). Its other leads changed nothing: a third Heckler build (cap), a Norco C1 140 and an Orbea M-Team with no usable weight. Figures it took from sites that refuse automated reading were not used.
 
 ## Full Power rebuild, 2026-12-24
 
@@ -446,6 +446,7 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | YT Decoy SN 29 Core 4 | 2025 | carbon | $8,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/yt-decoy-sn-29-review) | 42.8 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/yt-decoy-sn-29-review) | 19.4 kg. 480 Wh. |
 | YT Decoy SN MX Core 4 | 2024 | carbon | $8,499 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/maxs-yt-decoy-sn-mx-core-4-long-term-review) | 45.4 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/maxs-yt-decoy-sn-mx-core-4-long-term-review) | 20.6 kg. 430 Wh. |
 | Rocky Mountain Instinct Powerplay SL Carbon 70 | 2025 | carbon | $9,700 | [nsmb.com](https://nsmb.com/articles/2025-rocky-mountain-instinct-powerplay-sl/) | 44.8 | [ebike-mtb.com](https://ebike-mtb.com/en/rocky-mountain-instinct-powerplay-sl-2025-test/) | Two pages: US price from NSMB, 20.3 kg (size L) from ebike-mtb.com's test. 65 Nm, 480 Wh. |
+| Rocky Mountain Instinct Powerplay SL Alloy 30 | 2025 | alloy | $5,499 | [bikes.com](https://bikes.com/products/instinct-pp-sl-a30-25) | 49.2 | [ebike-mtb.com](https://ebike-mtb.com/en/rocky-mountain-instinct-powerplay-sl-2025-test/) | Maker's regular price (on sale at $4,129). 22.3 kg, size L, from the model list in ebike-mtb.com's test; method not stated. 75 Nm (the review says 65). 480 Wh. |
 | Commencal T.E.M.P.O. Power Essential | 2025 | alloy | $5,400 | [commencal.com](https://www.commencal.com/us/en/bikes/e-bikes/trail/t.e.m.p.o.%20power/BT4TEMPWEUS1L.html?lang=en_US) | 45.0 | [commencal.com](https://www.commencal.com/us/en/bikes/e-bikes/trail/t.e.m.p.o.%20power/BT4TEMPWEUS1L.html?lang=en_US) | **Alloy.** Maker's figure, size S, no pedals. 400 Wh. |
 | Commencal T.E.M.P.O. Power Signature AXS | 2025 | alloy | $8,000 | [commencal.com](https://www.commencal.com/us/en/commencal-t-e-m-p-o-power-signature-high-performance-e-bike/BT4TEMPWSGUS1M.html?lang=en_US) | 44.75 | [commencal.com](https://www.commencal.com/us/en/commencal-t-e-m-p-o-power-signature-high-performance-e-bike/BT4TEMPWSGUS1M.html?lang=en_US) | **Alloy.** Maker's figure, size S, no pedals. 400 Wh. |
 | Commencal Meta Power SX 400 Essential | 2025 | alloy | $6,500 | [commencal.com](https://www.commencal.com/us/en/commencal-meta-power-sx-400-essential-glittery-black-usa/BT4MSXPWV5EUS1L.html?lang=en_US) | 48.5 | [commencal.com](https://www.commencal.com/us/en/commencal-meta-power-sx-400-essential-glittery-black-usa/BT4MSXPWV5EUS1L.html?lang=en_US) | **Alloy.** List price; on sale at $5,300. Maker's minimum weight, size S, no pedals. Bosch SX. |
