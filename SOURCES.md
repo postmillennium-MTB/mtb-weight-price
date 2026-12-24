@@ -13,7 +13,7 @@ A record of where the chart's figures come from and the decisions behind them. S
 
 **Trail added, 2026-12-24:** 53 more linked figures. 52 are on their page; the Ibis Ripmo price is a sum of two figures on its page. A link can change or die later.
 
-**Full Power rebuilt, 2026-12-24:** all 49 linked figures were found on their saved page, two only in a collapsed spec table (Santa Cruz Vala R and Aventon Current EXP weights).
+**Full Power rebuilt, 2026-12-24:** all 51 linked figures were found on their saved page, two only in a collapsed spec table (Santa Cruz Vala R and Aventon Current EXP weights).
 
 ## Judgement calls that apply to the whole chart
 
@@ -54,7 +54,7 @@ Result: 25 bikes (16 carbon, 9 alloy). Each extra $1,000 buys 0.93 lb (95% inter
 | Call | What was done | What it costs |
 |---|---|---|
 | What counts as lite | Full suspension, motor under 80 Nm. | Heavy 'light' bikes count: the alloy Relay is 49.9 lb. |
-| Cannondale Moterra SL 1 (85 Nm, 601 Wh) | **Taken out of Lite. Not yet added to Full Power; owner to decide.** It meets that rule. | Adding it takes Full Power from 0.51 lb (p = 0.042) to 0.49 lb (p = 0.072), which is not significant. Leaving it off both tabs keeps that verdict by dropping a bike that qualifies. |
+| Cannondale Moterra SL 1 (85 Nm, 601 Wh) | Moved from Lite to Full Power on the owner's instruction, 2026-12-24. | Full Power went from 0.51 lb (p = 0.042) to 0.49 lb (p = 0.072), not significant. |
 | Canyon Spectral:ONfly CF CLLCTV weight | Canyon's 19.5 kg (size M). road.cc weighed 20.02 kg but had fitted a heavier front tire. | A claim beside its weighed sibling, the CF 8 (18.7 kg, size L). |
 | Makers' claims | Used where no weigh-in was found. Commencal's are for size S without pedals. | They read light beside weighed size L bikes. |
 | Build could not be documented | Replaced by the build that could be (Canyon CFR LTD to CF 7; Devinci GX to GX AXS). | Some dots are cheaper or older than before. |
@@ -75,7 +75,7 @@ Result: 25 bikes (16 carbon, 9 alloy). Each extra $1,000 buys 0.93 lb (95% inter
 | Mondraker Neat RR SL | $12,500, 39.7 | $14,399, 40.3 |
 | Canyon Neuron:ONfly | CFR LTD, $9,000, 41.0 | CF 7, $5,499, 44.1 |
 | Norco Fluid VLT C1 | $9,500, 42.5 | C1 130, $11,499, 39.9 |
-| Cannondale Moterra SL 1 | $9,500, 44.0 | removed (85 Nm) |
+| Cannondale Moterra SL 1 | $9,500, 44.0 | moved to Full Power: $8,750, 43.4 |
 | Devinci E-Troy Lite | GX, $6,399, 46.5 | GX AXS, $7,999, 44.2 |
 | Trek Fuel EXe 8 GX AXS | $7,399, 44.3 | $7,399, 45.2 |
 
@@ -92,30 +92,30 @@ The old Scott weight (34.4) was not on the page it linked, which says 15.5 kg, a
 
 ## Full Power rebuild, 2026-12-24
 
-Result: 28 bikes (18 before, 10 added). Each extra $1,000 buys 0.51 lb (95% interval 0.02 to 1.01), p = 0.042, R² 0.15. **Treat this as unproven:** it is barely past the bar, dropping any one of nine bikes undoes it, and it disappears once frame material is held fixed.
+Result: 29 bikes (18 before, 11 added). Each extra $1,000 buys 0.49 lb (95% interval -0.05 to 1.02), p = 0.072, R² 0.12: **not significant.** It is close to the bar. Dropping the Moterra, the Propain Ekano (no source) or the Yeti LTe makes it read significant, and so does keeping only fully linked records. None of those is a reason to drop a bike.
 
 ### How much to trust it
 
 | Test | Bikes | lb per $1,000 | p |
 |---|---|---|---|
-| As on the chart | 28 | 0.51 | 0.042 |
+| As on the chart | 29 | 0.49 | 0.072 |
 | Before this update | 18 | -0.07 | 0.73 |
 | The same 18 re-sourced, nothing added | 18 | 0.35 | 0.27 |
-| Fully linked records only | 24 | 0.63 | 0.020 |
-| Without Outdoor Gear Lab's weights | 21 | 0.51 | 0.089 |
-| 2023 and newer | 25 | 0.58 | 0.036 |
-| Without the Giant (400 Wh battery) | 27 | 0.38 | 0.11 |
-| Frame material held fixed | 28 | 0.11 | 0.67 |
-| Carbon only | 19 | 0.16 | 0.60 |
+| Fully linked records only | 25 | 0.59 | 0.041 |
+| Without Outdoor Gear Lab's weights | 22 | 0.43 | 0.19 |
+| 2023 and newer | 26 | 0.56 | 0.058 |
+| Without the Giant (400 Wh battery) | 28 | 0.36 | 0.17 |
+| Frame material held fixed | 29 | 0.03 | 0.90 |
+| Carbon only | 20 | 0.06 | 0.85 |
 | Alloy only | 9 | -0.12 | 0.87 |
 
-**Battery size** (the 24 bikes where a page states it; not shown on the chart):
+**Battery size** (the 25 bikes where a page states it; not shown on the chart):
 
 | Model | lb per $1,000 | Extra 100 Wh adds | Carbon saves | R² |
 |---|---|---|---|---|
-| Price alone | 0.63 (p = 0.020) | | | 0.22 |
-| Price and battery | 0.60 (p = 0.023) | 1.1 lb (p = 0.12) | | 0.31 |
-| Price, battery and frame material | 0.13 (p = 0.58) | 1.4 lb (p = 0.017) | 5.9 lb (p = 0.002) | 0.58 |
+| Price alone | 0.59 (p = 0.041) | | | 0.17 |
+| Price and battery | 0.56 (p = 0.042) | 1.4 lb (p = 0.061) | | 0.29 |
+| Price, battery and frame material | 0.06 (p = 0.81) | 1.6 lb (p = 0.007) | 6.5 lb (p = 0.001) | 0.59 |
 
 - **The fair reading:** carbon bikes are lighter and dearer. Within one frame material, this set cannot show that price buys weight.
 - **The old flat line was partly bad data.** Re-sourcing the same 18 moved it from a slight rise to a slight fall.
@@ -124,7 +124,7 @@ Result: 28 bikes (18 before, 10 added). Each extra $1,000 buys 0.51 lb (95% inte
 
 | Call | What was done | What it costs |
 |---|---|---|
-| What counts as full power | Full suspension, motor of 80 Nm or more. No light eMTBs, hardtails or touring bikes. One case is open: the Cannondale Moterra SL 1 is off the Lite tab and not yet added here (see Lite eMTB above). | The Giant (85 Nm, 400 Wh) passes the rule and sits near the line. It carries much of the slope. |
+| What counts as full power | Full suspension, motor of 80 Nm or more. No light eMTBs, hardtails or touring bikes. The Cannondale Moterra SL 1 (85 Nm) was moved here from Lite on the owner's instruction. BikeRadar calls it mid-weight, with full-power torque. | The Giant (85 Nm, 400 Wh) passes the rule and sits near the line. It carries much of the slope. |
 | Records with no usable source | Rocky Mountain, Nukeproof and Propain are kept and marked unverified. | They count in the fit. The fully-linked row above leaves them out. |
 | Newer or older builds | Where the old figure had no source, the documented build replaced it, even when its year differs (Pivot 2023 to 2026; Devinci 2025 to 2023; Trek 2024 to 2022). | Some dots are not the newest model. |
 | Loam Wolf eMTB shootouts | Weights not used: control tires were fitted before weighing. | Fewer high-end comparisons. |
@@ -152,7 +152,7 @@ Unchanged: Norco Sight VLT CX C2, Whyte E-180 RSX, Rocky Mountain, Nukeproof, Pr
 
 ### Added, and left out
 
-- **Added (10):** Yeti LTe T4, Amflow PL and PX Carbon Pro, Specialized Turbo Levo 4 Comp, Santa Cruz Vala R, Marin Alpine Trail E2 and E XR, Commencal Meta Power SX Ride, Aventon Current EXP and ADV.
+- **Added (11):** Cannondale Moterra SL 1 (from Lite), Yeti LTe T4, Amflow PL and PX Carbon Pro, Specialized Turbo Levo 4 Comp, Santa Cruz Vala R, Marin Alpine Trail E2 and E XR, Commencal Meta Power SX Ride, Aventon Current EXP and ADV.
 - **How they were chosen:** by model and by what could be documented, at most two builds per model family.
 - **Reviews from before 2023:** YT Decoy 29 Core 4, Giant Full-E+ 2, Specialized Turbo Levo Comp Alloy.
 - **No US price found:** Atherton S.170E.2, Merida Lithos, Santa Cruz Bullit, Canyon Neuron:ON AL 9, Whyte Kado RSX.
@@ -391,6 +391,7 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Yeti 160E T1 | 2022 | carbon | $12,700 | [theloamwolf.com](https://theloamwolf.com/emtb/review-yeti-160e-t1/) | 52.4 | [theloamwolf.com](https://theloamwolf.com/emtb/review-yeti-160e-t1/) | 630 Wh. **Weight may include control tires:** the same 52.4 lb appears on the site's shootout page, which fitted Schwalbes. That page lists $13,000. Dropping this bike does not change the verdict. |
 | Orbea Wild M-LTD | 2025 | carbon | $11,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/orbea-wild-m-ltd-first-ride-review) | 47.8 | [bike-magazin.de](https://www.bike-magazin.de/en/enduro-bikes/orbea-wild-with-new-bosch-cx-motor-lighter-quieter-more-powerful-better-the-new-wild-in-review/) | Two pages: US price from a first ride, 21.7 kg (size L) from a German lab weigh-in. 600 Wh. |
 | Canyon Spectral:ON CFR | 2022 | carbon | $10,150 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/canyon-spectralon-cfr-review) | 48.2 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/electric-bikes/canyon-spectralon-cfr-review) | 21.87 kg, size L, no pedals. 900 Wh. |
+| Cannondale Moterra SL 1 | 2024 | carbon | $8,750 | [bikeradar.com](https://www.bikeradar.com/news/cannondale-moterra-2024) | 43.4 | [bikeradar.com](https://www.bikeradar.com/news/cannondale-moterra-2024) | Moved from Lite: 85 Nm. Claimed 19.7 kg. 601 Wh. BikeRadar calls it mid-weight. |
 | Giant Trance X Advanced E+ Elite 0 | 2024 | carbon | $13,500 | [giant-bicycles.com](https://www.giant-bicycles.com/us/trance-x-advanced-eplus-elite-0) | 42.4 | [giant-bicycles.com](https://www.giant-bicycles.com/us/trance-x-advanced-eplus-elite-0) | Giant's figure, 19.24 kg in size S. 400 Wh battery, 85 Nm. Lightest bike in the set. |
 | Pivot Shuttle LT Team XX | 2026 | carbon | $14,999 | [freehub.com](https://freehub.com/reviews/2026-pivot-shuttle-lt) | 52.0 | [freehub.com](https://freehub.com/reviews/2026-pivot-shuttle-lt) | Weight stated by Freehub. 800 Wh. BikeRadar's review calls it a 25 kg bike (55 lb). |
 | Rocky Mountain Altitude Powerplay C90 | 2024 | carbon | $12,700 | none | 52.9 | none | No current source. A review of an older generation gives $9,399 and 51.37 lb; the 2023 figures come from a shootout with control tires. |

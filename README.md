@@ -1,11 +1,11 @@
 # Weight vs. Price — MTB Scatterplot
 
-A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 155 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
+A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 156 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
 
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
 
-> **Check before citing.** 17 of 155 records have no source. XC links a source for every figure but one, Enduro for every figure but three, Trail for all but three bikes, Full Power for all but four and Lite eMTB for every figure; DH has had a partial pass. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
+> **Check before citing.** 17 of 156 records have no source. XC links a source for every figure but one, Enduro for every figure but three, Trail for all but three bikes, Full Power for all but four and Lite eMTB for every figure; DH has had a partial pass. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
 
 ## What it does
 
@@ -72,7 +72,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 | Trail | 31 | 21 | 10 |
 | Enduro | 31 | 23 | 8 |
 | DH | 23 | 13 | 10 |
-| Full Power | 28 | 19 | 9 |
+| Full Power | 29 | 20 | 9 |
 | Lite eMTB | 25 | 16 | 9 |
 
 The carbon-vs-alloy readout needs at least two of each, so it shows everywhere except XC. It compares averages across different models and price levels. It is not a like-for-like frame swap.
@@ -91,7 +91,7 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **DH says "significant" but is weak.** With frame material held fixed it is not (p = 0.13). It also fails on two disputed figures (YT Tues weight, Scott Gambler price) and on the 8 fully sourced bikes alone (p = 0.17).
 - **Enduro says "significant", and part of that is material mix.** It holds without any one bike, with fully linked records only (28 bikes, p = 0.001) and without the 2022 shootout bikes (p < 0.001). Among carbon bikes alone it does not (23 bikes, p = 0.13), nor with frame material held fixed (p = 0.095): all eight alloy bikes cost $6,200 or less and tend to be heavier.
 - **Trail holds, but not within one material.** With frame material held fixed $1,000 buys 0.35 lb (p = 0.032); among carbon bikes alone p = 0.062. Alloy prices run $1,799 to $6,200 and carbon $5,499 to $11,300, so they barely overlap.
-- **Full Power says "significant" but is unproven.** p = 0.042, and dropping any one of nine bikes undoes it. With frame material held fixed the price effect vanishes (0.11 lb, p = 0.67): pricier bikes are carbon, and carbon bikes are lighter. It also turns on one call: the 85 Nm Cannondale Moterra SL 1 is off the Lite tab; adding it here gives p = 0.072.
+- **Full Power is not significant, narrowly.** $1,000 buys 0.49 lb, p = 0.072. Leaving out the Cannondale Moterra, the Propain Ekano (no source) or the Yeti LTe would flip it, and on the 25 fully linked records alone it reads significant (0.59 lb, p = 0.041). With frame material held fixed the price effect vanishes (0.03 lb, p = 0.90): pricier bikes are carbon, and carbon bikes are lighter.
 - **Lite eMTB holds, but the size of the figure is soft.** $1,000 buys 0.93 lb on all 25 bikes and 0.52 lb on the 13 with a weighed or tested weight.
 - **Uncertainty is not shown.** The page gives "$1,000 buys X lb" with no range around X.
 - **Carbon vs. alloy compares price tiers,** not frames. At equal price, Trail alloy bikes are about 1.3 lb heavier than carbon, on too few bikes to establish.
@@ -105,7 +105,7 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 | Trail | 3 of 31 |
 | Enduro | 0 of 31 (three have one link) |
 | DH | 11 of 23 |
-| Full Power | 3 of 28 (one more has no price link) |
+| Full Power | 3 of 29 (one more has no price link) |
 | Lite eMTB | 0 of 25 |
 
 - **Prices not confirmed:** Santa Cruz Blur XX AXS RSV ($11,000), Scott Gambler 900 Tuned ($9,599, set by the owner), Devinci Troy launch price (search results only), Whyte E-180 RSX (no US price found), Canyon Strive CFR LTD ($8,000), Sunn Radical Finest ($6,800; no US price found).
@@ -120,7 +120,7 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **Weaker Lite sources:** several bikes pair two pages each; Commencal's claims are for size S without pedals; the Mondraker and Relay pages state no model year and the Levo SL Comp Alloy year is its review's date.
 - **Weaker Trail sources:** the Ripmo price adds a wheel upgrade to the list price; the Evil review gives two weights; the Genius ST article names no build level; several model years are inferred from review dates.
 - **Current XC prices:** the Canyon CF 9 is listed at $5,499 but on sale at $5,099; the CFR X0 AXS says "Coming soon".
-- **Age:** 94 of 155 bikes are 2022 to 2024 models.
+- **Age:** 95 of 156 bikes are 2022 to 2024 models.
 - **Not added for lack of a usable figure:** Norco, Antidote, Hope and Ancillotti (reasons in [REVIEW.md](REVIEW.md)).
 
 ### Layout, video and ease of use

@@ -12,8 +12,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 |---|---|---|---|---|
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
 | 2 | Half of DH records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
-| 3 | Full Power "significant" is a frame-material effect | Quoting it would overstate what money buys | Owner's call | 2 |
-| 4 | Cannondale Moterra SL 1 (85 Nm) is off the chart | Adding it to Full Power, where the rule puts it, turns that verdict to "not significant" | Owner's call | 2 |
+| 3 | Full Power's price trend is a frame-material effect | It reads "not significant", one bike can flip it, and it is flat within a material | Owner's call | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -43,7 +42,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | Trail | significant † | p = 0.062 | yes | holds with material fixed (p = 0.032), not within carbon |
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
 | DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
-| Full Power | significant (p = 0.042) | p = 0.60 | no: nine bikes can flip it | unproven, see 2 |
+| Full Power | not significant (p = 0.072) | p = 0.85 | no: three bikes can flip it | not proven, see 2 |
 | Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
 
 The tool warns when one bike decides a verdict. XC no longer triggers it.
@@ -54,7 +53,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | 0.02 to 1.01 | 0.53 to 1.33 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | -0.05 to 1.02 | 0.53 to 1.33 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -79,7 +78,6 @@ Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 3
 ### Lite eMTB rebuild, 2026-12-24
 
 Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
-- Cannondale Moterra SL 1: taken out of Lite because its motor is 85 Nm. Not yet added to Full Power; adding it takes that tab from p = 0.042 to p = 0.072.
 - $1,000 buys 0.93 lb, but 0.52 on the 13 bikes with a weighed or tested weight, and 0.52 with frame material and battery size held fixed.
 - Nine alloy bikes, none above $8,500.
 - The Mondraker and Relay pages state no model year; the Levo SL Comp Alloy year is its review's date.
@@ -88,10 +86,10 @@ Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
 ### Full Power rebuild, 2026-12-24
 
 Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
-- The verdict is fragile and disappears with frame material held fixed (0.11 lb per $1,000, p = 0.67).
+- Not significant (p = 0.072), but one bike can flip it: Moterra, Propain Ekano or Yeti LTe. Fully linked records alone read significant (p = 0.041). With frame material held fixed it is flat (0.03 lb per $1,000, p = 0.90).
 - Rocky Mountain C90, Nukeproof Megawatt and Propain Ekano have no source; Whyte has no US price.
 - Yeti weight may include control tires; the Pivot review gives two weights.
-- Battery size is not on the chart. With it and frame material held fixed, price adds almost nothing (0.13 lb, p = 0.58).
+- Battery size is not on the chart. With it and frame material held fixed, price adds almost nothing (0.06 lb, p = 0.81).
 
 ### Trail rebuild, 2026-12-24
 
