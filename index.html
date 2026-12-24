@@ -891,29 +891,63 @@ const DATA = {
     { name: "Specialized Chisel FS Comp",         year: 2025, price: 3400,  lbs: 28.4, mat: "alloy", priceSrc: "https://bikepacking.com/news/2025-specialized-chisel-launch/", lbsSrc: "https://mbr.co.uk/news/specialized-chisel-is-a-13kg-down-country-trail-bike-you-could-race-too-for-just-2000-439064" }
   ],
   "Trail": [
-    { name: "Scott Genius 900 Ultimate",           year: 2023, price: 11999, lbs: 28.4, mat: "carbon" },
-    { name: "Specialized Stumpjumper EVO S-Works", year: 2023, price: 10500, lbs: 29.5, mat: "carbon" },
-    { name: "Trek Fuel EX 9.9 XX AXS",             year: 2023, price: 10499, lbs: 30.2, mat: "carbon" },
-    { name: "Pivot Trail 429 Team XTR",            year: 2022, price: 9799,  lbs: 28.5, mat: "carbon" },
-    { name: "Yeti SB140 TLR T3",                   year: 2023, price: 9600,  lbs: 30.1, mat: "carbon" },
-    { name: "Orbea Occam M-LTD",                   year: 2023, price: 9599,  lbs: 28.2, mat: "carbon" },
-    { name: "Giant Trance X Adv Pro 29 0",         year: 2022, price: 8500,  lbs: 29.9, mat: "carbon" },
-    { name: "Santa Cruz Hightower CC X01",         year: 2023, price: 8499,  lbs: 30.8, mat: "carbon" },
-    { name: "Revel Rascal X0 Transmission",        year: 2023, price: 8499,  lbs: 30.5, mat: "carbon" },
-    { name: "Transition Smuggler Carbon XO AXS",   year: 2023, price: 8299,  lbs: 30.6, mat: "carbon" },
-    { name: "Evil The Offering LS X01",            year: 2023, price: 8299,  lbs: 31.5, mat: "carbon" },
-    { name: "Ibis Ripmo V2S XT",                   year: 2023, price: 6899,  lbs: 31.0, mat: "carbon" },
-    { name: "Canyon Spectral 29 CFR",              year: 2023, price: 6499,  lbs: 29.8, mat: "carbon" },
-    { name: "Commencal Meta TR V4 Signature",      year: 2023, price: 5800,  lbs: 33.1, mat: "alloy"  },
-    // Weight corrected 2026-12-23: 33.3 lb (15.1 kg) claimed, size S (theloamwolf.com Core 4 review).
-    // US$5,499 is the Mk III list price (bikeradar.com first ride, Oct 2023).
-    { name: "YT Jeffsy Core 4",                    year: 2023, price: 5499,  lbs: 33.3, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-jeffsy-core-4-first-ride-review", lbsSrc: "https://theloamwolf.com/reviews/bikes/review-yt-industries-jeffsy-core-4/" },
+    // Sourced 2026-12-24: replaces the 2023 S-Works Stumpjumper EVO ($10,500, 29.5 lb), which had no source.
+    // List price; the shop showed it on sale.
+    { name: "Specialized S-Works Stumpjumper 15 EVO", year: 2026, price: 11300, lbs: 30.7, mat: "carbon", priceSrc: "https://bicyclewarehouse.com/products/tumpjumper-15-s-works-di2-2026", lbsSrc: "https://bicyclewarehouse.com/products/tumpjumper-15-s-works-di2-2026" },
+    // Sourced 2026-12-24: replaces the Genius 900 Ultimate ($11,999, 28.4 lb), which had no source. The test
+    // names no build level.
+    { name: "Scott Genius ST",                        year: 2023, price: 11000, lbs: 30.1, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/" },
+    // Sourced 2026-12-24: replaces the 9.9 XX AXS ($10,499, 30.2 lb), which had no source.
+    { name: "Trek Fuel EX 9.9 XX1 AXS",               year: 2023, price: 10750, lbs: 31.9, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/" },
+    // Sourced 2026-12-24: was $9,600 and 30.1 lb. 14.1 kg is Yeti's figure for size XL.
+    { name: "Yeti SB140 TLR T3",                      year: 2023, price: 10200, lbs: 31.1, mat: "carbon", priceSrc: "https://enduro-mtb.com/en/yeti-sb140-tlr-t3-2023-review/", lbsSrc: "https://enduro-mtb.com/en/yeti-sb140-tlr-t3-2023-review/" },
+    { name: "Pivot Trail 429 Team XTR",               year: 2022, price: 9799,  lbs: 28.5, mat: "carbon" },
+    // Sourced 2026-12-24: replaces the CC X01 ($8,499, 30.8 lb), which had no source.
+    { name: "Santa Cruz Hightower C GX AXS Reserve",  year: 2023, price: 9799,  lbs: 32.4, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/" },
+    { name: "Orbea Occam M-LTD",                      year: 2023, price: 9599,  lbs: 28.2, mat: "carbon" },
+    // Sourced 2026-12-24: replaces the V2S XT ($6,899, 31.0 lb), which had no source. The bike weighed had the
+    // US$1,400 carbon wheel upgrade, so the price is US$7,799 plus that; US$7,799 alone does not match the weight.
+    { name: "Ibis Ripmo V3 GX AXS (carbon wheels)",   year: 2025, price: 9199,  lbs: 31.8, mat: "carbon", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/ibis-ripmo-v3-gx-axs", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/ibis-ripmo-v3-gx-axs" },
+    // Sourced 2026-12-24: replaces the LS X01 ($8,299, 31.5 lb), which had no source. 14.2 kg is from the
+    // spec box; the same review's text says 14.6 kg.
+    { name: "Evil The Offering LS X0 AXS",            year: 2025, price: 8999,  lbs: 31.3, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/evil-offering-ls-x0-axs-t-type-review", lbsSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/evil-offering-ls-x0-axs-t-type-review" },
+    // Sourced 2026-12-24: figures unchanged; year was 2022, but the review is of the 2021 launch bike.
+    { name: "Giant Trance X Adv Pro 29 0",            year: 2021, price: 8500,  lbs: 29.9, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/giant-trance-x-advanced-pro-29-0-review", lbsSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/giant-trance-x-advanced-pro-29-0-review" },
+    // Sourced 2026-12-24: was $8,299 and 30.6 lb. List price (the shop showed it on sale), size M.
+    { name: "Transition Smuggler Carbon XO AXS",      year: 2023, price: 8499,  lbs: 30.4, mat: "carbon", priceSrc: "https://www.evo.com/mountain/transition-smuggler-carbon-xo-axs-complete-bike", lbsSrc: "https://www.evo.com/mountain/transition-smuggler-carbon-xo-axs-complete-bike" },
+    { name: "Yeti SB140 LR T2",                       year: 2023, price: 7700,  lbs: 31.6, mat: "carbon", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/yeti-sb140-lr-t2-turq", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/yeti-sb140-lr-t2-turq" },
+    // Sourced 2026-12-24: replaces the 2023 X0 Transmission ($8,499, 30.5 lb), which had no source.
+    { name: "Revel Rascal X0",                        year: 2026, price: 7199,  lbs: 30.0, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/" },
+    // List price; the page showed it on sale.
+    { name: "Forbidden Druid 2",                      year: 2025, price: 7099,  lbs: 32.4, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/" },
+    { name: "Trek Top Fuel 9.8 GX AXS",               year: 2025, price: 6999,  lbs: 29.6, mat: "carbon", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/trek-top-fuel-9-8-gx-axs", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/trek-top-fuel-9-8-gx-axs" },
+    { name: "Norco Optic C2",                         year: 2024, price: 6999,  lbs: 33.1, mat: "carbon", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/norco-optic-c2", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/norco-optic-c2" },
+    // Sourced 2026-12-24: was $6,499 and 29.8 lb. Original price on Canyon's page; no model year stated.
+    { name: "Canyon Spectral 29 CFR",                 year: 2023, price: 6799,  lbs: 30.3, mat: "carbon", priceSrc: "https://www.canyon.com/en-us/mountain-bikes/trail-bikes/spectral/29/spectral-29-cfr/3358.html", lbsSrc: "https://www.canyon.com/en-us/mountain-bikes/trail-bikes/spectral/29/spectral-29-cfr/3358.html" },
+    { name: "Trek Fuel EX XT Di2",                    year: 2026, price: 6500,  lbs: 32.1, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/" },
+    // List price; the page showed it on sale.
+    { name: "Commencal Tempo LTD",                    year: 2026, price: 6200,  lbs: 31.1, mat: "alloy", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/" },
+    { name: "Santa Cruz Hightower 90",                year: 2025, price: 6099,  lbs: 34.1, mat: "carbon", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/santa-cruz-hightower-90", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/trail-mountain-bike/santa-cruz-hightower-90" },
+    // Sourced 2026-12-24: was $5,800 and 33.1 lb. List price (shown on sale), size S; no model year stated.
+    { name: "Commencal Meta TR V4 Signature",         year: 2023, price: 5600,  lbs: 33.5, mat: "alloy", priceSrc: "https://www.commencal.com/us/en/bikes/bikes/trail/meta%20tr%20v4/BT2MTRSG4.html?lang=en_US", lbsSrc: "https://www.commencal.com/us/en/bikes/bikes/trail/meta%20tr%20v4/BT2MTRSG4.html?lang=en_US" },
+    // List price; the page showed it on sale.
+    { name: "Cannondale Habit Carbon LT 1",           year: 2025, price: 5550,  lbs: 31.4, mat: "carbon", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/" },
     // Weight corrected 2026-12-23: 16.05 kg / 35.38 lb (devinci.com Troy launch page; 33.95 lb there is the
     // Troy ST). Price is the launch price; that page now says "starting at US$6,149".
-    { name: "Devinci Troy GX AXS (Gen 5)",         year: 2025, price: 5549,  lbs: 35.4, mat: "alloy", lbsSrc: "https://www.devinci.com/en/stories/product-launch/troy-2025/" },
-    { name: "Propain Tyee 6.1 AL Trail",           year: 2026, price: 3799,  lbs: 32.9, mat: "alloy"  },
-    { name: "Trek Top Fuel 8",                     year: 2023, price: 3999,  lbs: 32.8, mat: "alloy"  },
-    { name: "Marin Rift Zone 2",                   year: 2024, price: 2400,  lbs: 33.8, mat: "alloy"  }
+    { name: "Devinci Troy GX AXS (Gen 5)",            year: 2025, price: 5549,  lbs: 35.4, mat: "alloy", priceSrc: "https://freehub.com/reviews/devinci-troy", lbsSrc: "https://www.devinci.com/en/stories/product-launch/troy-2025/" },
+    // Weight corrected 2026-12-23: 33.3 lb (15.1 kg) claimed, size S (theloamwolf.com Core 4 review).
+    // US$5,499 is the Mk III list price (bikeradar.com first ride, Oct 2023).
+    { name: "YT Jeffsy Core 4",                       year: 2023, price: 5499,  lbs: 33.3, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-jeffsy-core-4-first-ride-review", lbsSrc: "https://theloamwolf.com/reviews/bikes/review-yt-industries-jeffsy-core-4/" },
+    // List price; the page showed it on sale.
+    { name: "Specialized Stumpjumper 15 Comp Alloy",  year: 2025, price: 4500,  lbs: 36.0, mat: "alloy", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/best-trail-bikes/" },
+    // Sourced 2026-12-24: was $3,999, 32.8 lb, 2023. This is the 2022 test bike.
+    { name: "Trek Top Fuel 8",                        year: 2022, price: 4000,  lbs: 32.6, mat: "alloy", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/trek-top-fuel-8", lbsSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/trek-top-fuel-8" },
+    { name: "Norco Fluid FS A1",                      year: 2023, price: 3999,  lbs: 33.8, mat: "alloy", priceSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/", lbsSrc: "https://www.outsideonline.com/outdoor-gear/bikes-and-biking/5-new-trail-mountain-bikes-2023-best/" },
+    { name: "Propain Tyee 6.1 AL Trail",              year: 2026, price: 3799,  lbs: 32.9, mat: "alloy"  },
+    // Sourced 2026-12-24: was $2,400 and 33.8 lb. 15.5 kg weighed, size L, from a German test of the 29er.
+    { name: "Marin Rift Zone 2",                      year: 2024, price: 2299,  lbs: 34.2, mat: "alloy", priceSrc: "https://theloamwolf.com/reviews/bikes/review-marin-rift-zone-2/", lbsSrc: "https://www.bike-magazin.de/en/trail-bikes/marin-rift-zone-2-29-budget-fun-shootout-test-winner-cheap-all-mountain-for-2529-euros/" },
+    { name: "Norco Fluid FS 4",                       year: 2023, price: 1899,  lbs: 36.1, mat: "alloy", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/norco-fluid-fs-4", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/norco-fluid-fs-4" },
+    { name: "Canyon Neuron 5",                        year: 2023, price: 1799,  lbs: 33.6, mat: "alloy", priceSrc: "https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/canyon-neuron-5", lbsSrc: "https://www.outdoorgearlab.com/reviews/biking/budget-mountain-bike/canyon-neuron-5" }
   ],
   "Enduro": [
     // Sourced 2026-12-23: was $11,299 and 34.4 lb. The shop page states no model year.
