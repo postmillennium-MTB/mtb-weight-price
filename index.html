@@ -15,6 +15,10 @@
   edit. To add a new material (titanium, steel, ...), see the comment on
   the MATERIALS config itself.
 
+  HOLLOW DOTS: a bike whose price or weight has no source link (or whose record
+  says unverified: true) is drawn as a ring and left out of every computed
+  figure. Search "HOLLOW DOTS".
+
   TABS: the six category tabs are generated straight from DATA's keys. The
   seventh, "All six", is a cross-category view (search "COMPARISON VIEW")
   that draws every category's fit line on one pair of axes with significance
@@ -658,7 +662,7 @@
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
-      <div class="table-note">Uncheck a bike to hide it from the chart (and the fit line) without deleting it. Weight steps 0.1 lb (0.05 kg) per click; price steps $50 (or the CHF equivalent) per click. Adjusted bikes are marked * on the chart and move in real time. &ldquo;Reset&rdquo; returns a value to the listed default. A site name under a price or weight links to a page that shows that figure; &ldquo;unverified&rdquo; means no such page has been confirmed.</div>
+      <div class="table-note">Uncheck a bike to hide it from the chart (and the fit line) without deleting it. Weight steps 0.1 lb (0.05 kg) per click; price steps $50 (or the CHF equivalent) per click. Adjusted bikes are marked * on the chart and move in real time. &ldquo;Reset&rdquo; returns a value to the listed default. A site name under a price or weight links to a page that shows that figure; &ldquo;unverified&rdquo; means no such page has been confirmed. Unverified bikes are drawn as hollow dots and are not counted in the fit line or averages.</div>
     </div>
   </div>
 
@@ -695,7 +699,7 @@
   </div>
 
   <footer>
-    Prices are approximate US list prices, at launch or current when recorded, not street prices; weights are manufacturer-claimed or magazine-tested for the listed build. Frame size, pedals and tubes differ between sources and are often not stated. A price or weight without a source link in the bike table is unverified, and corrections so far have been as large as 6.5 lb and $3,700 — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
+    Prices are approximate US list prices, at launch or current when recorded, not street prices; weights are manufacturer-claimed or magazine-tested for the listed build. Frame size, pedals and tubes differ between sources and are often not stated. A price or weight without a source link in the bike table is unverified, a bike with an unverified figure is drawn as a hollow dot and left out of the fit lines and averages, and corrections so far have been as large as 6.5 lb and $3,700 — the pattern is the point, not any single dot. CHF conversion uses <span id="rateNote">the latest available rate</span>, fetched from the European Central Bank via Frankfurter and cached locally for a few days — so it's current within a business day or so, not real-time. Frame material is the main frame construction; some "carbon" bikes use alloy rear triangles. Data snapshot: <span id="asOfNote"></span>. Bikes you add, weight/price tweaks, and checkbox states live only on this page load — refresh clears them. Your color scheme, units and currency are remembered on this device.
     <br>A <a href="https://www.postmillenniumrenaissance.com/" target="_top">Post Millennium Renaissance</a> tool.
   </footer>
 </div>
@@ -1041,7 +1045,9 @@ const DATA = {
     { name: "GT Fury Team",                      year: 2022, price: 6800,  lbs: 38.6, mat: "carbon" },
     // Price and weight set 2026-12-23 on the owner's instruction. 33.5 lb (15.2 kg): eurekabike.com 2022
     // listing (it gives EUR 9,599). US$9,599: incycle.com's regular price, read 2026-12-25; it states no year.
-    { name: "Scott Gambler 900 Tuned",           year: 2022, price: 9599,  lbs: 33.5, mat: "carbon", priceSrc: "https://www.incycle.com/products/scott-bike-gambler-900-tuned", lbsSrc: "https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022" },
+    // Hollow since 2026-12-24: the weight link is a database listing, not a maker, shop or
+    // review page. Delete "unverified: true" to count it again.
+    { name: "Scott Gambler 900 Tuned",           year: 2022, price: 9599,  lbs: 33.5, mat: "carbon", priceSrc: "https://www.incycle.com/products/scott-bike-gambler-900-tuned", lbsSrc: "https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022", unverified: true },
     { name: "Scott Gambler RC",                  year: 2026, price: 9300,  lbs: 37.1, mat: "carbon", priceSrc: "https://www.pedalpusherscyclery.com/product/scott-gambler-rc-1249550-1.htm", lbsSrc: "https://www.tradeinn.com/bikeinn/en/scott-gambler-rc-29-27.5-xo1-dh-short-cage-7s-2026-mtb-bike/142585025/p" },
     { name: "Mondraker Summum Carbon RR MX",     year: 2024, price: 9500,  lbs: 37.0, mat: "carbon" },
     // Price and year corrected 2026-12-23: US$4,999 at the April 2023 launch (bikeradar.com/news/
@@ -1173,11 +1179,12 @@ const COMPARE_LEDE =
   "Every category's fit line on one pair of axes. Each is the same least-squares fit the " +
   "dashed line draws on that category's own tab — recolored here so six can share a chart, and " +
   "drawn only across the price range that category's bikes actually cover. None of them is " +
-  "extrapolated past its own data, which is why the lines start and stop in different places.";
+  "extrapolated past its own data, which is why the lines start and stop in different places. " +
+  "Hollow dots are unverified bikes: shown, but not counted.";
 
 // Caption drawn inside the comparison chart itself, above the plot area.
 const COMPARE_CHART_CAPTION =
-  "Each dashed line spans only its own category's price range — none is extrapolated.";
+  "Each dashed line spans only its own category's price range. Hollow dots are unverified and not counted.";
 
 const COMPARE_NOTES = [
   { q: "Which way does a line lean?",
@@ -1209,6 +1216,9 @@ const COMPARE_NOTES = [
     a: "{nRange} bikes per category. One unusual bike can visibly swing a slope and move its p-value " +
        "across the threshold. Open that category's own tab and uncheck it in the table to watch the " +
        "line move." },
+  { q: "What the hollow dots are",
+    a: "Bikes whose price or weight has no good enough source. They stay on the chart and in each " +
+       "tab's table, but no line, p-value or average is worked out from them." },
   { q: "The other controls still feed this chart",
     a: "Unit, currency, the material filter and the per-bike checkboxes all apply here. R² and the " +
        "p-values do not change when you switch lbs↔kg or USD↔CHF — rescaling an axis can't create " +
@@ -1269,6 +1279,23 @@ function allBikesIn(category) {
  */
 function isUserBike(category, bike) {
   return userBikes[category].includes(bike);
+}
+
+/* ---------- HOLLOW DOTS (owner, 2026-12-24) ----------
+   An unverified bike is still drawn and listed, but left out of every figure
+   the page works out: fit lines, p-values and the carbon-vs-alloy averages.
+   Unverified means a price or weight with no source link, or a record marked
+   unverified: true (it has links, but one isn't good enough). A visitor's own
+   bike always counts (owner, 2026-12-22).
+   To apply this to some tabs only, list them here, e.g. ["DH"]. */
+const HOLLOW_CATEGORIES = Object.keys(DATA);
+const HOLLOW_R = 5;          // px, ring radius (a solid dot is 6)
+const HOLLOW_STROKE = 2.2;   // px, ring thickness
+const HOLLOW_NOTE = "Unverified, not counted in the fit";
+
+function isUnverified(category, bike) {
+  if (!HOLLOW_CATEGORIES.includes(category) || isUserBike(category, bike)) return false;
+  return !bike.priceSrc || !bike.lbsSrc || !!bike.unverified;
 }
 
 /* =====================================================
@@ -1428,7 +1455,8 @@ function renderMatStats() {
   const [matA, matB] = matKeys;
   // Compare across the full category (ignoring the material filter), but respect
   // checkboxes and any user weight/price adjustments.
-  const live = allBikesIn(state.category).filter(b => !getBikeSession(b).off);
+  const live = allBikesIn(state.category)
+    .filter(b => !getBikeSession(b).off && !isUnverified(state.category, b));
   const carb = live.filter(b => b.mat === matA);
   const allo = live.filter(b => b.mat === matB);
   if (carb.length < 2 || allo.length < 2) {
@@ -1808,9 +1836,12 @@ function renderInner() {
       adj: sess.adj,
       priceAdj: sess.priceAdj,
       user: isUserBike(state.category, b),
+      hollow: isUnverified(state.category, b),
       ...displayXY(b)
     };
   });
+  const counted = pts.filter(p => !p.hollow);   // what every figure below is worked out from
+  const hollowCount = pts.length - counted.length;
 
   // Nothing to plot (e.g. an alloy filter with no alloy bikes in this category)
   if (pts.length === 0) {
@@ -1841,12 +1872,13 @@ function renderInner() {
   drawAxesAndGrid(M, X, Y, xMin, xMax, yMin, yMax);
 
   // fit line. Bikes the visitor adds are fitted too, on purpose (owner's call).
-  const fitLo = Math.min(...xs), fitHi = Math.max(...xs);
+  // Unverified (hollow) bikes are not.
+  const fitLo = Math.min(...counted.map(p => p.x)), fitHi = Math.max(...counted.map(p => p.x));
   const stats = document.getElementById("fitStats");
   stats.textContent = "";
   let fitReg = null;   // kept so the hover tooltip can say how far each bike sits from the line
   if (state.fit) {
-    const reg = linReg(pts);
+    const reg = linReg(counted);
     fitReg = reg;
     if (reg) {
       // Drawn only across the plotted price range, like the All-six lines.
@@ -1881,10 +1913,10 @@ function renderInner() {
         stats.innerHTML = "Fit slope is flat or positive here \u2014 price isn't buying weight savings in this dataset. " +
           r2Html(reg.r2) + sigNote;
       }
-      const fragile = fragilitySentence(pts);
+      const fragile = fragilitySentence(counted);
       if (fragile) stats.innerHTML += "<br><span class=\"fragile\">\u26A0 " + fragile.replace(/</g, "&lt;") + "</span>";
     } else {
-      stats.textContent = "Need at least 3 bikes for a fit line.";
+      stats.textContent = "Need at least 3 " + (hollowCount ? "verified " : "") + "bikes for a fit line.";
     }
   }
 
@@ -1896,11 +1928,13 @@ function renderInner() {
   const ptEls = pts.map(() => ({ dot: null, label: null, leader: null }));
   pts.forEach((p, i) => {
     const desc = p.name + " ('" + String(p.year).slice(-2) + ")" + ((p.adj || p.priceAdj) ? " [adjusted]" : "") +
-                 " \u2014 " + fmtMoney(p.x) + ", " + fmtW(p.y) + " " + unitLabel();
-    const c = svgEl("circle", {
-      cx: X(p.x), cy: Y(p.y), r: 6, fill: p.user ? userC : pointC,
-      stroke: cssVar("--panel"), "stroke-width": 1.5, class: "pt", role: "img", "aria-label": desc
-    });
+                 " \u2014 " + fmtMoney(p.x) + ", " + fmtW(p.y) + " " + unitLabel() +
+                 (p.hollow ? ". " + HOLLOW_NOTE : "");
+    // Hollow = a ring; the shape carries the meaning, not the color.
+    const look = p.hollow
+      ? { r: HOLLOW_R, fill: cssVar("--panel"), stroke: pointC, "stroke-width": HOLLOW_STROKE }
+      : { r: 6, fill: p.user ? userC : pointC, stroke: cssVar("--panel"), "stroke-width": 1.5 };
+    const c = svgEl("circle", Object.assign({ cx: X(p.x), cy: Y(p.y), class: "pt", role: "img", "aria-label": desc }, look));
     svg.appendChild(c);
     ptEls[i].dot = c;
     p._i = i;
@@ -1924,11 +1958,21 @@ function renderInner() {
     return {
       name: p.name + " ('" + String(p.year).slice(-2) + ")" + ((p.adj || p.priceAdj) ? " *" : ""),
       detail: (MATERIALS[p.mat]?.label ?? "\u2014") + " \u00b7 " + fmtMoney(p.x) + " \u00b7 " + fmtW(p.y) + " " + unitLabel(),
-      fit: fitLine
+      fit: [fitLine, p.hollow ? HOLLOW_NOTE : ""].filter(Boolean).join(". ")
     };
   });
   pointEls = ptEls;
   pointBikes = bikes;   // same order as pts
+
+  // Legend for the rings, inside the SVG so that PNG and SVG exports carry it.
+  let legendBox = null;
+  if (hollowCount) {
+    svg.appendChild(svgEl("circle", { cx: M.left + 6, cy: 10, r: HOLLOW_R - 1, fill: "none", stroke: pointC, "stroke-width": HOLLOW_STROKE }));
+    const key = svgEl("text", { x: M.left + 16, y: 14, "font-size": 12, fill: mutedC });
+    key.textContent = "Hollow = unverified, not in the fit (" + hollowCount + ")";
+    svg.appendChild(key);
+    legendBox = { x: M.left, y: 0, w: 16 + (key.getComputedTextLength() || 240), h: 18 };
+  }
 
   /* ---- label placement with collision avoidance ---- */
   // Phone layout: no room for 15-20 names, so names come from the tap tooltip instead.
@@ -1940,7 +1984,7 @@ function renderInner() {
     return;
   }
   const FS = LABEL_FS;
-  const placed = [];                   // placed label boxes
+  const placed = legendBox ? [legendBox] : [];   // placed label boxes; the legend keeps names off itself
   const pointBoxes = pts.map(p => ({ x: X(p.x) - 8, y: Y(p.y) - 8, w: 16, h: 16 }));
   // Shared area of two boxes; 0 when they don't touch.
   const overlapArea = (a, b) =>
@@ -2051,6 +2095,7 @@ const CMP_HEADLINE_FS = 11;     // gutter label line 3: the headline number
 const CMP_KEY_W = 10;           // color bar before each gutter name
 const CMP_LINE_W = 3;           // fit-line stroke; thicker than the scatter view's 2.5 because here the lines are the whole content
 const CMP_DOT_R = 2.6;          // faint context dots behind the lines
+const CMP_HOLLOW_OPACITY = .7;   // rings are thin, so they need more ink than the solid dots to be seen
 const CMP_DOT_OPACITY = .28;    // low enough that ~100 dots never compete with 6 lines
 
 /**
@@ -2060,10 +2105,12 @@ const CMP_DOT_OPACITY = .28;    // low enough that ~100 dots never compete with 
  * @returns {{cat:string, pts:{x:number,y:number}[], reg:object|null, color:string}}
  */
 function buildCategoryFit(cat) {
-  const pts = allBikesIn(cat)
+  const all = allBikesIn(cat)
     .filter(b => !getBikeSession(b).off && matchesMat(b))
-    .map(b => ({ ...displayXY(b), name: b.name }));
-  return { cat, pts, reg: linReg(pts), color: cssVar(CATEGORY_COLORS[cat]) };
+    .map(b => ({ ...displayXY(b), name: b.name, hollow: isUnverified(cat, b) }));
+  const pts = all.filter(p => !p.hollow);       // counted
+  const hollow = all.filter(p => p.hollow);     // drawn only
+  return { cat, pts, hollow, reg: linReg(pts), color: cssVar(CATEGORY_COLORS[cat]) };
 }
 
 /**
@@ -2138,7 +2185,7 @@ function renderCompare() {
   const stats = document.getElementById("fitStats");
   document.getElementById("matStats").textContent = "";
 
-  const fits = Object.keys(DATA).map(cat => buildCategoryFit(cat)).filter(f => f.pts.length > 0);
+  const fits = Object.keys(DATA).map(cat => buildCategoryFit(cat)).filter(f => f.pts.length + f.hollow.length > 0);
 
   if (fits.length === 0) {
     const msg = svgEl("text", { x: W / 2, y: H / 2, "text-anchor": "middle", "font-size": 16, fill: cssVar("--muted") });
@@ -2157,7 +2204,7 @@ function renderCompare() {
   // the frame edge would misrepresent it.
   const xsAll = [], ysAll = [];
   for (const f of fits) {
-    for (const p of f.pts) { xsAll.push(p.x); ysAll.push(p.y); }
+    for (const p of f.pts.concat(f.hollow)) { xsAll.push(p.x); ysAll.push(p.y); }
     if (f.reg) {
       const lo = Math.min(...f.pts.map(p => p.x)), hi = Math.max(...f.pts.map(p => p.x));
       ysAll.push(f.reg.slope * lo + f.reg.intercept, f.reg.slope * hi + f.reg.intercept);
@@ -2187,12 +2234,16 @@ function renderCompare() {
     for (const p of f.pts) {
       svg.appendChild(svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: CMP_DOT_R, fill: f.color, opacity: CMP_DOT_OPACITY }));
     }
+    for (const p of f.hollow) {
+      svg.appendChild(svgEl("circle", { cx: X(p.x), cy: Y(p.y), r: CMP_DOT_R, fill: "none", stroke: f.color, "stroke-width": 1, opacity: CMP_HOLLOW_OPACITY }));
+    }
   }
 
   // Fit lines, collecting where each one ends so its label can point back at it.
   const labels = [];
   for (const f of fits) {
-    const xLo = Math.min(...f.pts.map(p => p.x)), xHi = Math.max(...f.pts.map(p => p.x));
+    const basis = f.reg ? f.pts : f.pts.concat(f.hollow);   // no line: aim the label at whatever is drawn
+    const xLo = Math.min(...basis.map(p => p.x)), xHi = Math.max(...basis.map(p => p.x));
     let endX, endY;
     if (f.reg) {
       const yLo = f.reg.slope * xLo + f.reg.intercept;
@@ -2212,7 +2263,7 @@ function renderCompare() {
     } else {
       // No line to point at, so aim the label at the middle of the few points there are.
       endX = X((xLo + xHi) / 2);
-      endY = Y(f.pts.reduce((sum, p) => sum + p.y, 0) / f.pts.length);
+      endY = Y(basis.reduce((sum, p) => sum + p.y, 0) / basis.length);
     }
     labels.push({ f, endX, endY });
   }
@@ -2355,7 +2406,7 @@ function renderCompareSummary(fits) {
       return td;
     };
 
-    cell(String(f.pts.length), "num");
+    cell(String(f.pts.length) + (f.hollow.length ? " (+" + f.hollow.length + " hollow)" : ""), "num");
 
     if (!reg) {
       cell("—", "num", "A fit needs at least 3 bikes.");
@@ -2588,6 +2639,12 @@ function renderTable() {
 
     const tdName = document.createElement("td");
     tdName.textContent = b.name + (isUserBike(state.category, b) ? " (yours)" : "");
+    if (isUnverified(state.category, b)) {
+      const tag = document.createElement("span");
+      tag.className = "src";
+      tag.textContent = "hollow: not in fit";
+      tdName.appendChild(tag);
+    }
     tr.appendChild(tdName);
 
     const tdMat = document.createElement("td");
@@ -3351,7 +3408,7 @@ function csvField(v) {
 function saveCsv() {
   try {
     const cats = state.category === COMPARE_ID ? Object.keys(DATA) : [state.category];
-    const rows = [["category", "model", "frame", "model_year", "price_usd", "weight_lbs", "adjusted", "user_added", "on_chart", "price_source", "weight_source"]];
+    const rows = [["category", "model", "frame", "model_year", "price_usd", "weight_lbs", "adjusted", "user_added", "on_chart", "price_source", "weight_source", "counted_in_fit"]];
     for (const cat of cats) {
       for (const b of allBikesIn(cat)) {
         const s = getBikeSession(b);
@@ -3361,7 +3418,8 @@ function saveCsv() {
           (s.adj || s.priceAdj) ? "yes" : "no", isUserBike(cat, b) ? "yes" : "no",
           (!s.off && matchesMat(b)) ? "yes" : "no",
           // A link backs the listed figure only, not one the visitor changed.
-          s.priceAdj ? "" : (b.priceSrc || ""), s.adj ? "" : (b.lbsSrc || "")
+          s.priceAdj ? "" : (b.priceSrc || ""), s.adj ? "" : (b.lbsSrc || ""),
+          (!s.off && matchesMat(b) && !isUnverified(cat, b)) ? "yes" : "no"
         ]);
       }
     }
@@ -3526,9 +3584,12 @@ function renderVideo(animate) {
 
   // every bike the filter allows; "on" ones are on the line, the rest are ghosts
   const all = allBikesIn(cat).filter(matchesMat).map(b => ({
-    bike: b, name: b.name, off: getBikeSession(b).off, user: isUserBike(cat, b), ...displayXY(b)
+    bike: b, name: b.name, off: getBikeSession(b).off, user: isUserBike(cat, b),
+    hollow: isUnverified(cat, b), ...displayXY(b)
   }));
-  const on = all.filter(p => !p.off), off = all.filter(p => p.off);
+  const counted = all.filter(p => !p.hollow);
+  const on = counted.filter(p => !p.off), off = all.filter(p => p.off);
+  const unverified = all.filter(p => p.hollow && !p.off).length;
   const reg = linReg(on);
 
   const title = vidText(videoStage, VID_PLOT.x, 108, 64, ink,
@@ -3539,6 +3600,7 @@ function renderVideo(animate) {
   // subtitle: says plainly when this is not the published set
   const notes = [on.length + " " + VIDEO_NAMES[cat] + "s" +
     (state.material !== "all" ? ", " + MATERIALS[state.material].label.toLowerCase() + " frames only" : "")];
+  if (unverified) notes.push(unverified + " unverified shown hollow, not counted");
   if (off.length) notes.push("removed: " + (off.length <= 2 ? off.map(p => p.name).join(", ") : off.length + " bikes"));
   const added = on.filter(p => p.user).length;
   const adjusted = on.filter(p => { const t = getBikeSession(p.bike); return !p.user && (t.adj || t.priceAdj); }).length;
@@ -3584,11 +3646,11 @@ function renderVideo(animate) {
     const lo = Math.min(...pts.map(p => p.x)), hi = Math.max(...pts.map(p => p.x));
     return [X(lo), Y(r.slope * lo + r.intercept), X(hi), Y(r.slope * hi + r.intercept)];
   };
-  const before = off.length ? linReg(all) : null;
+  const before = off.some(p => !p.hollow) ? linReg(counted) : null;
   let fitNode = null, coords = null;
   if (videoStep >= VID_STEPS.line) {
     if (before) {
-      const g = lineFor(before, all);
+      const g = lineFor(before, counted);
       videoStage.appendChild(svgEl("line", { x1: g[0], y1: g[1], x2: g[2], y2: g[3], stroke: muted,
         "stroke-width": 5, "stroke-dasharray": "3 13", "stroke-linecap": "round", opacity: .8 }));
     }
@@ -3607,6 +3669,8 @@ function renderVideo(animate) {
       const named = videoNamed.has(p.bike);
       const c = svgEl("circle", p.off
         ? { cx: X(p.x), cy: Y(p.y), r: VID_DOT_R, fill: "none", stroke: ink, "stroke-width": 4, "stroke-dasharray": "6 6" }
+        : p.hollow
+        ? { cx: X(p.x), cy: Y(p.y), r: VID_DOT_R - 2, fill: panel, stroke: named ? fitC : pointC, "stroke-width": named ? 7 : 4 }
         : { cx: X(p.x), cy: Y(p.y), r: named ? VID_DOT_R + 4 : VID_DOT_R, fill: named ? fitC : p.user ? userC : pointC,
             stroke: named ? ink : panel, "stroke-width": named ? 4 : 3 });
       videoStage.appendChild(c);
@@ -3621,6 +3685,7 @@ function renderVideo(animate) {
         const d = p.y - (reg.slope * p.x + reg.intercept);
         detail += "  \u00B7  " + Math.abs(d).toFixed(1) + " " + unitLabel() + (d < 0 ? " lighter" : " heavier") + " than typical";
       }
+      if (p.hollow) detail += "  \u00B7  unverified";
       const halo = { stroke: panel, "stroke-width": 8, "paint-order": "stroke" };
       const a = vidText(videoStage, 0, 0, VID_LABEL_FS, ink, short, Object.assign({ "font-weight": 800 }, halo));
       const b = vidText(videoStage, 0, 0, VID_LABEL_FS - 6, muted, detail, halo);

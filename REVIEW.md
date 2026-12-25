@@ -4,15 +4,15 @@ Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and th
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and 6 of DH's 24 bikes have no source. Deal with both before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and 8 of DH's 24 bikes are unverified. Deal with both before citing the tool in an article.
 
 ## Fix first
 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
-| 2 | Half of DH records unchecked | DH reads "not significant", one bike decides that, and 11 bikes have no source | Owner's call, then medium | 2 |
-| 3 | Full Power's price trend is a frame-material effect | It reads "not significant", one bike can flip it, and it is flat within a material | Owner's call | 2 |
+| 2 | A third of DH records unverified | 8 of 24 are hollow and not counted, so DH rests on 16 bikes | Medium | 2 |
+| 3 | Full Power's price trend is a frame-material effect | It reads "significant" only barely (p = 0.042), any one of 9 bikes can flip it, and it is near flat within a material | Owner's call | 2 |
 
 ## 1. Statistics and conclusions
 
@@ -39,10 +39,10 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | Category | Page says | Carbon bikes only | Verdict survives dropping any one bike | Read |
 |---|---|---|---|---|
 | XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
-| Trail | significant † | p = 0.062 | yes | holds with material fixed (p = 0.032), not within carbon |
-| Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
-| DH | not significant (p = 0.39) | p = 0.89 | no: the S-Works Demo 11 decides it | not proven, see DH update in 2 |
-| Full Power | not significant (p = 0.077) | p = 0.79 | no: two bikes can flip it | not proven, see 2 |
+| Trail | significant † | p = 0.16 | yes | holds overall, not with material fixed (p = 0.083) |
+| Enduro | significant † | p = 0.13 | yes | holds overall, not within carbon |
+| DH | not significant (p = 0.75) | p = 0.49 | yes | no detectable relationship, see DH update in 2 |
+| Full Power | significant (p = 0.042) | p = 0.79 | no: any one of 9 bikes flips it | not proven, see 2 |
 | Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
 
 The tool warns when one bike decides a verdict. XC no longer triggers it.
@@ -53,7 +53,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.29 to 0.69 | 0.32 to 0.72 | 0.17 to 0.63 | -0.35 to 0.86 | -0.06 to 1.02 | 0.54 to 1.26 |
+| 0.29 to 0.69 | 0.26 to 0.67 | 0.20 to 0.71 | -0.68 to 0.92 | 0.02 to 1.11 | 0.54 to 1.26 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -74,7 +74,7 @@ Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VL
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
 Removed 2026-12-25: Pivot Phoenix 29 Team (owner's call; no source and no such build found).
-Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (Incycle's page, read 2026-12-25, shows $9,599.99 with no model year). This record decided the DH verdict until the S-Works Demo 11 was added on 2026-12-25.
+Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (Incycle's page, read 2026-12-25, shows $9,599.99 with no model year). This record decided the DH verdict until the S-Works Demo 11 was added on 2026-12-25. Drawn hollow and not counted since 2026-12-24 (`unverified: true`), because the weight link is a database listing.
 
 ### Lite eMTB rebuild, 2026-12-24
 
@@ -87,14 +87,14 @@ Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
 ### Full Power rebuild, 2026-12-24
 
 Sources, judgement calls and stress tests are in [SOURCES.md](SOURCES.md). Open:
-- Not significant (p = 0.077), but one bike can flip it: Moterra or Propain Ekano. Fully linked records alone read significant (p = 0.042). With frame material held fixed it is flat (0.04 lb per $1,000, p = 0.89).
+- Significant only barely (p = 0.042) since the two half-sourced bikes went hollow; dropping any one of 9 bikes undoes it. With frame material held fixed it is near flat (0.13 lb per $1,000, p = 0.64).
 - Propain Ekano's weight and Whyte's US price have no source.
 - Yeti weight may include control tires; the Pivot review gives two weights.
 - Battery size is not on the chart. With it and frame material held fixed, price adds almost nothing (0.03 lb, p = 0.89).
 
 ### Trail rebuild, 2026-12-24
 
-Sources, judgement calls and sensitivity are in [SOURCES.md](SOURCES.md). Open: Pivot Trail 429, Orbea Occam and Propain Tyee have no source; the set lacks cheap carbon and dear alloy bikes.
+Sources, judgement calls and sensitivity are in [SOURCES.md](SOURCES.md). Open: Pivot Trail 429, Orbea Occam and Propain Tyee have no source and are hollow; the set lacks cheap carbon and dear alloy bikes.
 
 ### XC rebuild, 2026-12-23
 
@@ -155,6 +155,8 @@ The other four categories have not had a pass.
 The S-Works Demo 11 and Scott Gambler RC were added and the YT Tues Core 4 weight changed to BikeRadar's weigh-in. DH now reads not significant (0.22 lb, p = 0.33, 25 bikes). The tests and calls are in [SOURCES.md](SOURCES.md). The table above this heading is the earlier state.
 
 Later the same day six records were checked against pages (V10, Session 9, Sender CFR, Glory Advanced, Demo Race, Gambler 900 Tuned). DH then read 0.27 lb, p = 0.31. With the Pivot Phoenix 29 Team also removed it is 24 bikes, 0.25 lb, p = 0.39, with 6 records unsourced. See "DH source update" in [SOURCES.md](SOURCES.md).
+
+On 2026-12-24 unverified bikes became hollow dots that are not counted. DH now reads 0.12 lb, p = 0.75, on 16 of 24 bikes. See "Hollow dots" in [SOURCES.md](SOURCES.md).
 
 ### Enduro pass, 2026-12-23
 
@@ -244,6 +246,6 @@ Video mode, the step reveal and "break the verdict" (click a dot twice) are buil
 
 1. **"Where is my bike?"** card, shareable by link.
 2. **Guess first:** the viewer guesses the figure before the line appears.
-3. **Relatable units:** Trail's 0.52 lb is about 8 oz, under half a full large water bottle.
+3. **Relatable units:** Trail's 0.46 lb is about 7 oz, under half a full large water bottle.
 4. **Search box** to highlight a bike or brand.
 5. **Lightest-for-the-money ranking.** Wait for section 2: it names brands on unverified data.
