@@ -1,11 +1,11 @@
 # Weight vs. Price — MTB Scatterplot
 
-A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 162 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
+A single-file HTML widget for [Post Millennium Renaissance](https://www.postmillenniumrenaissance.com/). It plots 168 mountain bikes by price and weight in six categories and fits a line to each, to show what a lighter bike costs.
 
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
 
-> **Check before citing.** 14 of 162 records have no source. XC links a source for every figure but one, Enduro for every figure but three, Trail for all but three bikes, Full Power for all but two and Lite eMTB for every figure; DH has had a partial pass. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
+> **Check before citing.** 14 of 168 records have no source. XC links a source for every figure, Enduro for every figure but three, Trail for all but three bikes, Full Power for all but two and Lite eMTB for every figure; DH has had a partial pass. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
 
 ## What it does
 
@@ -68,7 +68,7 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 
 | Category | Bikes | Carbon | Alloy |
 |---|---|---|---|
-| XC | 17 | 16 | 1 |
+| XC | 23 | 22 | 1 |
 | Trail | 31 | 21 | 10 |
 | Enduro | 31 | 23 | 8 |
 | DH | 25 | 15 | 10 |
@@ -85,9 +85,9 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 
 ### What not to claim
 
-- **XC is not a straight line.** Below $8,000, $1,000 buys 0.99 lb (7 bikes). At $8,000 and up it buys 0.05 lb (10 bikes). The split was chosen after seeing the chart.
-- **XC leans on the cheap end.** Without the three cheapest bikes the figure drops from 0.56 to 0.33 lb (p = 0.027).
-- **XC has pairs from one model family,** which are not independent. With one build per family the trend holds: 0.40 to 0.61 lb (12 bikes). DH has three builds of one bike (Pivot Phoenix), one of which (29 Team) may not exist.
+- **XC is not a straight line.** Below $8,000, $1,000 buys 1.10 lb (10 bikes). At $8,000 and up it buys 0.12 lb (13 bikes). The split was chosen after seeing the chart.
+- **XC leans on the cheap end.** Without the three cheapest bikes the figure drops from 0.49 to 0.34 lb (p = 0.007). Among 2026 and 2027 bikes alone it is 0.25 lb, p = 0.15 (11 bikes).
+- **XC has pairs from one model family,** which are not independent. With one build per family the trend holds: 0.30 to 0.76 lb (14 bikes). DH has three builds of one bike (Pivot Phoenix), one of which (29 Team) may not exist.
 - **DH is not significant.** $1,000 buys 0.22 lb, p = 0.33. One bike decides it: without the Specialized S-Works Demo 11 ($11,000, 42.1 lb) it reads 0.50 lb, p = 0.023. With frame material held fixed it is flat (-0.02 lb, p = 0.95), and 11 of its 25 bikes have no source.
 - **Enduro says "significant", and part of that is material mix.** It holds without any one bike, with fully linked records only (28 bikes, p = 0.001) and without the 2022 shootout bikes (p < 0.001). Among carbon bikes alone it does not (23 bikes, p = 0.13), nor with frame material held fixed (p = 0.095): all eight alloy bikes cost $6,200 or less and tend to be heavier.
 - **Trail holds, but not within one material.** With frame material held fixed $1,000 buys 0.35 lb (p = 0.032); among carbon bikes alone p = 0.062. Alloy prices run $1,799 to $6,200 and carbon $5,499 to $11,300, so they barely overlap.
@@ -101,7 +101,7 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 
 | Category | Bikes with no source link |
 |---|---|
-| XC | 0 of 17 (one price still unlinked) |
+| XC | 0 of 23 |
 | Trail | 3 of 31 |
 | Enduro | 0 of 31 (three have one link) |
 | DH | 11 of 25 |
@@ -120,7 +120,7 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **Weaker Lite sources:** several bikes pair two pages each; Commencal's claims are for size S without pedals; the Mondraker and Relay pages state no model year and the Levo SL Comp Alloy year is its review's date.
 - **Weaker Trail sources:** the Ripmo price adds a wheel upgrade to the list price; the Evil review gives two weights; the Genius ST article names no build level; several model years are inferred from review dates.
 - **Current XC prices:** the Canyon CF 9 is listed at $5,499 but on sale at $5,099; the CFR X0 AXS says "Coming soon".
-- **Age:** 96 of 162 bikes are 2022 to 2024 models.
+- **Age:** 95 of 168 bikes are 2022 to 2024 models.
 - **Not added for lack of a usable figure:** Norco, Antidote, Hope and Ancillotti (reasons in [REVIEW.md](REVIEW.md)).
 
 ### Layout, video and ease of use
