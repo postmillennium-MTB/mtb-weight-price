@@ -26,6 +26,31 @@ A record of where the chart's figures come from and the decisions behind them. S
 | Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro, Trail and both eMTB categories. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
 | Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
 
+## DH source update, 2026-12-25
+
+Six DH records were checked against pages read on 2026-12-25; a Grok report supplied some of the leads. Result: 25 bikes (15 carbon, 10 alloy). Each extra $1,000 buys 0.27 lb (95% interval -0.27 to 0.80), p = 0.31: **still not significant.** It was 0.22 lb, p = 0.33. DH records with no source link fell from 11 to 7.
+
+| Bike | Was | Now | Source and call |
+|---|---|---|---|
+| Santa Cruz V10 DH X01 | 2023, $10,300, 37.5 lb, no source | 2027, $8,899, 35.6 lb | evo's page for the V10 8 CC DH X01, size M weight. Same model and kit level, newer year. |
+| Trek Session 9 X01 | 2023, $8,000, 37.8 lb, no source | 2022, $6,999, 36.6 lb | The Loam Wolf review, size R2; it does not say the bike was weighed. An older year, used because it is documented. Vital MTB, which refuses automated reading, reportedly gives 39 lb. |
+| Canyon Sender CFR | 2024, $7,000, 36.8 lb, no source | Sender CFR CLLCTV, 2027, $7,799, 41.0 lb | Canyon US, size M. A newer, different design. MBR gives 37.2 lb for the 2024 bike but only a pound price. |
+| Giant Glory Advanced 2024 | $7,200, 37.9 lb, no source | $8,400, 36.2 lb | Giant US: list price and claimed weight, size S/M. |
+| Specialized Demo Race 2023 | 38.3 lb, unconfirmed | 37.3 lb | BIKE magazine: 16.9 kg without pedals, size S3, listed with the maker's data. Price unchanged. |
+| Scott Gambler 900 Tuned 2022 | $9,599, no price link | Same values, price link added | Incycle shows a regular price of $9,599.99, sold out, with no model year. |
+
+| Test | Bikes | lb per $1,000 | p |
+|---|---|---|---|
+| As on the chart | 25 | 0.27 | 0.31 |
+| Without the Demo 11 (then hangs on the Gambler 900 Tuned) | 24 | 0.58 | 0.024 |
+| Demo 11 at Specialized's claimed 19 kg | 25 | 0.28 | 0.29 |
+| Records with both figures linked | 17 | 0.32 | 0.41 |
+| Frame material held fixed | 25 | 0.06 | 0.86 |
+| Carbon only | 15 | -0.01 | 0.98 |
+| Alloy only | 10 | 0.31 | 0.60 |
+
+- **Still no source (7):** Pivot Phoenix 29 Team, Norco Aurum HSP C1, GT Fury Team, Mondraker Summum Carbon RR MX, Propain Rage CF Highend, Nukeproof Dissent 297, Knolly Delirium Saint. The Intense M1 Pro still lacks a weight link.
+
 ## XC update, 2026-12-25
 
 Result: 23 bikes (22 carbon, 1 alloy). Each extra $1,000 buys 0.49 lb (95% interval 0.29 to 0.69), p < 0.001, R² 0.55. Removing any one bike leaves the verdict unchanged. It was 0.56 lb on 17 bikes. Every XC figure now has a source link.
@@ -431,19 +456,19 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 
 | Bike | Year | Frame | Price (USD) | Price source | Weight (lb) | Weight source | Notes |
 |---|---|---|---|---|---|---|---|
-| Santa Cruz V10 DH X01 | 2023 | carbon | $10,300 | none | 37.5 | none |  |
-| Trek Session 9 X01 | 2023 | alloy | $8,000 | none | 37.8 | none |  |
-| Specialized Demo Race | 2023 | alloy | $7,100 | [incycle.com](https://www.incycle.com/products/2023-specialized-demo-race) | 38.3 | none | Shop price $7,099.99. Weight unconfirmed. |
+| Santa Cruz V10 DH X01 | 2027 | carbon | $8,899 | [evo.com](https://www.evo.com/mountain-completes/santa-cruz-v10-8-cc-dh-x01-complete-bike) | 35.6 | [evo.com](https://www.evo.com/mountain-completes/santa-cruz-v10-8-cc-dh-x01-complete-bike) | Shop page: list price and size M weight, mixed wheels, for the 2027 V10 8 CC DH X01. |
+| Trek Session 9 X01 | 2022 | alloy | $6,999 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-trek-session-9-x01-2022/) | 36.6 | [theloamwolf.com](https://theloamwolf.com/reviews/bikes/review-trek-session-9-x01-2022/) | Price and size R2 weight from The Loam Wolf's review of the 2022 bike. |
+| Specialized Demo Race | 2023 | alloy | $7,100 | [incycle.com](https://www.incycle.com/products/2023-specialized-demo-race) | 37.3 | [bike-magazin.de](https://www.bike-magazin.de/fahrraeder/mountainbike/downhill-bikes-freeride-bikes/specialized-demo-race-im-test-loic-brunis-weltmeister-bike/) | Shop price $7,099.99. 16.9 kg without pedals, size S3, from BIKE's test; it sits in the maker-data block, so it may be a claim. |
 | Specialized S-Works Demo 11 | 2026 | carbon | $11,000 | [theloamwolf.com](https://theloamwolf.com/news/specialized-launches-s-works-demo-11/) | 42.1 | [enduro-mtb.com](https://enduro-mtb.com/en/specialized-s-works-demo-11-review/) | Launch price from The Loam Wolf. 19.1 kg, size S5, from E-MOUNTAINBIKE's review, which does not say outright that it weighed it; Specialized claims about 19 kg in size S4. **This bike decides the DH verdict.** |
 | Commencal Supreme DH V5 Signature | 2025 | alloy | $7,400 | [commencal.com](https://www.commencal.com/us/en/bikes/bikes/downhill/supreme%20dh%20v5/BT3SUPV5SG1M.html) | 39.9 | [commencal.com](https://www.commencal.com/us/en/bikes/bikes/downhill/supreme%20dh%20v5/BT3SUPV5SG1M.html) | Size S, no pedals. Year from the page's file name. |
-| Canyon Sender CFR | 2024 | carbon | $7,000 | none | 36.8 | none |  |
+| Canyon Sender CFR CLLCTV | 2027 | carbon | $7,799 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-cllctv/4447.html) | 41.0 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-cllctv/4447.html) | Maker's price and size M weight. Model year from the page's product data. |
 | YT Tues Core 4 | 2024 | carbon | $5,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-tues-core-4-review) | 36.7 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-tues-core-4-review) | Price and weight from BikeRadar's review: weighed 16.63 kg, size L, no pedals. YT claims 16.1 kg for its smallest size. |
-| Giant Glory Advanced | 2024 | carbon | $7,200 | none | 37.9 | none |  |
+| Giant Glory Advanced | 2024 | carbon | $8,400 | [giant-bicycles.com](https://www.giant-bicycles.com/us/glory-advanced-2024) | 36.2 | [giant-bicycles.com](https://www.giant-bicycles.com/us/glory-advanced-2024) | Maker's list price and claimed weight, size S/M. |
 | Pivot Phoenix 29 Team | 2023 | carbon | $11,000 | none | 36.9 | none |  |
 | Intense M1 Pro | 2024 | alloy | $7,499 | [gohuckyourself.com](https://www.gohuckyourself.com/product/intense-cycles-m1-pro-alloy-15750.htm) | 38.5 | none | Weight unconfirmed (41.2 lb reported by Pinkbike, not readable here). |
 | Norco Aurum HSP C1 | 2023 | carbon | $9,000 | none | 38.8 | none |  |
 | GT Fury Team | 2022 | carbon | $6,800 | none | 38.6 | none |  |
-| Scott Gambler 900 Tuned | 2022 | carbon | $9,599 | none | 33.5 | [eurekabike.com](https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022) | **Set on the site owner's instruction.** $9,599 not confirmed on a readable page; the weight link is a database-type listing. |
+| Scott Gambler 900 Tuned | 2022 | carbon | $9,599 | [incycle.com](https://www.incycle.com/products/scott-bike-gambler-900-tuned) | 33.5 | [eurekabike.com](https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022) | **Set on the site owner's instruction.** $9,599 matches Incycle's regular price of $9,599.99 (sold out, no model year stated). The weight link is a database-type listing. |
 | Scott Gambler RC | 2026 | carbon | $9,300 | [pedalpusherscyclery.com](https://www.pedalpusherscyclery.com/product/scott-gambler-rc-1249550-1.htm) | 37.1 | [tradeinn.com](https://www.tradeinn.com/bikeinn/en/scott-gambler-rc-29-27.5-xo1-dh-short-cage-7s-2026-mtb-bike/142585025/p) | Two shop pages: Pedal Pushers' list price of $9,299.99 (on closeout at $6,999) and Tradeinn's 16.84 kg for the 2026 build, method and size not stated. |
 | Mondraker Summum Carbon RR MX | 2024 | carbon | $9,500 | none | 37.0 | none |  |
 | Devinci Chainsaw DH | 2023 | alloy | $4,999 | [bikeradar.com](https://www.bikeradar.com/news/devinci-chainsaw-steve-smith/) | 38.3 | [devinci.com](https://www.devinci.com/en/bikes/mountain/chainsaw-dh-black-fuzzy/) | April 2023 launch price (the article's spec list also says $4,699; devinci.com later listed $4,499). Weight size M. |
