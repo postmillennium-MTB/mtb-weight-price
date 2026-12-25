@@ -11,7 +11,7 @@ The code is well built and the statistics functions are correct. The risk is in 
 | # | Problem | Why it matters | Size of fix | Section |
 |---|---|---|---|---|
 | 1 | XC trend is not a straight line | One "$1,000 buys" figure overstates what money does above $8,000 | Owner's call | 1.1 |
-| 2 | Half of DH records unchecked | DH's "significant" depends on disputed figures and on frame material | Owner's call, then medium | 2 |
+| 2 | Half of DH records unchecked | DH reads "not significant", one bike decides that, and 11 bikes have no source | Owner's call, then medium | 2 |
 | 3 | Full Power's price trend is a frame-material effect | It reads "not significant", one bike can flip it, and it is flat within a material | Owner's call | 2 |
 
 ## 1. Statistics and conclusions
@@ -41,7 +41,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
 | Trail | significant † | p = 0.062 | yes | holds with material fixed (p = 0.032), not within carbon |
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
-| DH | significant (p = 0.015) | p = 0.20 | yes | weak, see DH pass in 2 |
+| DH | not significant (p = 0.33) | p = 0.76 | no: the S-Works Demo 11 decides it | not proven, see DH update in 2 |
 | Full Power | not significant (p = 0.077) | p = 0.79 | no: two bikes can flip it | not proven, see 2 |
 | Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
 
@@ -53,7 +53,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | 0.11 to 0.97 | -0.06 to 1.02 | 0.58 to 1.32 |
+| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | -0.24 to 0.69 | -0.06 to 1.02 | 0.58 to 1.32 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -73,7 +73,7 @@ Records can carry `priceSrc` and `lbsSrc` links (added 2026-12-23); the bike tab
 Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VLT CX C2, Whyte E-180 RSX, Trek Slash.
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
-Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decides the DH verdict.
+Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decided the DH verdict until the S-Works Demo 11 was added on 2026-12-25.
 
 ### Lite eMTB rebuild, 2026-12-24
 
@@ -145,6 +145,10 @@ Result: 23 bikes, $1,000 buys 0.54 lb (95% interval 0.11 to 0.97), p = 0.015, R�
 
 The other four categories have not had a pass.
 
+### DH update, 2026-12-25
+
+The S-Works Demo 11 and Scott Gambler RC were added and the YT Tues Core 4 weight changed to BikeRadar's weigh-in. DH now reads not significant (0.22 lb, p = 0.33, 25 bikes). The tests and calls are in [SOURCES.md](SOURCES.md). The table above this heading is the earlier state.
+
 ### Enduro pass, 2026-12-23
 
 What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md). Still open: the trend does not hold among carbon bikes alone (23 bikes, p = 0.13) or with frame material held fixed (p = 0.095), and the Canyon Strive price, Sunn Radical Finest price and Giant Reign Pro 0 weight are unconfirmed.
@@ -152,7 +156,7 @@ What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md
 ### Still unconfirmed
 
 - Price: Canyon Strive US$8,000; Sunn Radical Finest US$6,800; Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
-- Weight: Giant Reign Advanced Pro 0 (34.8 lb); YT Tues Core 4 (38.1 lb; YT shows 35.4 and 36.8); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
+- Weight: Giant Reign Advanced Pro 0 (34.8 lb); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
 - Enduro: whether the 2022 Loam Wolf shootout weighed seven bikes on stock tires.
 - DH records in doubt: Nukeproof Dissent 297 (alloy or carbon), Norco Aurum HSP C1 (year), Mondraker Summum Carbon RR MX (2024 build may be 29er only), Pivot Phoenix 29 Team (no such build found), GT Fury Team (price).
 - Whole record or frame material: Nukeproof Megawatt and Dissent.
@@ -163,7 +167,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 96 of 158 records are 2022–2024 models. A refresh is due.
+- 96 of 160 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
