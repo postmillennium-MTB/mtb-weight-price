@@ -23,12 +23,12 @@ A record of where the chart's figures come from and the decisions behind them. S
 | Which weight | XC: the maker's stated weight where readable. DH, Enduro, Trail and both eMTB categories: a maker's claim or a magazine weigh-in. Where the Sunn had both, the weigh-in; for the S-Works Epic 8, the claim. | Claims can run light (Sunn: 34.8 lb stated, 36.6 weighed), and sizes and pedals differ. Not like-for-like. |
 | Units | kg × 2.20462, rounded to 0.1 lb. | None material. |
 | Model year | As stated; otherwise inferred and noted. | Years are approximate. Prices are not adjusted for inflation or tariffs (2020 to 2026). |
-| Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro, Trail and both eMTB categories. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
+| Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family. | Where only one build of a model is documented, that build sets its dot. |
 | Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
 
 ## DH source update, 2026-12-25
 
-Six DH records were checked against pages read on 2026-12-25; a Grok report supplied some of the leads. Result: 25 bikes (15 carbon, 10 alloy). Each extra $1,000 buys 0.27 lb (95% interval -0.27 to 0.80), p = 0.31: **still not significant.** It was 0.22 lb, p = 0.33. DH records with no source link fell from 11 to 7.
+Six DH records were checked against pages read on 2026-12-25 (a Grok report supplied some of the leads) and one was removed. Result: 24 bikes (14 carbon, 10 alloy). Each extra $1,000 buys 0.25 lb (95% interval -0.35 to 0.86), p = 0.39: **still not significant.** It was 0.22 lb, p = 0.33, on 25 bikes. DH records with no source link fell from 11 to 6.
 
 | Bike | Was | Now | Source and call |
 |---|---|---|---|
@@ -38,18 +38,20 @@ Six DH records were checked against pages read on 2026-12-25; a Grok report supp
 | Giant Glory Advanced 2024 | $7,200, 37.9 lb, no source | $8,400, 36.2 lb | Giant US: list price and claimed weight, size S/M. |
 | Specialized Demo Race 2023 | 38.3 lb, unconfirmed | 37.3 lb | BIKE magazine: 16.9 kg without pedals, size S3, listed with the maker's data. Price unchanged. |
 | Scott Gambler 900 Tuned 2022 | $9,599, no price link | Same values, price link added | Incycle shows a regular price of $9,599.99, sold out, with no model year. |
+| Pivot Phoenix 29 Team 2023 | $11,000, 36.9 lb, no source | Removed | Owner's call: no such build found. The two 2026 Phoenix builds stay. |
 
 | Test | Bikes | lb per $1,000 | p |
 |---|---|---|---|
-| As on the chart | 25 | 0.27 | 0.31 |
-| Without the Demo 11 (then hangs on the Gambler 900 Tuned) | 24 | 0.58 | 0.024 |
-| Demo 11 at Specialized's claimed 19 kg | 25 | 0.28 | 0.29 |
+| As on the chart | 24 | 0.25 | 0.39 |
+| Without the Demo 11 (then hangs on single bikes, such as the Gambler 900 Tuned) | 23 | 0.67 | 0.024 |
+| Demo 11 at Specialized's claimed 19 kg | 24 | 0.27 | 0.36 |
 | Records with both figures linked | 17 | 0.32 | 0.41 |
-| Frame material held fixed | 25 | 0.06 | 0.86 |
-| Carbon only | 15 | -0.01 | 0.98 |
+| Without the six unsourced records | 18 | 0.32 | 0.40 |
+| Frame material held fixed | 24 | 0.03 | 0.93 |
+| Carbon only | 14 | -0.07 | 0.89 |
 | Alloy only | 10 | 0.31 | 0.60 |
 
-- **Still no source (7):** Pivot Phoenix 29 Team, Norco Aurum HSP C1, GT Fury Team, Mondraker Summum Carbon RR MX, Propain Rage CF Highend, Nukeproof Dissent 297, Knolly Delirium Saint. The Intense M1 Pro still lacks a weight link.
+- **Still no source, still on the chart (6):** Norco Aurum HSP C1, GT Fury Team, Mondraker Summum Carbon RR MX, Propain Rage CF Highend, Nukeproof Dissent 297, Knolly Delirium Saint. The Intense M1 Pro still lacks a weight link.
 
 ## XC update, 2026-12-25
 
@@ -464,7 +466,6 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Canyon Sender CFR CLLCTV | 2027 | carbon | $7,799 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-cllctv/4447.html) | 41.0 | [canyon.com](https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-cllctv/4447.html) | Maker's price and size M weight. Model year from the page's product data. |
 | YT Tues Core 4 | 2024 | carbon | $5,999 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-tues-core-4-review) | 36.7 | [bikeradar.com](https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-tues-core-4-review) | Price and weight from BikeRadar's review: weighed 16.63 kg, size L, no pedals. YT claims 16.1 kg for its smallest size. |
 | Giant Glory Advanced | 2024 | carbon | $8,400 | [giant-bicycles.com](https://www.giant-bicycles.com/us/glory-advanced-2024) | 36.2 | [giant-bicycles.com](https://www.giant-bicycles.com/us/glory-advanced-2024) | Maker's list price and claimed weight, size S/M. |
-| Pivot Phoenix 29 Team | 2023 | carbon | $11,000 | none | 36.9 | none |  |
 | Intense M1 Pro | 2024 | alloy | $7,499 | [gohuckyourself.com](https://www.gohuckyourself.com/product/intense-cycles-m1-pro-alloy-15750.htm) | 38.5 | none | Weight unconfirmed (41.2 lb reported by Pinkbike, not readable here). |
 | Norco Aurum HSP C1 | 2023 | carbon | $9,000 | none | 38.8 | none |  |
 | GT Fury Team | 2022 | carbon | $6,800 | none | 38.6 | none |  |
