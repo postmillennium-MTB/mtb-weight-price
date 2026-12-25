@@ -26,6 +26,20 @@ A record of where the chart's figures come from and the decisions behind them. S
 | Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro, Trail and both eMTB categories. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
 | Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
 
+## Lite eMTB update, 2026-12-25
+
+Result: 29 bikes (18 carbon, 11 alloy). Each extra $1,000 buys 0.90 lb (95% interval 0.54 to 1.26), p < 0.001, R² 0.50. Removing any one bike leaves the verdict unchanged. It was 0.95 lb on 27 bikes. With frame material and battery size held fixed it is 0.53 lb, p = 0.006.
+
+| Call | What was done | What it costs |
+|---|---|---|
+| Which two Yeti MTe builds | The two 2027 builds (90 Factory, X0 AXS), newest model year first. Both have the 580 Wh battery. | The lightest build is left out. |
+| The two 2026 builds | Not added: 90 Performance ($8,865, 44.3 lb) and XX AXS ($13,800, 38.67 lb, 290 Wh). Using them instead gives 0.96 lb, p < 0.001. | They are still on sale at Yeti. |
+| Model year | From the product names in Yeti's page data. The visible page states none. | Harder to check by eye. |
+| Price | Today's list price, not flagged as a sale. The MTe launched in 2025 at [$9,850 to $14,300](https://www.bikeradar.com/news/yeti-mte-tq-hpr60) with older builds. | These two builds have no launch price to compare. |
+
+- **Canyon Spectral:ONfly CF 8:** unchanged. Canyon shows the same $5,999 list price (on sale at $3,599) and claims 41.67 lb; the chart keeps the weighed 41.2 lb.
+- **About the Grok report:** used as a lead only. Its four Yeti prices and weights matched Yeti's page, but it dated all four builds 2026.
+
 ## Lite eMTB rebuild, 2026-12-24
 
 Result: 27 bikes (16 carbon, 11 alloy). Each extra $1,000 buys 0.95 lb (95% interval 0.58 to 1.32), p < 0.001, R² 0.53. Removing any one bike leaves the verdict unchanged. All 27 link a source for price and weight, and each figure was found on its page (after unit conversion and rounding).
@@ -480,3 +494,5 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Commencal Meta Power SX 400 Signature AXS | 2025 | alloy | $8,500 | [commencal.com](https://www.commencal.com/us/en/ebike-enduro-commencal-meta-power-sx-400-signature-glittery-white-us/BT4MSXPWV5SGUS1M.html?lang=en_US) | 48.3 | [commencal.com](https://www.commencal.com/us/en/ebike-enduro-commencal-meta-power-sx-400-signature-glittery-white-us/BT4MSXPWV5SGUS1M.html?lang=en_US) | **Alloy.** List price; on sale at $7,400. Maker's minimum weight, size S, no pedals. Bosch SX. |
 | Transition Relay PNW Alloy Eagle 90 | 2025 | alloy | $7,899 | [transitionbikes.com](https://www.transitionbikes.com/Bikes/Relay) | 49.9 | [transitionbikes.com](https://www.transitionbikes.com/Bikes/Relay) | **Alloy.** List price; on sale at $4,999. Maker's weight, size MD, with battery. No model year stated. 430 Wh. |
 | Transition Relay Carbon Eagle 90 | 2025 | carbon | $9,199 | [transitionbikes.com](https://www.transitionbikes.com/Bikes/Relay) | 43.1 | [transitionbikes.com](https://www.transitionbikes.com/Bikes/Relay) | List price; on sale at $5,999. Maker's weight, size MD, with battery. No model year stated. 430 Wh. |
+| Yeti MTe 90 Factory | 2027 | carbon | $10,400 | [yeticycles.com](https://yeticycles.com/en-us/bikes/mte/kits) | 44.31 | [yeticycles.com](https://yeticycles.com/en-us/bikes/mte/kits) | Maker's list price and claimed weight; size and pedals not stated. 580 Wh. The Loam Wolf got 46 lb on its test tires. |
+| Yeti MTe X0 AXS | 2027 | carbon | $12,600 | [yeticycles.com](https://yeticycles.com/en-us/bikes/mte/kits) | 43.17 | [yeticycles.com](https://yeticycles.com/en-us/bikes/mte/kits) | Maker's list price and claimed weight; size and pedals not stated. 580 Wh. |
