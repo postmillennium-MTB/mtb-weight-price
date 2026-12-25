@@ -24,7 +24,20 @@ A record of where the chart's figures come from and the decisions behind them. S
 | Units | kg × 2.20462, rounded to 0.1 lb. | None material. |
 | Model year | As stated; otherwise inferred and noted. | Years are approximate. Prices are not adjusted for inflation or tariffs (2020 to 2026). |
 | Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family. | Where only one build of a model is documented, that build sets its dot. |
-| Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
+| Missing figure | The record stays, the figure shows as unverified in the bike table, and the bike is drawn hollow (since 2026-12-24). | It is visible but counts toward nothing, so a category rests on fewer bikes. |
+
+## Hollow dots, 2026-12-24
+
+On the owner's instruction, unverified bikes are drawn as hollow dots and left out of every computed figure. 16 bikes: those missing a price or weight link, plus the Scott Gambler 900 Tuned, whose weight link is a database listing (`unverified: true`). Sections below that quote figures with these bikes counted describe the earlier state.
+
+| Category | Before | After |
+|---|---|---|
+| Trail | 31 bikes, 0.52 lb, p < 0.001 | 28 bikes, 0.46 lb, p < 0.001 |
+| Enduro | 31 bikes, 0.40 lb, p = 0.002 | 28 bikes, 0.46 lb, p = 0.001 |
+| DH | 24 bikes, 0.25 lb, p = 0.39 | 16 bikes, 0.12 lb, p = 0.75 |
+| Full Power | 29 bikes, 0.48 lb, p = 0.077 | 27 bikes, 0.57 lb, p = 0.042 (dropping any one of 9 bikes undoes it) |
+
+XC and Lite eMTB have no hollow bikes.
 
 ## DH source update, 2026-12-25
 
@@ -188,7 +201,7 @@ Result: 29 bikes (18 before, 11 added). Each extra $1,000 buys 0.48 lb (95% inte
 | Call | What was done | What it costs |
 |---|---|---|
 | What counts as full power | Full suspension, motor of 80 Nm or more. No light eMTBs, hardtails or touring bikes. The Cannondale Moterra SL 1 (85 Nm) was moved here from Lite on the owner's instruction. BikeRadar calls it mid-weight, with full-power torque. | The Giant (85 Nm, 400 Wh) passes the rule and sits near the line. It carries much of the slope. |
-| Records missing one source | Propain Ekano has none for its weight and Whyte none for its US price. Both are kept. | They count in the fit. The fully-linked row above leaves them out. |
+| Records missing one source | Propain Ekano has none for its weight and Whyte none for its US price. Both are kept. | Drawn hollow and not counted since 2026-12-24. |
 | Nukeproof | The alloy Megawatt Elite could not be documented. The 2024 Megawatt Carbon RS replaces it. | A $7,500 alloy bike became a $10,899 carbon one. |
 | Rocky Mountain | Price and weight from the maker's international store, in US dollars. A 2023 US review gives the same $11,399 for the previous year's build. | Not a US-only page. |
 | Propain weight | 48.7 lb stays, unsourced. Gemini relayed 22.1 kg from a third site quoting Propain; not used, because Propain's own site refuses automated reading. | One weight is unchecked. |

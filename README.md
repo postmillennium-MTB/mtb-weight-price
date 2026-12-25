@@ -5,17 +5,18 @@ A single-file HTML widget for [Post Millennium Renaissance](https://www.postmill
 - On the site: <https://www.postmillenniumrenaissance.com/mtb-weight-price/>
 - Direct: <https://postmillennium-mtb.github.io/mtb-weight-price/>
 
-> **Check before citing.** 9 of 167 records have no source. XC links a source for every figure, Enduro for every figure but three, Trail for all but three bikes, Full Power for all but two and Lite eMTB for every figure; DH has had a partial pass. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
+> **Check before citing.** 16 of 167 bikes are unverified: they are drawn as hollow dots and left out of every figure. 9 of them have no source at all; the rest lack one link, or have one that isn't good enough. The XC trend comes from bikes under about $8,000 and is flat above that. See [Known issues](#known-issues).
 
 ## What it does
 
 - Six category tabs (XC, Trail, Enduro, DH, Full Power eMTB, Lite eMTB), plus **All six**, which draws every fit line on one chart and says whether each slope is significant. Opens on Trail.
+- Unverified bikes (a price or weight with no good enough source) are hollow dots. They stay on the chart and in the table, but no fit line, p-value or average is worked out from them.
 - Units (lbs/kg), currency (USD/CHF), frame material (both/carbon/alloy), fit line on/off, four color schemes.
 - Hover or tap a dot on a category tab for details, including how far it sits from the fit line.
 - On phones (under 600 px wide) the chart is redrawn taller at its real size. Bike names are left off the dots; tap one. Exported images keep the desktop layout.
 - A sortable bike table: hide bikes, nudge weight (0.1 lb steps) or price ($50 steps), or add your own. A bike you add counts toward the fit line and the averages; Enter or the button adds it and scrolls to its dot.
 - **Video mode**: a full-screen 16:9 view for screen recording. See below.
-- Save the chart as PNG or SVG with a credit line and data date. If the viewer has added, adjusted or hidden bikes, the image says so under its title. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits and what is on the chart. Copy a link to the view.
+- Save the chart as PNG or SVG with a credit line and data date. If the viewer has added, adjusted or hidden bikes, the image says so under its title. Download the category's bikes (every category on All six) as CSV in USD and lbs, with columns for visitor edits, what is on the chart and what is counted. Copy a link to the view.
 
 ## Video mode
 
@@ -50,7 +51,7 @@ A tap or a click on the background also advances. Bikes added, adjusted or unche
 
 The tool used to headline a cost per pound (1 ÷ slope). That equals the price-on-weight figure divided by R², so the weaker the fit, the dearer a pound looked: Enduro read over $4,700 per lb against about $750 from regressing price on weight.
 
-- "Not significant" means this sample can't tell, not that there is no relationship. With 17–31 bikes per category the test has little power.
+- "Not significant" means this sample can't tell, not that there is no relationship. With 16–29 counted bikes per category the test has little power.
 - These are observational, cross-brand bikes. A significant slope shows that price and weight move together, not that spending more causes lightness.
 - Fit lines span only the prices of the bikes plotted, on category tabs and on All six.
 - R² and p don't change with units or currency. Cost figures do.
@@ -64,16 +65,16 @@ Researched by web search in July 2026 across manufacturer sites, Pinkbike, Vital
 - **Weight:** manufacturer-claimed or magazine-tested, usually a middle size without pedals.
 - **Year:** approximate. Brands don't use model years consistently.
 - **Frame material:** main frame only. Some "carbon" bikes have alloy rear triangles.
-- **Sources:** `priceSrc` and `lbsSrc` link the page that shows a figure. The bike table and the CSV include them; a figure without one is unverified. [SOURCES.md](SOURCES.md) lists them with the judgement calls behind each.
+- **Sources:** `priceSrc` and `lbsSrc` link the page that shows a figure. The bike table and the CSV include them; a figure without one is unverified, and a bike with an unverified figure is drawn hollow and not counted. [SOURCES.md](SOURCES.md) lists them with the judgement calls behind each.
 
-| Category | Bikes | Carbon | Alloy |
-|---|---|---|---|
-| XC | 23 | 22 | 1 |
-| Trail | 31 | 21 | 10 |
-| Enduro | 31 | 23 | 8 |
-| DH | 24 | 14 | 10 |
-| Full Power | 29 | 21 | 8 |
-| Lite eMTB | 29 | 18 | 11 |
+| Category | Bikes | Carbon | Alloy | Counted |
+|---|---|---|---|---|
+| XC | 23 | 22 | 1 | 23 |
+| Trail | 31 | 21 | 10 | 28 |
+| Enduro | 31 | 23 | 8 | 28 |
+| DH | 24 | 14 | 10 | 16 |
+| Full Power | 29 | 21 | 8 | 27 |
+| Lite eMTB | 29 | 18 | 11 | 29 |
 
 The carbon-vs-alloy readout needs at least two of each, so it shows everywhere except XC. It compares averages across different models and price levels. It is not a like-for-like frame swap.
 
@@ -88,10 +89,10 @@ Open as of 2026-12-24. Evidence and method are in [REVIEW.md](REVIEW.md).
 - **XC is not a straight line.** Below $8,000, $1,000 buys 1.10 lb (10 bikes). At $8,000 and up it buys 0.12 lb (13 bikes). The split was chosen after seeing the chart.
 - **XC leans on the cheap end.** Without the three cheapest bikes the figure drops from 0.49 to 0.34 lb (p = 0.007). Among 2026 and 2027 bikes alone it is 0.25 lb, p = 0.15 (11 bikes).
 - **XC has pairs from one model family,** which are not independent. With one build per family the trend holds: 0.30 to 0.76 lb (14 bikes).
-- **DH is not significant.** $1,000 buys 0.25 lb, p = 0.39. One bike decides it: without the Specialized S-Works Demo 11 ($11,000, 42.1 lb) it reads 0.67 lb, p = 0.024. With frame material held fixed it is nearly flat (0.03 lb, p = 0.93), and 6 of its 24 bikes have no source.
-- **Enduro says "significant", and part of that is material mix.** It holds without any one bike, with fully linked records only (28 bikes, p = 0.001) and without the 2022 shootout bikes (p < 0.001). Among carbon bikes alone it does not (23 bikes, p = 0.13), nor with frame material held fixed (p = 0.095): all eight alloy bikes cost $6,200 or less and tend to be heavier.
-- **Trail holds, but not within one material.** With frame material held fixed $1,000 buys 0.35 lb (p = 0.032); among carbon bikes alone p = 0.062. Alloy prices run $1,799 to $6,200 and carbon $5,499 to $11,300, so they barely overlap.
-- **Full Power is not significant, narrowly.** $1,000 buys 0.48 lb, p = 0.077. Leaving out the Cannondale Moterra or the Propain Ekano (weight unsourced) would flip it, and on the 27 fully linked records alone it reads significant (0.57 lb, p = 0.042). With frame material held fixed the price effect vanishes (0.04 lb, p = 0.89): pricier bikes are carbon, and carbon bikes are lighter.
+- **DH is not significant.** $1,000 buys 0.12 lb on 16 counted bikes, p = 0.75. With frame material held fixed the sign reverses (-0.29 lb, p = 0.57). 8 of its 24 bikes are hollow. Without the Specialized S-Works Demo 11 it reads 0.69 lb, p = 0.086.
+- **Enduro says "significant", and part of that is material mix.** $1,000 buys 0.46 lb on 28 counted bikes (p = 0.001). With frame material held fixed it does not clear the bar (p = 0.10), nor among carbon bikes alone (p = 0.13).
+- **Trail holds, but not within one material.** $1,000 buys 0.46 lb on 28 counted bikes (p < 0.001). With frame material held fixed it is 0.26 lb (p = 0.083), and among carbon bikes alone p = 0.16.
+- **Full Power says "significant", barely.** $1,000 buys 0.57 lb on 27 counted bikes, p = 0.042. Dropping any one of 9 bikes would undo it, it does not clear the six-test bar, and with frame material held fixed the price effect is near zero (0.13 lb, p = 0.64). With the two hollow bikes counted it read not significant (p = 0.077). Don't cite it as a price effect.
 - **Lite eMTB holds, but the size of the figure is soft.** $1,000 buys 0.90 lb on all 29 bikes and 0.52 lb on the 13 with a weighed or tested weight.
 - **Uncertainty is not shown.** The page gives "$1,000 buys X lb" with no range around X.
 - **Carbon vs. alloy compares price tiers,** not frames. At equal price, Trail alloy bikes are about 1.3 lb heavier than carbon, on too few bikes to establish.

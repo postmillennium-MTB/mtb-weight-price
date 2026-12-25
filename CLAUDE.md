@@ -41,7 +41,7 @@ Search for these labels. Line numbers drift.
 
 ## Adding things
 
-- **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Optional `priceSrc` and `lbsSrc`: the full https link of a page you read that shows that exact figure; leave it out otherwise. Then update the counts in `README.md`, the bike's row in `SOURCES.md` (with any judgement call) and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
+- **Bike:** one line in `DATA`: `name`, `year`, `price` (USD), `lbs`, `mat` (`"carbon"` or `"alloy"`, main frame only). Optional `priceSrc` and `lbsSrc`: the full https link of a page you read that shows that exact figure; leave it out otherwise. A bike missing either link is drawn hollow and not counted; add `unverified: true` to do the same for a bike whose link isn't good enough. Then update the counts in `README.md`, the bike's row in `SOURCES.md` (with any judgement call) and run the check below. `DATA_AS_OF` dates the whole set: move it on a refresh, and ask before moving it for a few additions.
 - **Category:** a `DATA` key; a `CATEGORY_COLORS` entry; a `--cat-*` color in both the Fort William and Val di Sole CSS blocks; reword the sentences that say "six".
 - **Theme:** a CSS block with the full token set (see the header comment) and a `data-theme-btn` button in `#themeToggle`. Check text contrast on both `--panel` and `--bg`.
 - **Frame material:** a `MATERIALS` key. `renderMatStats()` handles exactly two.
@@ -51,6 +51,7 @@ Search for these labels. Line numbers drift.
 ## Invariants and traps
 
 - `DATA` is never mutated. Visitor state lives in `bikeSession` (a WeakMap) and `userBikes`.
+- Unverified bikes (`isUnverified`, search "HOLLOW DOTS") are drawn hollow and left out of every computed figure, in the category tabs, All six, video mode and the CSV's `counted_in_fit` column (owner, 2026-12-24). Any new figure must leave them out too.
 - A bike the visitor adds joins the fit line and the averages. That is intended (owner, 2026-12-22); don't "fix" it.
 - `"All six"` is `COMPARE_ID`, deliberately not a `DATA` key.
 - After touching `logGamma`, `betaContinuedFraction` or `incompleteBeta`, run the check. A wrong p-value looks plausible on screen.
@@ -77,10 +78,11 @@ const DATA = eval('(' + src.split('const DATA = ')[1].split('\n};')[0] + '\n})')
 eval(src.slice(src.indexOf('/** Natural log of the gamma function'), src.indexOf('/* ---------- significance thresholds')));
 console.log('p-check:', [[2.228,10],[2.086,20],[3.169,10],[0,10]].map(([t,df]) => tTestPValue(t,df).toFixed(4)).join(' '));
 const fit = a => linReg(a.map(b => ({ x: b.price / 1000, y: b.lbs })));
-for (const [cat, a] of Object.entries(DATA)) {
+for (const [cat, all] of Object.entries(DATA)) {
+  const a = all.filter(b => b.priceSrc && b.lbsSrc && !b.unverified);   // what the page counts
   const r = fit(a), count = m => a.filter(b => b.mat === m).length;
   const flips = a.filter((_, i) => (fit(a.filter((_, j) => j !== i)).p < 0.05) !== (r.p < 0.05)).map(b => b.name);
-  console.log(`${cat}: n=${a.length} (${count('carbon')}C/${count('alloy')}Al) lb saved per $1k=${(-r.slope).toFixed(2)} p=${r.p.toFixed(3)}` +
+  console.log(`${cat}: n=${a.length} of ${all.length} (${count('carbon')}C/${count('alloy')}Al) lb saved per $1k=${(-r.slope).toFixed(2)} p=${r.p.toFixed(3)}` +
     (flips.length ? ` | verdict flips without: ${flips.join('; ')}` : ''));
 }
 EOF
