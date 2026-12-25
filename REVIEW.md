@@ -4,7 +4,7 @@ Reviewed 2026-12-22 at commit `627507b`, then the live file. Five records and th
 
 ## Bottom line
 
-The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and much of DH is unchecked. Deal with both before citing the tool in an article.
+The code is well built and the statistics functions are correct. The risk is in the data and in the straight line: XC's trend is flat above $8,000, and 7 of DH's 25 bikes have no source. Deal with both before citing the tool in an article.
 
 ## Fix first
 
@@ -41,7 +41,7 @@ Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the so
 | XC | significant † | p < 0.001 | yes | holds; flat above $8,000, see 1.1 |
 | Trail | significant † | p = 0.062 | yes | holds with material fixed (p = 0.032), not within carbon |
 | Enduro | significant (p = 0.002) | p = 0.13 | yes | holds overall, not within carbon |
-| DH | not significant (p = 0.33) | p = 0.76 | no: the S-Works Demo 11 decides it | not proven, see DH update in 2 |
+| DH | not significant (p = 0.31) | p = 0.98 | no: the S-Works Demo 11 decides it | not proven, see DH update in 2 |
 | Full Power | not significant (p = 0.077) | p = 0.79 | no: two bikes can flip it | not proven, see 2 |
 | Lite eMTB | significant † | p = 0.007 | yes | holds; size of the figure is soft |
 
@@ -73,7 +73,7 @@ Records can carry `priceSrc` and `lbsSrc` links (added 2026-12-23); the bike tab
 Corrected 2026-12-22: Trek Session 9 X01, Intense M1 Pro (frame), Norco Sight VLT CX C2, Whyte E-180 RSX, Trek Slash.
 Corrected 2026-12-23: YT Jeffsy Core 4 (weight), Devinci Troy (weight), Marin Alpine Trail XR (price), Intense M1 Pro (price), Devinci Chainsaw DH (price, year), Scott Lumen (price), Devinci E-Troy Lite GX (price).
 Removed 2026-12-23: Transition Relay PNW XT (owner's call; no such build found).
-Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (US price not confirmed on a readable page). This record decided the DH verdict until the S-Works Demo 11 was added on 2026-12-25.
+Set on the owner's instruction 2026-12-23: Scott Gambler 900 Tuned, $9,599 and 33.5 lb (Incycle's page, read 2026-12-25, shows $9,599.99 with no model year). This record decided the DH verdict until the S-Works Demo 11 was added on 2026-12-25.
 
 ### Lite eMTB rebuild, 2026-12-24
 
@@ -153,14 +153,16 @@ The other four categories have not had a pass.
 
 The S-Works Demo 11 and Scott Gambler RC were added and the YT Tues Core 4 weight changed to BikeRadar's weigh-in. DH now reads not significant (0.22 lb, p = 0.33, 25 bikes). The tests and calls are in [SOURCES.md](SOURCES.md). The table above this heading is the earlier state.
 
+Later the same day six records were checked against pages (V10, Session 9, Sender CFR, Glory Advanced, Demo Race, Gambler 900 Tuned). DH reads 0.27 lb, p = 0.31; 7 records have no source. See "DH source update" in [SOURCES.md](SOURCES.md).
+
 ### Enduro pass, 2026-12-23
 
 What changed, the sources and the judgement calls are in [SOURCES.md](SOURCES.md). Still open: the trend does not hold among carbon bikes alone (23 bikes, p = 0.13) or with frame material held fixed (p = 0.095), and the Canyon Strive price, Sunn Radical Finest price and Giant Reign Pro 0 weight are unconfirmed.
 
 ### Still unconfirmed
 
-- Price: Canyon Strive US$8,000; Sunn Radical Finest US$6,800; Scott Gambler US$9,599; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
-- Weight: Giant Reign Advanced Pro 0 (34.8 lb); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2); Specialized Demo Race (38.3 lb).
+- Price: Canyon Strive US$8,000; Sunn Radical Finest US$6,800; Devinci Troy launch US$5,549 (seen in search results only); Whyte E-180 RSX (no US price found).
+- Weight: Giant Reign Advanced Pro 0 (34.8 lb); Intense M1 Pro (38.5 lb; Pinkbike reportedly measured 41.2).
 - Enduro: whether the 2022 Loam Wolf shootout weighed seven bikes on stock tires.
 - DH records in doubt: Nukeproof Dissent 297 (alloy or carbon), Norco Aurum HSP C1 (year), Mondraker Summum Carbon RR MX (2024 build may be 29er only), Pivot Phoenix 29 Team (no such build found), GT Fury Team (price).
 - Whole record or frame material: Nukeproof Megawatt and Dissent.
@@ -171,7 +173,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 95 of 168 records are 2022–2024 models. A refresh is due.
+- 93 of 168 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 

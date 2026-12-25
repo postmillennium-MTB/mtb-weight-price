@@ -1018,18 +1018,20 @@ const DATA = {
     { name: "Santa Cruz Nomad GX AXS",           year: 2026, price: 7300,  lbs: 34.8, mat: "carbon", priceSrc: "https://freehub.com/reviews/santa-cruz-nomad", lbsSrc: "https://freehub.com/reviews/santa-cruz-nomad" }
   ],
   "DH": [
-    { name: "Santa Cruz V10 DH X01",             year: 2023, price: 10300, lbs: 37.5, mat: "carbon" },
+    // 2026-12-25: was the 2023 bike, $10,300, 37.5 lb, with no source. Now the 2027 V10 8 CC DH X01 (size M weight).
+    { name: "Santa Cruz V10 DH X01",             year: 2027, price: 8899,  lbs: 35.6, mat: "carbon", priceSrc: "https://www.evo.com/mountain-completes/santa-cruz-v10-8-cc-dh-x01-complete-bike", lbsSrc: "https://www.evo.com/mountain-completes/santa-cruz-v10-8-cc-dh-x01-complete-bike" },
     // Frame corrected 2026-12-22: "Alpha Platinum Aluminum" in Trek's spec (trekbikes.com, Session 9 X01).
-    { name: "Trek Session 9 X01",                year: 2023, price: 8000,  lbs: 37.8, mat: "alloy"  },
-    // Price set 2026-12-23: US$7,099.99 on a bike shop page for the 2023 model. Weight not confirmed.
-    { name: "Specialized Demo Race",             year: 2023, price: 7100,  lbs: 38.3, mat: "alloy", priceSrc: "https://www.incycle.com/products/2023-specialized-demo-race" },
+    // 2026-12-25: was 2023, $8,000, 37.8 with no source. Now the 2022 bike, price and size R2 weight from one review.
+    { name: "Trek Session 9 X01",                year: 2022, price: 6999,  lbs: 36.6, mat: "alloy", priceSrc: "https://theloamwolf.com/reviews/bikes/review-trek-session-9-x01-2022/", lbsSrc: "https://theloamwolf.com/reviews/bikes/review-trek-session-9-x01-2022/" },
+    // Price set 2026-12-23: US$7,099.99 on a bike shop page for the 2023 model. Weight 16.9 kg, size S3: BIKE magazine.
+    { name: "Specialized Demo Race",             year: 2023, price: 7100,  lbs: 37.3, mat: "alloy", priceSrc: "https://www.incycle.com/products/2023-specialized-demo-race", lbsSrc: "https://www.bike-magazin.de/fahrraeder/mountainbike/downhill-bikes-freeride-bikes/specialized-demo-race-im-test-loic-brunis-weltmeister-bike/" },
     { name: "Specialized S-Works Demo 11",       year: 2026, price: 11000, lbs: 42.1, mat: "carbon", priceSrc: "https://theloamwolf.com/news/specialized-launches-s-works-demo-11/", lbsSrc: "https://enduro-mtb.com/en/specialized-s-works-demo-11-review/" },
     // 2025 build on Commencal US (year from the page file name); size S, no pedals.
     { name: "Commencal Supreme DH V5 Signature", year: 2025, price: 7400,  lbs: 39.9, mat: "alloy", priceSrc: "https://www.commencal.com/us/en/bikes/bikes/downhill/supreme%20dh%20v5/BT3SUPV5SG1M.html", lbsSrc: "https://www.commencal.com/us/en/bikes/bikes/downhill/supreme%20dh%20v5/BT3SUPV5SG1M.html" },
-    { name: "Canyon Sender CFR",                 year: 2024, price: 7000,  lbs: 36.8, mat: "carbon" },
+    { name: "Canyon Sender CFR CLLCTV",          year: 2027, price: 7799,  lbs: 41.0, mat: "carbon", priceSrc: "https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-cllctv/4447.html", lbsSrc: "https://www.canyon.com/en-us/mountain-bikes/downhill-bikes/sender/sender-cfr-cllctv/4447.html" },
     // Weight not confirmed: YT's page shows both 16.1 kg (35.4 lb) and 16.7 kg (36.8 lb).
     { name: "YT Tues Core 4",                    year: 2024, price: 5999,  lbs: 36.7, mat: "carbon", priceSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-tues-core-4-review", lbsSrc: "https://www.bikeradar.com/reviews/bikes/mountain-bikes/full-suspension-mountain-bikes/yt-tues-core-4-review" },
-    { name: "Giant Glory Advanced",              year: 2024, price: 7200,  lbs: 37.9, mat: "carbon" },
+    { name: "Giant Glory Advanced",              year: 2024, price: 8400,  lbs: 36.2, mat: "carbon", priceSrc: "https://www.giant-bicycles.com/us/glory-advanced-2024", lbsSrc: "https://www.giant-bicycles.com/us/glory-advanced-2024" },
     { name: "Pivot Phoenix 29 Team",             year: 2023, price: 11000, lbs: 36.9, mat: "carbon" },
     // Frame corrected 2026-12-22: 6061 aluminium (mbr.co.uk on the 2024 M1 frame; Vital MTB lists
     // this build as "M1 Alloy Pro").
@@ -1038,8 +1040,8 @@ const DATA = {
     { name: "Norco Aurum HSP C1",                year: 2023, price: 9000,  lbs: 38.8, mat: "carbon" },
     { name: "GT Fury Team",                      year: 2022, price: 6800,  lbs: 38.6, mat: "carbon" },
     // Price and weight set 2026-12-23 on the owner's instruction. 33.5 lb (15.2 kg): eurekabike.com 2022
-    // listing (it gives EUR 9,599). US$9,599 was seen only in search results for a retailer listing.
-    { name: "Scott Gambler 900 Tuned",           year: 2022, price: 9599,  lbs: 33.5, mat: "carbon", lbsSrc: "https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022" },
+    // listing (it gives EUR 9,599). US$9,599: incycle.com's regular price, read 2026-12-25; it states no year.
+    { name: "Scott Gambler 900 Tuned",           year: 2022, price: 9599,  lbs: 33.5, mat: "carbon", priceSrc: "https://www.incycle.com/products/scott-bike-gambler-900-tuned", lbsSrc: "https://eurekabike.com/listing/downhill-mtb-scott-gambler-900-tuned-2022" },
     { name: "Scott Gambler RC",                  year: 2026, price: 9300,  lbs: 37.1, mat: "carbon", priceSrc: "https://www.pedalpusherscyclery.com/product/scott-gambler-rc-1249550-1.htm", lbsSrc: "https://www.tradeinn.com/bikeinn/en/scott-gambler-rc-29-27.5-xo1-dh-short-cage-7s-2026-mtb-bike/142585025/p" },
     { name: "Mondraker Summum Carbon RR MX",     year: 2024, price: 9500,  lbs: 37.0, mat: "carbon" },
     // Price and year corrected 2026-12-23: US$4,999 at the April 2023 launch (bikeradar.com/news/
