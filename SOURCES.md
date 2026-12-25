@@ -26,6 +26,28 @@ A record of where the chart's figures come from and the decisions behind them. S
 | Choosing builds | By model and by what could be documented, not by weight. At most two builds per model family in XC, Enduro, Trail and both eMTB categories. | Where only one build of a model is documented, that build sets its dot. DH has three Pivot Phoenix builds. |
 | Missing figure | The record stays and the figure shows as unverified in the bike table. | The fit line still uses it. |
 
+## XC update, 2026-12-25
+
+Result: 23 bikes (22 carbon, 1 alloy). Each extra $1,000 buys 0.49 lb (95% interval 0.29 to 0.69), p < 0.001, R² 0.55. Removing any one bike leaves the verdict unchanged. It was 0.56 lb on 17 bikes. Every XC figure now has a source link.
+
+| Test | Bikes | lb per $1,000 | p |
+|---|---|---|---|
+| Below $8,000 | 10 | 1.10 | 0.002 |
+| $8,000 and up | 13 | 0.12 | 0.58 |
+| 2026 and 2027 bikes only | 11 | 0.25 | 0.15 |
+| One build per model family (every combination) | 14 | 0.30 to 0.76 | under 0.05 |
+
+| Call | What was done | What it costs |
+|---|---|---|
+| Santa Cruz Blur XX AXS RSV (2024, $11,000, 23.0 lb) | Replaced by the 2027 Blur XX AXS FA Race RSV ($13,399, 25.2 lb). Its price had no source. | The new bike is heavier and dearer. Keeping the old record would give 0.54 lb. |
+| Two builds per new model | Yeti ASR and Scott Spark RC: the cheapest and dearest builds found with both figures. | Middle builds are left out. |
+| Specialized Epic 9 | Only the Expert, as the second Epic beside the S-Works Epic 8. | No Epic 9 above $7,500. |
+| Model years | Yeti's from the product names in its page data; the rest from the shop page or review title. | Yeti's years are not visible on the page. |
+| Shop weights | Used where a shop names the 2027 build. They repeat the maker's figures and are not weigh-ins. | Claimed weights, mostly size M. |
+
+- **Not added:** Orbea Oiz M-LTD 2027 ([$12,127](https://www.airparkbikeco.com/products/2027-orbea-oiz-m-ltd), no weight from a source that counts). Santa Cruz Blur CC Deore 2027 ($4,899, 29.1 lb; two-build limit).
+- **About the Grok report:** it gave no links or per-build figures, so it was used only as a list of models.
+
 ## Lite eMTB update, 2026-12-25
 
 Result: 29 bikes (18 carbon, 11 alloy). Each extra $1,000 buys 0.90 lb (95% interval 0.54 to 1.26), p < 0.001, R² 0.50. Removing any one bike leaves the verdict unchanged. It was 0.95 lb on 27 bikes. With frame material and battery size held fixed it is 0.53 lb, p = 0.006.
@@ -349,7 +371,7 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Trek Supercaliber SLR 9.9 XX AXS | 2024 | carbon | $11,700 | [bikeradar.com](https://www.bikeradar.com/news/2023-trek-supercaliber) | 20.8 | [bikeradar.com](https://www.bikeradar.com/news/2023-trek-supercaliber) |  |
 | Cannondale Scalpel LAB71 | 2024 | carbon | $14,000 | [bikeradar.com](https://www.bikeradar.com/news/2024-cannondale-scalpel) | 22.9 | [bikeradar.com](https://www.bikeradar.com/news/2024-cannondale-scalpel) |  |
 | Orbea Oiz M-LTD | 2023 | carbon | $10,499 | [road.cc](https://road.cc/offroad/content/news/orbea-launches-updated-oiz-a-cross-country-mountain-bike-built-to-fly-11131) | 22.0 | [flowmountainbike.com](https://flowmountainbike.com/post-all/orbea-oiz-2023/) | Claimed 9.98 kg including pedals. |
-| Santa Cruz Blur XX AXS RSV | 2024 | carbon | $11,000 | none | 23.0 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-xx-axs-rsv-2024) | Price unconfirmed. Weight link not re-checked (site refuses automated reading). |
+| Santa Cruz Blur XX AXS FA Race RSV | 2027 | carbon | $13,399 | [bikeradar.com](https://www.bikeradar.com/news/2026-santa-cruz-blur) | 25.2 | [bikeradar.com](https://www.bikeradar.com/news/2026-santa-cruz-blur) | BikeRadar's US price and 11.44 kg, which matches Santa Cruz's claim as reported by Bikepacking. Year from Flow's review of the 2027 Blur 5. |
 | Pivot Mach 4 SL World Cup | 2023 | carbon | $10,999 | [bikepacking.com](https://bikepacking.com/news/2023-pivot-mach-4sl/) | 23.0 | [bikepacking.com](https://bikepacking.com/news/2023-pivot-mach-4sl/) | Claim of "as little as 23 pounds", size S. |
 | BMC Fourstroke 01 LTD | 2024 | carbon | $13,499 | [bikeradar.com](https://www.bikeradar.com/news/2023-bmc-fourstroke) | 23.6 | [us.bmc-switzerland.com](https://us.bmc-switzerland.com/products/fourstroke-01-ltd-bikes-bmc-24-10503-003) |  |
 | Mondraker F-Podium RR SL | 2026 | carbon | $12,999 | [mondraker.com](https://mondraker.com/us/en/f-podium-rr-sl1755174301) | 24.7 | [mondraker.com](https://mondraker.com/us/en/f-podium-rr-sl1755174301) | No model year stated; inferred from a size-guide file name. Size and pedals not stated. |
@@ -362,6 +384,12 @@ The XC rebuild and DH pass, with what was removed, added and left out, are writt
 | Santa Cruz Blur X0 AXS RSV | 2025 | carbon | $9,349 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-x-0-axs-rsv-2025) | 25.3 | [santacruzbicycles.com](https://www.santacruzbicycles.com/products/blur-x-0-axs-rsv-2025) | Current list price. Links not re-checked (site refuses automated reading). |
 | Mondraker F-Podium R | 2026 | carbon | $6,999 | [mondraker.com](https://mondraker.com/us/en/f-podium-r1755174243) | 26.9 | [mondraker.com](https://mondraker.com/us/en/f-podium-r1755174243) | No model year stated. Size and pedals not stated. |
 | Specialized Chisel FS Comp | 2025 | alloy | $3,400 | [bikepacking.com](https://bikepacking.com/news/2025-specialized-chisel-launch/) | 28.4 | [mbr.co.uk](https://mbr.co.uk/news/specialized-chisel-is-a-13kg-down-country-trail-bike-you-could-race-too-for-just-2000-439064) | Comp Shimano build, 12.87 kg. |
+| Yeti ASR C2 90 | 2027 | carbon | $6,000 | [yeticycles.com](https://yeticycles.com/en-us/bikes/asr/kits) | 24.6 | [yeticycles.com](https://yeticycles.com/en-us/bikes/asr/kits) | Maker's list price and claimed weight. C-series frame. |
+| Yeti ASR XTR Di2 | 2027 | carbon | $9,200 | [yeticycles.com](https://yeticycles.com/en-us/bikes/asr/kits) | 22.7 | [yeticycles.com](https://yeticycles.com/en-us/bikes/asr/kits) | Maker's list price and claimed weight. |
+| Scott Spark RC Comp | 2027 | carbon | $4,500 | [dialedcyclinglab.com](https://dialedcyclinglab.com/products/scott-spark-rc-comp-bike-2027) | 28.4 | [dialedcyclinglab.com](https://dialedcyclinglab.com/products/scott-spark-rc-comp-bike-2027) | Shop page: list price and approximate weight, tubeless. |
+| Scott Spark RC World Cup Evo | 2027 | carbon | $13,000 | [winterparkcycles.com](https://www.winterparkcycles.com/products/2027-scott-spark-rc-world-cup-evo-bike) | 23.2 | [winterparkcycles.com](https://www.winterparkcycles.com/products/2027-scott-spark-rc-world-cup-evo-bike) | Shop page: list price and approximate weight, tubeless, without the Save the Day kit. |
+| Specialized Epic 9 Expert | 2027 | carbon | $7,500 | [incycle.com](https://www.incycle.com/products/epic-9-expert-4274033) | 24.1 | [incycle.com](https://www.incycle.com/products/epic-9-expert-4274033) | Shop page: list price (on sale at $6,749.99) and 24 lb 2.2 oz, the maker's size M figure. |
+| Pivot Mach 4 SL Pro X0 | 2026 | carbon | $8,799 | [pivotcycles.com](https://www.pivotcycles.com/en-us/collections/mach-4-sl) | 26.5 | [nminus1bikes.substack.com](https://nminus1bikes.substack.com/p/pivot-mach-4-sl-mountain-bike-review) | Maker's list price. Weighed 12.00 kg, medium, no pedals, in James Huang's review. |
 
 ## Trail: every record
 

@@ -23,16 +23,16 @@ What's right:
 
 ### 1.1 The XC trend lives below $8,000
 
-The page fits one straight line: $1,000 buys 0.56 lb. Split the 17 XC bikes by price and there are two different pictures:
+The page fits one straight line: $1,000 buys 0.49 lb. Split the 23 XC bikes by price and there are two different pictures:
 
 | Split at | Below: lb per $1,000 (p) | At or above: lb per $1,000 (p) |
 |---|---|---|
-| $8,000 (7 / 10 bikes) | 0.99 (0.014) | 0.05 (0.83) |
-| $9,000 (8 / 9) | 1.07 (0.002) | 0.10 (0.73) |
-| $10,000 (9 / 8) | 0.88 (0.004) | −0.25 (0.41) |
-| $11,000 (11 / 6) | 0.86 (<0.001) | −0.27 (0.59) |
+| $8,000 (10 / 13 bikes) | 1.10 (0.002) | 0.12 (0.58) |
+| $9,000 (12 / 11) | 0.90 (0.002) | −0.04 (0.88) |
+| $10,000 (14 / 9) | 0.85 (<0.001) | −0.41 (0.26) |
+| $11,000 (16 / 7) | 0.84 (<0.001) | −0.58 (0.43) |
 
-Average weight by price: under $5,000, 28.9 lb; $5,000–8,000, 25.4; $8,000–11,000, 23.3; above that, 22.9. The split was chosen after seeing the chart and the groups are small, so treat it as a pattern to test, not a proven threshold. A curved fit, or a sentence on the XC tab, would show it.
+Average weight by price: under $5,000, 28.8 lb; $5,000–8,000, 25.0; $8,000–11,000, 23.7; above that, 23.3. The split was chosen after seeing the chart and the groups are small, so treat it as a pattern to test, not a proven threshold. A curved fit, or a sentence on the XC tab, would show it.
 
 Enduro was rebuilt on 2026-12-23 and now reads "significant". It survives the source tests but leans on frame-material mix: see the Enduro pass in section 2.
 
@@ -53,7 +53,7 @@ The tool reports what $1,000 buys, without a range around it. 95% intervals, in 
 
 | XC | Trail | Enduro | DH | Full Power | Lite eMTB |
 |---|---|---|---|---|---|
-| 0.34 to 0.78 | 0.32 to 0.72 | 0.17 to 0.63 | -0.24 to 0.69 | -0.06 to 1.02 | 0.54 to 1.26 |
+| 0.29 to 0.69 | 0.32 to 0.72 | 0.17 to 0.63 | -0.24 to 0.69 | -0.06 to 1.02 | 0.54 to 1.26 |
 
 An interval that crosses zero is the "not significant" verdict in a form a reader can picture.
 
@@ -63,7 +63,7 @@ An interval that crosses zero is the "not significant" verdict in a form a reade
 
 ### 1.5 Smaller caveats
 
-- Repeat platforms aren't independent observations: three Pivot Phoenix builds in DH (one possibly not real), and five model families with two builds each in XC. With one build per family XC still holds (12 bikes, 0.40 to 0.61 lb, p 0.014 or lower).
+- Repeat platforms aren't independent observations: three Pivot Phoenix builds in DH (one possibly not real), and nine model families with two builds each in XC. With one build per family XC still holds (14 bikes, 0.30 to 0.76 lb, p under 0.05).
 - Prices are nominal launch or list prices across 2020–2026, not adjusted for inflation or tariffs.
 
 ## 2. Data accuracy
@@ -123,6 +123,10 @@ Candidates checked on 2026-12-23 and not added:
 - **NSMB:** readable, but its weights are as tested, not maker figures, and recent pieces are mostly trail.
 - **Yeti ASR** (weights only from a retailer), **Rocky Mountain Element** (no maker weight), **Revel Ranger** (reviewer weight), **Chisel base** (no weight).
 
+### XC update, 2026-12-25
+
+Six 2026 and 2027 builds added, and the Blur with the unsourced price replaced by its 2027 successor. XC now reads 0.49 lb, p < 0.001, 23 bikes. The calls are in [SOURCES.md](SOURCES.md). Open: the trend is weaker among 2026 and 2027 bikes alone (0.25 lb, p = 0.15, 11 bikes).
+
 ### DH pass, 2026-12-23
 
 Source: a Gemini research report, treated as leads. A figure counted only from a maker's page, a launch article or magazine that could be opened, or a shop page naming the build and year. Database sites did not count. Records were changed only where the source named the same build.
@@ -167,7 +171,7 @@ Sites that refused automated reading on 2026-12-23: Pinkbike, Vital MTB, 99spoke
 ### Related
 
 - Video and image captions don't say that many records are unverified.
-- 96 of 162 records are 2022–2024 models. A refresh is due.
+- 95 of 168 records are 2022–2024 models. A refresh is due.
 
 ## 3. Embed and sharing
 
