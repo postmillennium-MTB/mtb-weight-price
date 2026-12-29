@@ -221,7 +221,7 @@ Priorities are in [REVIEW.md](REVIEW.md). Longer-term ideas:
 | `README.md` | This file |
 | `REVIEW.md` | Dated review: open bugs, data errors, suggestions |
 | `CLAUDE.md` | Instructions for Claude sessions working on this repo |
-| `LICENSE` | PolyForm Noncommercial 1.0.0, with the copyright notice |
+| `LICENSE` | All rights reserved, with a note on earlier copies |
 
 ## Working with Claude on this file
 
@@ -229,8 +229,8 @@ Ask in plain words, for example "Add these five XC bikes and verify each against
 
 ## License
 
-Copyright (c) 2026 Post Millennium Renaissance (https://www.postmillenniumrenaissance.com).
+© 2026 Post Millennium Renaissance. All rights reserved. Patent documents and third-party images are not covered.
 
-Released under the [PolyForm Noncommercial License 1.0.0](LICENSE). In short: free to use, copy, modify and share for any noncommercial purpose, including personal use, research, education, and use by charities, environmental-protection organizations and government institutions. Commercial use needs a separate license; ask through postmillenniumrenaissance.com. Copies must keep the `Required Notice:` line in `LICENSE`. The license text controls over this summary.
+Earlier copies: versions of this repository published before this notice were offered under the PolyForm Noncommercial License 1.0.0. Copies already obtained under that license keep the rights it gave them. See [LICENSE](LICENSE).
 
-Facts, figures and quotations taken from third-party studies and sources remain the property of their authors. This license covers only this project's own code, selection and arrangement of material, and original text. Third-party components keep their own licenses.
+Facts, figures and quotations taken from third-party studies and sources remain the property of their authors. This notice covers only this project's own code, selection and arrangement of material, and original text. Third-party components keep their own licenses.
